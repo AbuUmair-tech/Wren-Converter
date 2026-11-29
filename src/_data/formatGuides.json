@@ -1,0 +1,296 @@
+{
+  "JPG": {
+    "what": "JPG (also written JPEG) is the most common photo format in the world. It shrinks photos by throwing away fine detail the eye barely notices, which keeps files small. It cannot store transparency, and every time a JPG is edited and saved again it loses a little more quality.",
+    "opens": "Every phone, computer, browser, printer and photo app.",
+    "away": "JPG has no transparent background and loses a little quality each time it is saved, so it is a poor choice for logos, screenshots or files you will keep editing.",
+    "toward": "a JPG opens anywhere, from old Windows PCs to printing kiosks and upload forms, and it keeps photos small."
+  },
+  "JFIF": {
+    "what": "A JFIF file is simply a JPEG photo with a different file ending. Windows often saves images from websites as .jfif, which confuses apps and upload forms that only look for .jpg.",
+    "opens": "Most image viewers, once you know it is a JPEG; some upload forms refuse the .jfif ending.",
+    "away": "plenty of upload forms and apps reject the .jfif ending even though the picture inside is an ordinary JPEG.",
+    "toward": "it is still a JPEG underneath, for the rare program that asks for that exact ending."
+  },
+  "PNG": {
+    "what": "PNG is a lossless image format: it keeps every pixel exactly, and it supports transparent backgrounds. That makes it ideal for screenshots, logos, diagrams and anything with sharp edges or text, but photos saved as PNG are much bigger than the same photo as JPG.",
+    "opens": "Every browser, phone, computer and image editor.",
+    "away": "photos saved as PNG are often five to ten times bigger than they need to be, which makes websites slow and fills up email limits.",
+    "toward": "PNG keeps every pixel and supports transparency, so text and edges stay crisp and nothing is lost if you edit the image again."
+  },
+  "WEBP": {
+    "what": "WebP is an image format made by Google for the web. It can be lossy like JPG or lossless like PNG, supports transparency and animation, and is usually 25 to 35% smaller than JPG at the same quality.",
+    "opens": "All modern browsers, Android, and recent versions of Windows, macOS and Photoshop; some older apps still can't.",
+    "away": "older editors, office software and many upload forms still cannot open WebP images saved from websites.",
+    "toward": "WebP files are noticeably smaller than JPG and PNG, which makes web pages load faster."
+  },
+  "AVIF": {
+    "what": "AVIF is a newer image format based on the AV1 video codec. It often makes files half the size of a JPG that looks the same, and it supports transparency and HDR. Saving AVIF takes more computing time than older formats.",
+    "opens": "Current Chrome, Edge, Firefox and Safari, and newer phones; few desktop apps yet.",
+    "away": "most desktop apps, office software and older phones cannot open AVIF yet.",
+    "toward": "AVIF gives the smallest files of any common image format, which is ideal for fast websites."
+  },
+  "HEIC": {
+    "what": "HEIC is the format iPhones and iPads use for photos by default since iOS 11. It stores photos at about half the size of a JPG of the same quality, and can hold extras such as depth data and Live Photo frames.",
+    "opens": "iPhone, iPad and Mac; Windows only with an extra extension, and most websites and Android apps not at all.",
+    "away": "Windows, Android and most websites cannot open HEIC photos, so sharing or uploading iPhone pictures often fails.",
+    "toward": "HEIC keeps photos small on Apple devices."
+  },
+  "HEIF": {
+    "what": "HEIF is the general container format behind HEIC. Some Android phones and cameras save photos as .heif. It keeps photos small with good quality, but support outside phones is patchy.",
+    "opens": "Recent phones and Macs; many Windows apps and websites cannot.",
+    "away": "like HEIC, it is not supported by many computers, websites and upload forms.",
+    "toward": "it keeps photos small."
+  },
+  "GIF": {
+    "what": "GIF is one of the oldest web image formats, from 1987. It can only show 256 colours at once, but it supports simple animation and a transparent colour, which is why it is still used for short animated clips and simple graphics.",
+    "opens": "Everywhere, including email and messaging apps.",
+    "away": "GIF's 256-colour limit makes photos look grainy, and the files are large compared with modern formats.",
+    "toward": "GIF works in places that accept almost nothing else, such as old forums, email signatures and simple graphics."
+  },
+  "BMP": {
+    "what": "BMP is the old Windows bitmap format. It stores pixels with no compression at all, so the files are very large. Some older Windows programs and embedded devices still require it.",
+    "opens": "Windows and most image viewers.",
+    "away": "BMP files are huge because they are not compressed at all, so they are slow to send and store.",
+    "toward": "some older Windows software, label printers and embedded devices only accept BMP."
+  },
+  "TIFF": {
+    "what": "TIFF is a flexible format used by scanners, printers and professional photographers. It usually stores images without losing quality and can hold several pages, which makes files large.",
+    "opens": "Photo editors, print shops, Windows and macOS; browsers do not show TIFF.",
+    "away": "browsers cannot show TIFF and the files are large, so it is awkward for sharing or websites.",
+    "toward": "print shops, publishers and archiving workflows often ask for TIFF because it keeps full quality."
+  },
+  "TGA": {
+    "what": "TGA (Truevision Targa) is an old but still common format for game textures and video work. It is simple, supports transparency and is usually uncompressed.",
+    "opens": "Game engines, 3D software and image editors; not browsers or phones.",
+    "away": "TGA cannot be opened by browsers, phones or most everyday apps.",
+    "toward": "game engines and 3D tools often expect textures as TGA, with transparency intact."
+  },
+  "ICO": {
+    "what": "ICO is the Windows icon format. One .ico file holds the same picture at several sizes, from 16 to 256 pixels, so it looks sharp in a browser tab, on the desktop and in file lists.",
+    "opens": "Browsers (as favicons) and Windows.",
+    "away": "an ICO file is a bundle of small icons, so it is not useful as an ordinary picture.",
+    "toward": "browsers and Windows want favicons and app icons as a single .ico file with several sizes inside."
+  },
+  "SVG": {
+    "what": "SVG is a vector format: instead of pixels it describes shapes, lines and text, so it stays perfectly sharp at any size. It is the standard for logos and icons on the web.",
+    "opens": "Browsers and design apps such as Illustrator, Inkscape and Figma.",
+    "away": "many apps, social networks, office tools and printers cannot use SVG and need an ordinary pixel image instead.",
+    "toward": "some tools only accept SVG files, even when the picture inside is a pixel image."
+  },
+  "PSD": {
+    "what": "PSD is Photoshop's own file format. It keeps layers, masks, text and effects so you can keep editing later. Photoshop also stores a flattened copy of the finished image inside, which is what we convert.",
+    "opens": "Photoshop and a few other editors such as Photopea and GIMP.",
+    "away": "people without Photoshop cannot open PSD files, and they are far too big to share as a finished picture.",
+    "toward": "it keeps layers for editing."
+  },
+  "ARW": {
+    "what": "ARW is the RAW format of Sony Alpha cameras. It stores the sensor data before processing, so editors can recover highlights and adjust white balance freely. The camera also stores a full-size JPEG preview inside the file.",
+    "opens": "RAW editors such as Lightroom, Capture One and darktable.",
+    "away": "ARW files are large and can only be opened by RAW editing software, so you cannot share or upload them directly.",
+    "toward": "it keeps everything the camera sensor recorded."
+  },
+  "CR2": {
+    "what": "CR2 is the RAW format of older Canon cameras (before 2018). It holds the camera's unprocessed sensor data plus a full-size JPEG preview.",
+    "opens": "RAW editors such as Lightroom, Capture One and darktable.",
+    "away": "CR2 files only open in RAW editors and are too large to share or upload as they are.",
+    "toward": "it keeps everything the sensor recorded."
+  },
+  "CR3": {
+    "what": "CR3 is the RAW format of newer Canon cameras, such as the EOS R series. It is smaller than CR2 thanks to better compression and also contains a JPEG preview.",
+    "opens": "Recent versions of Lightroom, Capture One, darktable and Canon's own software.",
+    "away": "CR3 needs up-to-date RAW software, so even many photo editors cannot open it.",
+    "toward": "it keeps everything the sensor recorded."
+  },
+  "DNG": {
+    "what": "DNG (Digital Negative) is Adobe's open RAW format. Some cameras and phones, including iPhones with ProRAW and many Android phones, save DNG files.",
+    "opens": "Lightroom, Photoshop, darktable and many photo apps.",
+    "away": "DNG files are large and not supported by ordinary image viewers and websites.",
+    "toward": "it is an open standard for keeping RAW photos."
+  },
+  "NEF": {
+    "what": "NEF is the RAW format of Nikon cameras. It stores unprocessed sensor data for editing, along with a JPEG preview.",
+    "opens": "RAW editors such as Lightroom, Capture One, darktable and Nikon NX Studio.",
+    "away": "NEF files only open in RAW editors and are too large to share as they are.",
+    "toward": "it keeps everything the sensor recorded."
+  },
+  "ORF": {
+    "what": "ORF is the RAW format of Olympus and OM System cameras. It holds unprocessed sensor data and a JPEG preview.",
+    "opens": "RAW editors such as Lightroom, darktable and OM Workspace.",
+    "away": "ORF files only open in RAW editors.",
+    "toward": "it keeps everything the sensor recorded."
+  },
+  "RW2": {
+    "what": "RW2 is the RAW format of Panasonic Lumix cameras. It stores the unprocessed sensor data and a JPEG preview.",
+    "opens": "RAW editors such as Lightroom, Capture One and darktable.",
+    "away": "RW2 files only open in RAW editors.",
+    "toward": "it keeps everything the sensor recorded."
+  },
+  "PDF": {
+    "what": "PDF is the standard format for documents that should look the same everywhere. A PDF can hold text, images and several pages, and it prints exactly as it appears on screen.",
+    "opens": "Every computer and phone, in browsers and free PDF readers.",
+    "away": "a PDF is hard to edit and not ideal when you just need the pictures or data inside.",
+    "toward": "PDF is the safest way to send, print or submit images and tables, because it looks identical on every device."
+  },
+  "XLSX": {
+    "what": "XLSX is the standard Excel workbook format since Excel 2007. It holds several sheets, formulas, formatting and charts, and is understood by almost every spreadsheet app.",
+    "opens": "Excel, Google Sheets, Apple Numbers and LibreOffice.",
+    "away": "XLSX files need spreadsheet software; databases, websites and many apps want plain text such as CSV.",
+    "toward": "XLSX is what most people and offices expect, and it opens in Excel, Google Sheets and Numbers."
+  },
+  "XLS": {
+    "what": "XLS is the older Excel 97–2003 workbook format. It is limited to 65,536 rows and 256 columns and has been replaced by XLSX, but old systems and some government and banking portals still produce or require it.",
+    "opens": "Excel, Google Sheets, LibreOffice and Numbers.",
+    "away": "XLS is outdated, limited in size, and some newer apps open it poorly.",
+    "toward": "some older systems and upload portals still only accept XLS."
+  },
+  "XLSM": {
+    "what": "XLSM is an Excel workbook that is allowed to contain VBA macros. Apart from macros it is the same as XLSX. Many email systems block XLSM attachments because macros can be harmful.",
+    "opens": "Excel; other apps open the data but cannot run the macros.",
+    "away": "XLSM files are often blocked by email and security filters, and the macros only work in desktop Excel.",
+    "toward": "some workflows require the macro-enabled format."
+  },
+  "CSV": {
+    "what": "CSV (comma-separated values) is plain text: one line per row, with values separated by commas or semicolons. It holds a single sheet of values, without formulas or formatting, which makes it the universal format for moving data between apps.",
+    "opens": "Every spreadsheet app, text editor, database and programming language.",
+    "away": "CSV cannot hold formulas, formatting or more than one sheet, and Excel sometimes mangles leading zeros and accented letters when opening it.",
+    "toward": "online stores, mailing tools, accounting software and bank imports almost always ask for CSV."
+  },
+  "TSV": {
+    "what": "TSV (tab-separated values) is like CSV but uses tabs between values. Because tabs rarely appear inside text, TSV avoids problems with commas in names, addresses and numbers.",
+    "opens": "Spreadsheet apps, text editors, databases and code.",
+    "away": "some import tools only accept comma-separated CSV.",
+    "toward": "values that contain commas, such as addresses or European numbers, survive intact."
+  },
+  "ODS": {
+    "what": "ODS is the OpenDocument spreadsheet format, the default in LibreOffice Calc and an open international standard. Many governments and schools use it.",
+    "opens": "LibreOffice, OpenOffice, Excel and Google Sheets.",
+    "away": "people who use Excel may find ODS files look slightly different or open with warnings.",
+    "toward": "ODS is an open standard required by some governments, schools and LibreOffice users."
+  },
+  "NUMBERS": {
+    "what": "NUMBERS is Apple's spreadsheet format from the Numbers app on Mac, iPhone and iPad. Sheets can hold several free-floating tables, charts and images.",
+    "opens": "Apple Numbers and iCloud.com only.",
+    "away": "Numbers files cannot be opened on Windows or Android, or in Excel or Google Sheets.",
+    "toward": "it is the native format of Apple Numbers."
+  },
+  "HTML": {
+    "what": "HTML is the language of web pages. A spreadsheet saved as HTML becomes a table you can open in any browser, put on a website or paste into an email.",
+    "opens": "Every web browser.",
+    "away": "a web page table is not a spreadsheet you can calculate with.",
+    "toward": "an HTML table opens in any browser and can be put straight onto a website or into an email."
+  },
+  "TTF": {
+    "what": "TTF (TrueType Font) is the classic font format developed by Apple and adopted by Microsoft. It uses quadratic curves and often includes hinting instructions that keep text sharp on screens. It is the most widely supported font format.",
+    "opens": "Windows, macOS, Linux, Android, iOS, office and design apps.",
+    "away": "TTF files are larger than web font formats, so they slow down websites.",
+    "toward": "TTF installs on every operating system and is the format older apps, games and devices most often require."
+  },
+  "OTF": {
+    "what": "OTF (OpenType Font) is the modern font standard from Microsoft and Adobe. It can contain either TrueType or PostScript (CFF) outlines and supports advanced features such as ligatures, alternate letters and many languages.",
+    "opens": "Windows, macOS, Linux and design apps.",
+    "away": "some apps, games, embroidery machines and older devices only accept TrueType (TTF) fonts.",
+    "toward": "OTF is the standard desktop font format for design work."
+  },
+  "WOFF": {
+    "what": "WOFF (Web Open Font Format) is a TTF or OTF font wrapped with compression for use on websites. It was the standard web font format before WOFF2.",
+    "opens": "Every browser; not installable on computers as it is.",
+    "away": "WOFF fonts cannot be installed on a computer, and WOFF2 is smaller for websites.",
+    "toward": "WOFF works in every browser, including older ones that lack WOFF2."
+  },
+  "WOFF2": {
+    "what": "WOFF2 is the current web font format. It compresses fonts with Brotli and special tricks for outlines, usually making them 30% smaller than WOFF and less than half the size of TTF. Every current browser supports it.",
+    "opens": "Every current browser; not installable on computers as it is.",
+    "away": "WOFF2 fonts can't be installed on your computer or used in Word, Photoshop or other desktop apps.",
+    "toward": "WOFF2 is the smallest font format, so websites load faster; it is usually the only web font file a site needs."
+  },
+  "EOT": {
+    "what": "EOT (Embedded OpenType) was Microsoft's web font format for old versions of Internet Explorer. No current browser uses it.",
+    "opens": "Internet Explorer only.",
+    "away": "EOT only works in Internet Explorer, which is retired, so old websites' EOT fonts are useless elsewhere.",
+    "toward": "it was needed by old Internet Explorer."
+  },
+  "MP3": {
+    "what": "MP3 is the most widely supported audio format. It compresses sound by removing what people are least likely to hear, so a song takes about a tenth of the space of a CD-quality WAV.",
+    "opens": "Every phone, computer, car stereo, speaker and media player.",
+    "away": "MP3 loses some sound detail, and converting it again loses a little more each time.",
+    "toward": "an MP3 plays on everything, including old car stereos and MP3 players, and keeps files small."
+  },
+  "WAV": {
+    "what": "WAV is uncompressed audio, exactly as recorded, at about 10 MB per minute in CD quality. It is the standard for recording and editing.",
+    "opens": "Every computer, audio editor and most phones.",
+    "away": "WAV files are very large, so they are slow to send and quickly fill up a phone.",
+    "toward": "editing software, CD burning, some phone systems and video editors work best with WAV."
+  },
+  "M4A": {
+    "what": "M4A is audio in an MPEG-4 container, usually compressed with AAC. It is what iPhone voice memos, iTunes and Apple Music use, and it sounds better than MP3 at the same file size.",
+    "opens": "iPhone, Mac, Windows, Android and most players.",
+    "away": "some older players, car stereos and websites only accept MP3.",
+    "toward": "M4A sounds better than MP3 at the same size and is the native format on iPhone and in iTunes."
+  },
+  "AAC": {
+    "what": "AAC (Advanced Audio Coding) is the compression behind M4A and much of streaming and video sound. A raw .aac file holds the sound without the M4A container.",
+    "opens": "Most phones, players and browsers.",
+    "away": "raw .aac files have no room for song details like title and artist, and some players don't recognise them.",
+    "toward": "AAC is efficient and widely used in streaming and devices that expect raw AAC."
+  },
+  "FLAC": {
+    "what": "FLAC (Free Lossless Audio Codec) shrinks audio to about half the size of WAV without losing anything, like a ZIP file for sound. It is the favourite format for music collections.",
+    "opens": "Android, Windows, macOS, VLC and most music players; older iPhones and some car stereos cannot.",
+    "away": "FLAC files are large for phones, and some players and car stereos cannot play them.",
+    "toward": "FLAC keeps the sound identical to the original while saving about half the space of WAV."
+  },
+  "OGG": {
+    "what": "OGG usually means Ogg Vorbis, an open, royalty-free compressed audio format. Games, Spotify, Android and many open-source apps use it.",
+    "opens": "Android, browsers, VLC and many players; not older iPhones.",
+    "away": "iPhones, many car stereos and some editing apps cannot play OGG files.",
+    "toward": "OGG is open and royalty-free, and games and some apps prefer it."
+  },
+  "OPUS": {
+    "what": "Opus is a modern open audio format designed for the internet. It gives the best quality at small sizes, especially for speech, and is used by WhatsApp voice notes, Discord and video calls.",
+    "opens": "Browsers, Android and VLC; many older players and car stereos cannot.",
+    "away": "Opus files from WhatsApp and other apps won't play on many players, editors and older devices.",
+    "toward": "Opus sounds very good at small sizes, which is ideal for voice and streaming."
+  },
+  "AIFF": {
+    "what": "AIFF is Apple's uncompressed audio format, the Mac equivalent of WAV. It is common in music production.",
+    "opens": "Mac, iPhone, music production software and most players.",
+    "away": "AIFF files are very large.",
+    "toward": "Mac music software such as Logic and GarageBand works naturally with AIFF."
+  },
+  "AMR": {
+    "what": "AMR is a speech format from older mobile phones, used for voice recordings and call recordings. It keeps files tiny but only works well for voices.",
+    "opens": "Some phones and VLC; few computers.",
+    "away": "AMR recordings from old phones won't play on most computers and apps.",
+    "toward": "it keeps speech recordings tiny."
+  },
+  "WMA": {
+    "what": "WMA (Windows Media Audio) is Microsoft's compressed audio format from the early 2000s, common in old Windows music libraries.",
+    "opens": "Windows Media Player and VLC; not iPhone, Mac or many newer devices.",
+    "away": "iPhones, Macs and many modern players cannot play WMA files.",
+    "toward": "it was the default in old Windows music libraries."
+  },
+  "MP4": {
+    "what": "MP4 is the most common video format, used by phones, cameras and websites. Inside, it holds video, sound (usually AAC) and sometimes subtitles.",
+    "opens": "Every phone, computer and browser.",
+    "away": "an MP4 is far bigger than the sound alone when you only need the audio, such as a lecture, interview or song.",
+    "toward": "it holds video."
+  },
+  "MOV": {
+    "what": "MOV is Apple's QuickTime video format and what iPhones record by default. Like MP4, it holds video and sound together.",
+    "opens": "iPhone, Mac, Windows and most players.",
+    "away": "an iPhone video is much larger than its soundtrack when you only need the audio.",
+    "toward": "it holds video."
+  },
+  "WEBM": {
+    "what": "WebM is an open video format made for the web, used by YouTube, browsers and screen recorders.",
+    "opens": "Browsers and VLC; some phones and editors can't.",
+    "away": "WebM videos are big when you only need the sound, and many apps can't open them.",
+    "toward": "it holds video."
+  },
+  "MKV": {
+    "what": "MKV (Matroska) is a flexible video container that can hold several audio tracks and subtitles in one file. It is popular for films and recordings.",
+    "opens": "VLC and most media players; not every phone or editor.",
+    "away": "you often only need one audio track, and MKV files are large and not supported everywhere.",
+    "toward": "it holds video with several tracks."
+  }
+}

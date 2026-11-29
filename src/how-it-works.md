@@ -40,12 +40,19 @@ You don't have to take my word for it:
 
 ## How the converters were tested
 
-Before the converters went live, sample files were converted to every output format, and the results were opened again with independent software rather than trusted blindly:
+Every converter page that appears in search shows a **real test**: an actual file converted on that page with the default settings, with the sizes and the time it took. {{ testResults.meta.passed }} conversions were measured this way in Chrome on a laptop on {{ testResults.meta.date | humanDate }}, using:
 
-- **Images:** sample files in 20 formats were converted to every output format (276 conversions), and each result was checked for the right size, colours and transparency. Results were opened with separate tools (Pillow and sharp), and phone photos stored sideways came out the right way up.
+- a 3840 × 2160 photo (an Ubuntu wallpaper) saved in every image format, a HEIC photo, a Windows icon and an SVG icon
+- a 500-row sales workbook with two sheets and formulas, saved as XLSX, XLS, XLSM, ODS, Apple Numbers, CSV and TSV
+- the Lato and URW Bookman fonts in every font format
+- the Ubuntu startup sound in every audio format, and a short video in MP4, MOV, WebM and MKV
+
+Before that, sample files were converted to every output format and the results were opened again with independent software rather than trusted blindly:
+
+- **Images:** sample files in 20 formats were converted to every output format (276 conversions), and each result was checked for the right size, colours and transparency. Results were opened with separate tools (Pillow and sharp), and phone photos stored sideways came out the right way up. Camera RAW support was tested with files built the way cameras build them, not yet with files from every camera model, so please [tell me](/contact/) if a RAW file of yours fails.
 - **Spreadsheets:** workbooks with several sheets, formulas, dates, merged cells, IDs with leading zeros, accented letters, Urdu and Chinese text were converted to every format, including files made by other programs and Apple Numbers.
 - **Fonts:** real fonts, including Lato, Noto Nastaliq Urdu and a PostScript-outline OpenType font, were converted to every format. Text set in the original and the converted font was measured to be exactly the same width, which shows kerning and ligatures survived.
-- **Audio:** test tones, real recordings and video files were converted to every format and played back with the browser's own decoder to check the length and pitch. Song titles, artists and album art were checked too.
+- **Audio:** test tones, real recordings and video files were converted to every format and played back with the browser's own decoder to check the length and pitch. Song titles, artists and album art were checked too, and 30 files were converted in one go on a single page to make sure long batches don't run out of memory.
 
 Bugs found during testing were fixed before the converters went live. If you find one that slipped through, please [tell me](/contact/).
 

@@ -1,6 +1,9 @@
 // Every tool page on the site. Image conversions are generated from the
 // format catalog; hand-written entries in toolsCurated.json override the text.
 const catalog = require('./catalog.json');
+const guides = require('./formatGuides.json');
+let measured = {};
+try { measured = require('./testResults.json').results || {}; } catch (e) { /* not measured yet */ }
 const curated = require('./toolsCurated.json');
 
 const LABEL = { WEBP: 'WebP' };
@@ -136,7 +139,7 @@ function indexable(t) {
   const { from, to } = t;
   switch (t.category) {
     case 'image':
-      if (RAW.includes(from)) return ['JPG', 'PNG', 'TIFF'].includes(to);
+      if (RAW.includes(from)) return to === 'JPG' && ['CR2', 'CR3', 'NEF', 'ARW', 'DNG'].includes(from);
       if (['JFIF', 'HEIF', 'TGA'].includes(from)) return ['JPG', 'PNG'].includes(to);
       if (['JFIF', 'TGA'].includes(to)) return false;
       return COMMON_IMG.includes(from) && COMMON_IMG.includes(to);
@@ -188,6 +191,19 @@ function quality(t) {
   return '';
 }
 
+// "How long does it take?", answered from the real test on this page
+function timing(t) {
+  const r = measured[t.slug];
+  if (!r || !r.ok) return [];
+  const F = label(t.from), T = label(t.to);
+  const secs = r.ms < 1000 ? 'under a second' : `about ${Math.round(r.ms / 100) / 10} seconds`;
+  const kb = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+  return [{
+    q: `How long does converting ${F} to ${T} take?`,
+    a: `Usually a few seconds. In my test, ${r.sample} (${kb(r.inSize)}) took ${secs} in Chrome on a laptop, including loading the converter for the first time, and came out as a ${kb(r.outSize)} ${T}. Bigger files and older phones take longer, because your own device does the work.`,
+  }];
+}
+
 function faqs(t) {
   if (t.from) {
     const F = label(t.from), T = label(t.to);
@@ -195,9 +211,7 @@ function faqs(t) {
       { q: `How do I convert ${F} to ${T}?`, a: `Add your ${F} files to the converter at the top of this page, check that ${T} is selected and press Convert. Each file is converted in your browser, usually in a few seconds, and you can then download it, or all files together as a ZIP. Nothing is uploaded.` },
       { q: `Will I lose quality converting ${F} to ${T}?`, a: quality(t) },
       { q: `Is it safe to convert my ${F} files here?`, a: `Yes. The conversion runs inside your browser on your own device and your files are never sent to a server, so nobody else can see them. You can check by switching off your internet after the converter has loaded: it still works.` },
-      { q: `Can I convert many ${F} files at once?`, a: `Yes. Add up to 100 files at a time, then download them one by one or all together as a ZIP file.` },
-      { q: 'Does it work on my phone?', a: 'Yes, on iPhone, iPad and Android. Very large files take longer on older phones because the phone does the work.' },
-    ];
+    ].concat(timing(t));
   }
   if (t.action === 'Compress') return [
     { q: 'How do I make an image smaller?', a: 'Add your images, choose a quality level or type a maximum size in KB, and press Compress. Each image is made smaller in your browser and you can download the results one by one or as a ZIP.' },
@@ -213,5 +227,22 @@ function faqs(t) {
   ];
 }
 tools.forEach((t) => (t.faqs = faqs(t)));
+
+// Why people convert this exact pair: the trouble with the source format plus what the
+// target format is good at. Both halves are hand-written per format in formatGuides.json.
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+tools.forEach((t) => {
+  if (!t.from) return;
+  const a = guides[t.from], b = guides[t.to];
+  if (a && b) t.why = `${cap(a.away)} ${cap(b.toward)}`;
+});
+
+// Search snippets: 70 to 160 characters
+tools.forEach((t) => {
+  let d = t.summary;
+  if (d.length < 110) d += ' Free, no sign-up, and nothing is uploaded.';
+  if (d.length > 160) d = d.slice(0, 157).replace(/[\s,.;:]+\S*$/, '') + '…';
+  t.description = d;
+});
 
 module.exports = tools;

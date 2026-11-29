@@ -62,6 +62,22 @@ eleventyComputed:
       {%- endif %}
       {%- endfor %}
     </div>
+
+    {%- if cat.about %}
+    <div class="cat-about prose">
+      <h2>About {{ cat.name | lower }} conversion</h2>
+      {%- for para in cat.about %}
+      <p>{{ para }}</p>
+      {%- endfor %}
+
+      <h2>The {{ cat.name | lower }} formats</h2>
+      <dl class="format-list">
+        {%- for f in catGroup.formats %}{% set g = formatGuides[f] %}{% if g %}
+        <div><dt>{{ f | fmt }}</dt><dd>{{ g.what.split('. ')[0] }}.</dd></div>
+        {%- endif %}{% endfor %}
+      </dl>
+    </div>
+    {%- endif %}
     {%- else %}
     <div class="coming">
       <span class="badge {% if cat.phase <= 4 %}badge-new{% else %}badge-muted{% endif %}">{% if cat.phase <= 4 %}Coming next{% else %}Planned{% endif %}</span>

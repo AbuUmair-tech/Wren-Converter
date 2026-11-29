@@ -1,0 +1,1864 @@
+{
+ "meta": {
+  "date": "2026-11-29",
+  "browser": "Chromium 156.0.8078.4",
+  "platform": "Linux laptop",
+  "pairs": 232,
+  "passed": 232
+ },
+ "results": {
+  "heic-to-jpg": {
+   "sample": "a HEIC food photo from the Flutter project's test files",
+   "inSize": 62443,
+   "ok": true,
+   "outSize": 42342,
+   "ms": 3128,
+   "w": 300,
+   "h": 400
+  },
+  "png-to-jpg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 13434135,
+   "ok": true,
+   "outSize": 721295,
+   "ms": 769,
+   "w": 3840,
+   "h": 2160
+  },
+  "webp-to-jpg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 386584,
+   "ok": true,
+   "outSize": 613772,
+   "ms": 519,
+   "w": 3840,
+   "h": 2160
+  },
+  "jpg-to-png": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 730821,
+   "ok": true,
+   "outSize": 12239628,
+   "ms": 1851,
+   "w": 3840,
+   "h": 2160
+  },
+  "jpg-to-pdf": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 730821,
+   "ok": true,
+   "outSize": 850995,
+   "ms": 851
+  },
+  "heic-to-png": {
+   "sample": "a HEIC food photo from the Flutter project's test files",
+   "inSize": 62443,
+   "ok": true,
+   "outSize": 259755,
+   "ms": 3286,
+   "w": 300,
+   "h": 400
+  },
+  "webp-to-png": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 386584,
+   "ok": true,
+   "outSize": 9361469,
+   "ms": 1580,
+   "w": 3840,
+   "h": 2160
+  },
+  "png-to-webp": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 13434135,
+   "ok": true,
+   "outSize": 638964,
+   "ms": 3007,
+   "w": 3840,
+   "h": 2160
+  },
+  "jpg-to-webp": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 730821,
+   "ok": true,
+   "outSize": 638964,
+   "ms": 2726,
+   "w": 3840,
+   "h": 2160
+  },
+  "avif-to-jpg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 381477,
+   "ok": true,
+   "outSize": 750048,
+   "ms": 610,
+   "w": 3840,
+   "h": 2160
+  },
+  "svg-to-png": {
+   "sample": "an SVG icon from the Yaru icon theme",
+   "inSize": 8317,
+   "ok": true,
+   "outSize": 1567,
+   "ms": 128,
+   "w": 48,
+   "h": 48
+  },
+  "png-to-ico": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 13434135,
+   "ok": true,
+   "outSize": 82883,
+   "ms": 1919,
+   "w": 3840,
+   "h": 2160
+  },
+  "xlsx-to-csv": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 183821,
+   "ok": true,
+   "outSize": 28127,
+   "ms": 600,
+   "sheets": 2
+  },
+  "csv-to-xlsx": {
+   "sample": "a 500-row sales list",
+   "inSize": 27847,
+   "ok": true,
+   "outSize": 60927,
+   "ms": 400,
+   "sheets": 1
+  },
+  "xls-to-xlsx": {
+   "sample": "a 500-row sales workbook with two sheets",
+   "inSize": 96256,
+   "ok": true,
+   "outSize": 69077,
+   "ms": 539,
+   "sheets": 2
+  },
+  "xlsx-to-pdf": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 183821,
+   "ok": true,
+   "outSize": 6330504,
+   "ms": 2680,
+   "sheets": 2
+  },
+  "ods-to-xlsx": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 520444,
+   "ok": true,
+   "outSize": 76035,
+   "ms": 604,
+   "sheets": 2
+  },
+  "numbers-to-xlsx": {
+   "sample": "a 500-row sales spreadsheet with two sheets",
+   "inSize": 1152647,
+   "ok": true,
+   "outSize": 65552,
+   "ms": 534,
+   "sheets": 2
+  },
+  "ttf-to-woff2": {
+   "sample": "the Lato Medium font",
+   "inSize": 637068,
+   "ok": true,
+   "outSize": 207768,
+   "ms": 8281
+  },
+  "otf-to-ttf": {
+   "sample": "URW Bookman Light Italic, a font with PostScript outlines",
+   "inSize": 102764,
+   "ok": true,
+   "outSize": 186776,
+   "ms": 473
+  },
+  "woff2-to-ttf": {
+   "sample": "the Lato Medium font",
+   "inSize": 207768,
+   "ok": true,
+   "outSize": 637068,
+   "ms": 610
+  },
+  "woff-to-ttf": {
+   "sample": "the Lato Medium font",
+   "inSize": 328372,
+   "ok": true,
+   "outSize": 637068,
+   "ms": 235
+  },
+  "ttf-to-otf": {
+   "sample": "the Lato Medium font",
+   "inSize": 637068,
+   "ok": true,
+   "outSize": 637068,
+   "ms": 10
+  },
+  "eot-to-ttf": {
+   "sample": "the Lato Medium font",
+   "inSize": 637316,
+   "ok": true,
+   "outSize": 637068,
+   "ms": 6
+  },
+  "avif-to-bmp": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 381477,
+   "ok": true,
+   "outSize": 24883254,
+   "ms": 355,
+   "w": 3840,
+   "h": 2160
+  },
+  "avif-to-gif": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 381477,
+   "ok": true,
+   "outSize": 3356227,
+   "ms": 802,
+   "w": 3840,
+   "h": 2160
+  },
+  "avif-to-ico": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 381477,
+   "ok": true,
+   "outSize": 84802,
+   "ms": 823,
+   "w": 3840,
+   "h": 2160
+  },
+  "avif-to-png": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 381477,
+   "ok": true,
+   "outSize": 10850948,
+   "ms": 1491,
+   "w": 3840,
+   "h": 2160
+  },
+  "avif-to-svg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 381477,
+   "ok": true,
+   "outSize": 28936105,
+   "ms": 952,
+   "w": 3840,
+   "h": 2160
+  },
+  "avif-to-tiff": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 381477,
+   "ok": true,
+   "outSize": 33178600,
+   "ms": 427,
+   "w": 3840,
+   "h": 2160
+  },
+  "avif-to-webp": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 381477,
+   "ok": true,
+   "outSize": 533942,
+   "ms": 1354,
+   "w": 3840,
+   "h": 2160
+  },
+  "mp4-to-mp3": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 500395,
+   "ok": true,
+   "outSize": 275996,
+   "ms": 715
+  },
+  "wav-to-mp3": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2013262,
+   "ok": true,
+   "outSize": 275270,
+   "ms": 690
+  },
+  "m4a-to-mp3": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277589,
+   "ok": true,
+   "outSize": 275996,
+   "ms": 948
+  },
+  "flac-to-mp3": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2101421,
+   "ok": true,
+   "outSize": 275270,
+   "ms": 662
+  },
+  "mp3-to-wav": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 275270,
+   "ok": true,
+   "outSize": 2013262,
+   "ms": 399
+  },
+  "ogg-to-mp3": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 573609,
+   "ok": true,
+   "outSize": 275270,
+   "ms": 743
+  },
+  "avif-to-pdf": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 381477,
+   "ok": true,
+   "outSize": 1006771,
+   "ms": 449
+  },
+  "bmp-to-avif": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 24883254,
+   "ok": true,
+   "outSize": 322329,
+   "ms": 5970,
+   "w": 3840,
+   "h": 2160
+  },
+  "bmp-to-gif": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 24883254,
+   "ok": true,
+   "outSize": 3925732,
+   "ms": 771,
+   "w": 3840,
+   "h": 2160
+  },
+  "bmp-to-ico": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 24883254,
+   "ok": true,
+   "outSize": 82883,
+   "ms": 703,
+   "w": 3840,
+   "h": 2160
+  },
+  "bmp-to-jpg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 24883254,
+   "ok": true,
+   "outSize": 721295,
+   "ms": 229,
+   "w": 3840,
+   "h": 2160
+  },
+  "bmp-to-png": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 24883254,
+   "ok": true,
+   "outSize": 12239628,
+   "ms": 655,
+   "w": 3840,
+   "h": 2160
+  },
+  "bmp-to-svg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 24883254,
+   "ok": true,
+   "outSize": 32639249,
+   "ms": 849,
+   "w": 3840,
+   "h": 2160
+  },
+  "bmp-to-tiff": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 24883254,
+   "ok": true,
+   "outSize": 33178600,
+   "ms": 278,
+   "w": 3840,
+   "h": 2160
+  },
+  "bmp-to-webp": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 24883254,
+   "ok": true,
+   "outSize": 638964,
+   "ms": 1151,
+   "w": 3840,
+   "h": 2160
+  },
+  "bmp-to-pdf": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 24883254,
+   "ok": true,
+   "outSize": 850994,
+   "ms": 344
+  },
+  "gif-to-avif": {
+   "sample": "a 1280-pixel-wide GIF of a photo",
+   "inSize": 716852,
+   "ok": true,
+   "outSize": 6158,
+   "ms": 1165,
+   "w": 1280,
+   "h": 720
+  },
+  "gif-to-bmp": {
+   "sample": "a 1280-pixel-wide GIF of a photo",
+   "inSize": 716852,
+   "ok": true,
+   "outSize": 2764854,
+   "ms": 45,
+   "w": 1280,
+   "h": 720
+  },
+  "gif-to-ico": {
+   "sample": "a 1280-pixel-wide GIF of a photo",
+   "inSize": 716852,
+   "ok": true,
+   "outSize": 82308,
+   "ms": 197,
+   "w": 1280,
+   "h": 720
+  },
+  "gif-to-jpg": {
+   "sample": "a 1280-pixel-wide GIF of a photo",
+   "inSize": 716852,
+   "ok": true,
+   "outSize": 49484,
+   "ms": 33,
+   "w": 1280,
+   "h": 720
+  },
+  "gif-to-png": {
+   "sample": "a 1280-pixel-wide GIF of a photo",
+   "inSize": 716852,
+   "ok": true,
+   "outSize": 1531548,
+   "ms": 86,
+   "w": 1280,
+   "h": 720
+  },
+  "gif-to-svg": {
+   "sample": "a 1280-pixel-wide GIF of a photo",
+   "inSize": 716852,
+   "ok": true,
+   "outSize": 4084366,
+   "ms": 127,
+   "w": 1280,
+   "h": 720
+  },
+  "gif-to-tiff": {
+   "sample": "a 1280-pixel-wide GIF of a photo",
+   "inSize": 716852,
+   "ok": true,
+   "outSize": 3687400,
+   "ms": 65,
+   "w": 1280,
+   "h": 720
+  },
+  "gif-to-webp": {
+   "sample": "a 1280-pixel-wide GIF of a photo",
+   "inSize": 716852,
+   "ok": true,
+   "outSize": 15986,
+   "ms": 125,
+   "w": 1280,
+   "h": 720
+  },
+  "gif-to-pdf": {
+   "sample": "a 1280-pixel-wide GIF of a photo",
+   "inSize": 716852,
+   "ok": true,
+   "outSize": 96256,
+   "ms": 180
+  },
+  "heic-to-avif": {
+   "sample": "a HEIC food photo from the Flutter project's test files",
+   "inSize": 62443,
+   "ok": true,
+   "outSize": 34434,
+   "ms": 1798,
+   "w": 300,
+   "h": 400
+  },
+  "heic-to-bmp": {
+   "sample": "a HEIC food photo from the Flutter project's test files",
+   "inSize": 62443,
+   "ok": true,
+   "outSize": 360054,
+   "ms": 1263,
+   "w": 300,
+   "h": 400
+  },
+  "heic-to-gif": {
+   "sample": "a HEIC food photo from the Flutter project's test files",
+   "inSize": 62443,
+   "ok": true,
+   "outSize": 86590,
+   "ms": 1282,
+   "w": 300,
+   "h": 400
+  },
+  "heic-to-ico": {
+   "sample": "a HEIC food photo from the Flutter project's test files",
+   "inSize": 62443,
+   "ok": true,
+   "outSize": 187894,
+   "ms": 1335,
+   "w": 300,
+   "h": 400
+  },
+  "heic-to-svg": {
+   "sample": "a HEIC food photo from the Flutter project's test files",
+   "inSize": 62443,
+   "ok": true,
+   "outSize": 692915,
+   "ms": 1164,
+   "w": 300,
+   "h": 400
+  },
+  "heic-to-tiff": {
+   "sample": "a HEIC food photo from the Flutter project's test files",
+   "inSize": 62443,
+   "ok": true,
+   "outSize": 481000,
+   "ms": 1222,
+   "w": 300,
+   "h": 400
+  },
+  "heic-to-webp": {
+   "sample": "a HEIC food photo from the Flutter project's test files",
+   "inSize": 62443,
+   "ok": true,
+   "outSize": 39608,
+   "ms": 1166,
+   "w": 300,
+   "h": 400
+  },
+  "heic-to-pdf": {
+   "sample": "a HEIC food photo from the Flutter project's test files",
+   "inSize": 62443,
+   "ok": true,
+   "outSize": 58368,
+   "ms": 1177
+  },
+  "ico-to-avif": {
+   "sample": "a Windows icon with sizes up to 256 pixels",
+   "inSize": 68303,
+   "ok": true,
+   "outSize": 723,
+   "ms": 404,
+   "w": 256,
+   "h": 256
+  },
+  "ico-to-bmp": {
+   "sample": "a Windows icon with sizes up to 256 pixels",
+   "inSize": 68303,
+   "ok": true,
+   "outSize": 196662,
+   "ms": 11,
+   "w": 256,
+   "h": 256
+  },
+  "ico-to-gif": {
+   "sample": "a Windows icon with sizes up to 256 pixels",
+   "inSize": 68303,
+   "ok": true,
+   "outSize": 15419,
+   "ms": 63,
+   "w": 256,
+   "h": 256
+  },
+  "ico-to-jpg": {
+   "sample": "a Windows icon with sizes up to 256 pixels",
+   "inSize": 68303,
+   "ok": true,
+   "outSize": 3152,
+   "ms": 10,
+   "w": 256,
+   "h": 256
+  },
+  "ico-to-png": {
+   "sample": "a Windows icon with sizes up to 256 pixels",
+   "inSize": 68303,
+   "ok": true,
+   "outSize": 101995,
+   "ms": 20,
+   "w": 256,
+   "h": 256
+  },
+  "ico-to-svg": {
+   "sample": "a Windows icon with sizes up to 256 pixels",
+   "inSize": 68303,
+   "ok": true,
+   "outSize": 272227,
+   "ms": 17,
+   "w": 256,
+   "h": 256
+  },
+  "ico-to-tiff": {
+   "sample": "a Windows icon with sizes up to 256 pixels",
+   "inSize": 68303,
+   "ok": true,
+   "outSize": 263144,
+   "ms": 33,
+   "w": 256,
+   "h": 256
+  },
+  "ico-to-webp": {
+   "sample": "a Windows icon with sizes up to 256 pixels",
+   "inSize": 68303,
+   "ok": true,
+   "outSize": 1540,
+   "ms": 12,
+   "w": 256,
+   "h": 256
+  },
+  "ico-to-pdf": {
+   "sample": "a Windows icon with sizes up to 256 pixels",
+   "inSize": 68303,
+   "ok": true,
+   "outSize": 5909,
+   "ms": 116
+  },
+  "jfif-to-jpg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 730821,
+   "ok": true,
+   "outSize": 721295,
+   "ms": 268,
+   "w": 3840,
+   "h": 2160
+  },
+  "jfif-to-png": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 730821,
+   "ok": true,
+   "outSize": 12239628,
+   "ms": 658,
+   "w": 3840,
+   "h": 2160
+  },
+  "jpg-to-avif": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 730821,
+   "ok": true,
+   "outSize": 322329,
+   "ms": 5925,
+   "w": 3840,
+   "h": 2160
+  },
+  "jpg-to-bmp": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 730821,
+   "ok": true,
+   "outSize": 24883254,
+   "ms": 216,
+   "w": 3840,
+   "h": 2160
+  },
+  "jpg-to-gif": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 730821,
+   "ok": true,
+   "outSize": 3925732,
+   "ms": 787,
+   "w": 3840,
+   "h": 2160
+  },
+  "jpg-to-ico": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 730821,
+   "ok": true,
+   "outSize": 82883,
+   "ms": 704,
+   "w": 3840,
+   "h": 2160
+  },
+  "jpg-to-svg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 730821,
+   "ok": true,
+   "outSize": 32639249,
+   "ms": 847,
+   "w": 3840,
+   "h": 2160
+  },
+  "jpg-to-tiff": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 730821,
+   "ok": true,
+   "outSize": 33178600,
+   "ms": 284,
+   "w": 3840,
+   "h": 2160
+  },
+  "png-to-avif": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 13434135,
+   "ok": true,
+   "outSize": 322329,
+   "ms": 5747,
+   "w": 3840,
+   "h": 2160
+  },
+  "png-to-bmp": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 13434135,
+   "ok": true,
+   "outSize": 24883254,
+   "ms": 274,
+   "w": 3840,
+   "h": 2160
+  },
+  "png-to-gif": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 13434135,
+   "ok": true,
+   "outSize": 3925732,
+   "ms": 704,
+   "w": 3840,
+   "h": 2160
+  },
+  "png-to-svg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 13434135,
+   "ok": true,
+   "outSize": 32639249,
+   "ms": 882,
+   "w": 3840,
+   "h": 2160
+  },
+  "png-to-tiff": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 13434135,
+   "ok": true,
+   "outSize": 33178600,
+   "ms": 321,
+   "w": 3840,
+   "h": 2160
+  },
+  "png-to-pdf": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 13434135,
+   "ok": true,
+   "outSize": 850994,
+   "ms": 376
+  },
+  "psd-to-avif": {
+   "sample": "a 3840 × 2160 Photoshop file",
+   "inSize": 24883240,
+   "ok": true,
+   "outSize": 322329,
+   "ms": 5838,
+   "w": 3840,
+   "h": 2160
+  },
+  "psd-to-bmp": {
+   "sample": "a 3840 × 2160 Photoshop file",
+   "inSize": 24883240,
+   "ok": true,
+   "outSize": 24883254,
+   "ms": 316,
+   "w": 3840,
+   "h": 2160
+  },
+  "psd-to-gif": {
+   "sample": "a 3840 × 2160 Photoshop file",
+   "inSize": 24883240,
+   "ok": true,
+   "outSize": 3925732,
+   "ms": 727,
+   "w": 3840,
+   "h": 2160
+  },
+  "psd-to-ico": {
+   "sample": "a 3840 × 2160 Photoshop file",
+   "inSize": 24883240,
+   "ok": true,
+   "outSize": 82883,
+   "ms": 807,
+   "w": 3840,
+   "h": 2160
+  },
+  "psd-to-jpg": {
+   "sample": "a 3840 × 2160 Photoshop file",
+   "inSize": 24883240,
+   "ok": true,
+   "outSize": 721295,
+   "ms": 335,
+   "w": 3840,
+   "h": 2160
+  },
+  "psd-to-png": {
+   "sample": "a 3840 × 2160 Photoshop file",
+   "inSize": 24883240,
+   "ok": true,
+   "outSize": 12239628,
+   "ms": 701,
+   "w": 3840,
+   "h": 2160
+  },
+  "psd-to-svg": {
+   "sample": "a 3840 × 2160 Photoshop file",
+   "inSize": 24883240,
+   "ok": true,
+   "outSize": 32639249,
+   "ms": 912,
+   "w": 3840,
+   "h": 2160
+  },
+  "psd-to-tiff": {
+   "sample": "a 3840 × 2160 Photoshop file",
+   "inSize": 24883240,
+   "ok": true,
+   "outSize": 33178600,
+   "ms": 377,
+   "w": 3840,
+   "h": 2160
+  },
+  "psd-to-webp": {
+   "sample": "a 3840 × 2160 Photoshop file",
+   "inSize": 24883240,
+   "ok": true,
+   "outSize": 638964,
+   "ms": 1256,
+   "w": 3840,
+   "h": 2160
+  },
+  "psd-to-pdf": {
+   "sample": "a 3840 × 2160 Photoshop file",
+   "inSize": 24883240,
+   "ok": true,
+   "outSize": 850994,
+   "ms": 437
+  },
+  "svg-to-avif": {
+   "sample": "an SVG icon from the Yaru icon theme",
+   "inSize": 8317,
+   "ok": true,
+   "outSize": 1270,
+   "ms": 221,
+   "w": 48,
+   "h": 48
+  },
+  "svg-to-bmp": {
+   "sample": "an SVG icon from the Yaru icon theme",
+   "inSize": 8317,
+   "ok": true,
+   "outSize": 6966,
+   "ms": 20,
+   "w": 48,
+   "h": 48
+  },
+  "svg-to-gif": {
+   "sample": "an SVG icon from the Yaru icon theme",
+   "inSize": 8317,
+   "ok": true,
+   "outSize": 399,
+   "ms": 31,
+   "w": 48,
+   "h": 48
+  },
+  "svg-to-ico": {
+   "sample": "an SVG icon from the Yaru icon theme",
+   "inSize": 8317,
+   "ok": true,
+   "outSize": 4077,
+   "ms": 102,
+   "w": 48,
+   "h": 48
+  },
+  "svg-to-jpg": {
+   "sample": "an SVG icon from the Yaru icon theme",
+   "inSize": 8317,
+   "ok": true,
+   "outSize": 1555,
+   "ms": 26,
+   "w": 48,
+   "h": 48
+  },
+  "svg-to-tiff": {
+   "sample": "an SVG icon from the Yaru icon theme",
+   "inSize": 8317,
+   "ok": true,
+   "outSize": 10216,
+   "ms": 37,
+   "w": 48,
+   "h": 48
+  },
+  "svg-to-webp": {
+   "sample": "an SVG icon from the Yaru icon theme",
+   "inSize": 8317,
+   "ok": true,
+   "outSize": 1284,
+   "ms": 18,
+   "w": 48,
+   "h": 48
+  },
+  "svg-to-pdf": {
+   "sample": "an SVG icon from the Yaru icon theme",
+   "inSize": 8317,
+   "ok": true,
+   "outSize": 2026,
+   "ms": 129
+  },
+  "tga-to-jpg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 24883244,
+   "ok": true,
+   "outSize": 721295,
+   "ms": 256,
+   "w": 3840,
+   "h": 2160
+  },
+  "tga-to-png": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 24883244,
+   "ok": true,
+   "outSize": 12239628,
+   "ms": 636,
+   "w": 3840,
+   "h": 2160
+  },
+  "tiff-to-avif": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 10339494,
+   "ok": true,
+   "outSize": 322329,
+   "ms": 6309,
+   "w": 3840,
+   "h": 2160
+  },
+  "tiff-to-bmp": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 10339494,
+   "ok": true,
+   "outSize": 24883254,
+   "ms": 710,
+   "w": 3840,
+   "h": 2160
+  },
+  "tiff-to-gif": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 10339494,
+   "ok": true,
+   "outSize": 3925732,
+   "ms": 1155,
+   "w": 3840,
+   "h": 2160
+  },
+  "tiff-to-ico": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 10339494,
+   "ok": true,
+   "outSize": 82883,
+   "ms": 1177,
+   "w": 3840,
+   "h": 2160
+  },
+  "tiff-to-jpg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 10339494,
+   "ok": true,
+   "outSize": 721295,
+   "ms": 715,
+   "w": 3840,
+   "h": 2160
+  },
+  "tiff-to-png": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 10339494,
+   "ok": true,
+   "outSize": 12239628,
+   "ms": 1105,
+   "w": 3840,
+   "h": 2160
+  },
+  "tiff-to-svg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 10339494,
+   "ok": true,
+   "outSize": 32639249,
+   "ms": 1318,
+   "w": 3840,
+   "h": 2160
+  },
+  "tiff-to-webp": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 10339494,
+   "ok": true,
+   "outSize": 638964,
+   "ms": 1643,
+   "w": 3840,
+   "h": 2160
+  },
+  "tiff-to-pdf": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 10339494,
+   "ok": true,
+   "outSize": 850994,
+   "ms": 902
+  },
+  "webp-to-avif": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 386584,
+   "ok": true,
+   "outSize": 177379,
+   "ms": 7017,
+   "w": 3840,
+   "h": 2160
+  },
+  "webp-to-bmp": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 386584,
+   "ok": true,
+   "outSize": 24883254,
+   "ms": 465,
+   "w": 3840,
+   "h": 2160
+  },
+  "webp-to-gif": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 386584,
+   "ok": true,
+   "outSize": 2645691,
+   "ms": 1250,
+   "w": 3840,
+   "h": 2160
+  },
+  "webp-to-ico": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 386584,
+   "ok": true,
+   "outSize": 84668,
+   "ms": 2217,
+   "w": 3840,
+   "h": 2160
+  },
+  "webp-to-svg": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 386584,
+   "ok": true,
+   "outSize": 24964161,
+   "ms": 2401,
+   "w": 3840,
+   "h": 2160
+  },
+  "webp-to-tiff": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 386584,
+   "ok": true,
+   "outSize": 33178600,
+   "ms": 537,
+   "w": 3840,
+   "h": 2160
+  },
+  "webp-to-pdf": {
+   "sample": "a 3840 × 2160 photo (an Ubuntu wallpaper)",
+   "inSize": 386584,
+   "ok": true,
+   "outSize": 937637,
+   "ms": 881
+  },
+  "csv-to-ods": {
+   "sample": "a 500-row sales list",
+   "inSize": 27847,
+   "ok": true,
+   "outSize": 87135,
+   "ms": 353,
+   "sheets": 1
+  },
+  "csv-to-tsv": {
+   "sample": "a 500-row sales list",
+   "inSize": 27847,
+   "ok": true,
+   "outSize": 27844,
+   "ms": 194,
+   "sheets": 1
+  },
+  "csv-to-xls": {
+   "sample": "a 500-row sales list",
+   "inSize": 27847,
+   "ok": true,
+   "outSize": 99840,
+   "ms": 247,
+   "sheets": 1
+  },
+  "csv-to-pdf": {
+   "sample": "a 500-row sales list",
+   "inSize": 27847,
+   "ok": true,
+   "outSize": 6297286,
+   "ms": 1386,
+   "sheets": 1
+  },
+  "csv-to-html": {
+   "sample": "a 500-row sales list",
+   "inSize": 27847,
+   "ok": true,
+   "outSize": 65557,
+   "ms": 185,
+   "sheets": 1
+  },
+  "numbers-to-csv": {
+   "sample": "a 500-row sales spreadsheet with two sheets",
+   "inSize": 1152647,
+   "ok": true,
+   "outSize": 29583,
+   "ms": 417,
+   "sheets": 2
+  },
+  "numbers-to-ods": {
+   "sample": "a 500-row sales spreadsheet with two sheets",
+   "inSize": 1152647,
+   "ok": true,
+   "outSize": 97540,
+   "ms": 522,
+   "sheets": 2
+  },
+  "numbers-to-tsv": {
+   "sample": "a 500-row sales spreadsheet with two sheets",
+   "inSize": 1152647,
+   "ok": true,
+   "outSize": 29577,
+   "ms": 329,
+   "sheets": 2
+  },
+  "numbers-to-xls": {
+   "sample": "a 500-row sales spreadsheet with two sheets",
+   "inSize": 1152647,
+   "ok": true,
+   "outSize": 96256,
+   "ms": 344,
+   "sheets": 2
+  },
+  "numbers-to-pdf": {
+   "sample": "a 500-row sales spreadsheet with two sheets",
+   "inSize": 1152647,
+   "ok": true,
+   "outSize": 6705375,
+   "ms": 1405,
+   "sheets": 2
+  },
+  "numbers-to-html": {
+   "sample": "a 500-row sales spreadsheet with two sheets",
+   "inSize": 1152647,
+   "ok": true,
+   "outSize": 67195,
+   "ms": 264,
+   "sheets": 2
+  },
+  "ods-to-csv": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 520444,
+   "ok": true,
+   "outSize": 28850,
+   "ms": 336,
+   "sheets": 2
+  },
+  "ods-to-tsv": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 520444,
+   "ok": true,
+   "outSize": 28844,
+   "ms": 432,
+   "sheets": 2
+  },
+  "ods-to-xls": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 520444,
+   "ok": true,
+   "outSize": 96256,
+   "ms": 316,
+   "sheets": 2
+  },
+  "ods-to-pdf": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 520444,
+   "ok": true,
+   "outSize": 6646463,
+   "ms": 1298,
+   "sheets": 2
+  },
+  "ods-to-html": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 520444,
+   "ok": true,
+   "outSize": 66462,
+   "ms": 455,
+   "sheets": 2
+  },
+  "tsv-to-csv": {
+   "sample": "a 500-row sales list",
+   "inSize": 27844,
+   "ok": true,
+   "outSize": 27847,
+   "ms": 161,
+   "sheets": 1
+  },
+  "tsv-to-ods": {
+   "sample": "a 500-row sales list",
+   "inSize": 27844,
+   "ok": true,
+   "outSize": 87135,
+   "ms": 270,
+   "sheets": 1
+  },
+  "tsv-to-xls": {
+   "sample": "a 500-row sales list",
+   "inSize": 27844,
+   "ok": true,
+   "outSize": 99840,
+   "ms": 216,
+   "sheets": 1
+  },
+  "tsv-to-xlsx": {
+   "sample": "a 500-row sales list",
+   "inSize": 27844,
+   "ok": true,
+   "outSize": 60927,
+   "ms": 232,
+   "sheets": 1
+  },
+  "tsv-to-pdf": {
+   "sample": "a 500-row sales list",
+   "inSize": 27844,
+   "ok": true,
+   "outSize": 6297286,
+   "ms": 1452,
+   "sheets": 1
+  },
+  "tsv-to-html": {
+   "sample": "a 500-row sales list",
+   "inSize": 27844,
+   "ok": true,
+   "outSize": 65557,
+   "ms": 204,
+   "sheets": 1
+  },
+  "xls-to-csv": {
+   "sample": "a 500-row sales workbook with two sheets",
+   "inSize": 96256,
+   "ok": true,
+   "outSize": 28127,
+   "ms": 293,
+   "sheets": 2
+  },
+  "xls-to-ods": {
+   "sample": "a 500-row sales workbook with two sheets",
+   "inSize": 96256,
+   "ok": true,
+   "outSize": 99378,
+   "ms": 371,
+   "sheets": 2
+  },
+  "xls-to-tsv": {
+   "sample": "a 500-row sales workbook with two sheets",
+   "inSize": 96256,
+   "ok": true,
+   "outSize": 28121,
+   "ms": 446,
+   "sheets": 2
+  },
+  "xls-to-pdf": {
+   "sample": "a 500-row sales workbook with two sheets",
+   "inSize": 96256,
+   "ok": true,
+   "outSize": 6330504,
+   "ms": 1646,
+   "sheets": 2
+  },
+  "xls-to-html": {
+   "sample": "a 500-row sales workbook with two sheets",
+   "inSize": 96256,
+   "ok": true,
+   "outSize": 65739,
+   "ms": 315,
+   "sheets": 2
+  },
+  "xlsm-to-csv": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 183799,
+   "ok": true,
+   "outSize": 28127,
+   "ms": 356,
+   "sheets": 2
+  },
+  "xlsm-to-xls": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 183799,
+   "ok": true,
+   "outSize": 96768,
+   "ms": 346,
+   "sheets": 2
+  },
+  "xlsm-to-xlsx": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 183799,
+   "ok": true,
+   "outSize": 76108,
+   "ms": 373,
+   "sheets": 2
+  },
+  "xlsm-to-pdf": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 183799,
+   "ok": true,
+   "outSize": 6330504,
+   "ms": 1720,
+   "sheets": 2
+  },
+  "xlsx-to-ods": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 183821,
+   "ok": true,
+   "outSize": 104426,
+   "ms": 454,
+   "sheets": 2
+  },
+  "xlsx-to-tsv": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 183821,
+   "ok": true,
+   "outSize": 28121,
+   "ms": 364,
+   "sheets": 2
+  },
+  "xlsx-to-xls": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 183821,
+   "ok": true,
+   "outSize": 96768,
+   "ms": 404,
+   "sheets": 2
+  },
+  "xlsx-to-html": {
+   "sample": "a 500-row sales workbook with two sheets and formulas",
+   "inSize": 183821,
+   "ok": true,
+   "outSize": 65739,
+   "ms": 250,
+   "sheets": 2
+  },
+  "eot-to-otf": {
+   "sample": "the Lato Medium font",
+   "inSize": 637316,
+   "ok": true,
+   "outSize": 637068,
+   "ms": 5
+  },
+  "eot-to-woff": {
+   "sample": "the Lato Medium font",
+   "inSize": 637316,
+   "ok": true,
+   "outSize": 328372,
+   "ms": 245
+  },
+  "eot-to-woff2": {
+   "sample": "the Lato Medium font",
+   "inSize": 637316,
+   "ok": true,
+   "outSize": 207768,
+   "ms": 4352
+  },
+  "otf-to-woff": {
+   "sample": "URW Bookman Light Italic, a font with PostScript outlines",
+   "inSize": 102764,
+   "ok": true,
+   "outSize": 76884,
+   "ms": 114
+  },
+  "otf-to-woff2": {
+   "sample": "URW Bookman Light Italic, a font with PostScript outlines",
+   "inSize": 102764,
+   "ok": true,
+   "outSize": 67544,
+   "ms": 1080
+  },
+  "ttf-to-woff": {
+   "sample": "the Lato Medium font",
+   "inSize": 637068,
+   "ok": true,
+   "outSize": 328372,
+   "ms": 340
+  },
+  "woff-to-otf": {
+   "sample": "the Lato Medium font",
+   "inSize": 328372,
+   "ok": true,
+   "outSize": 637068,
+   "ms": 103
+  },
+  "woff-to-woff2": {
+   "sample": "the Lato Medium font",
+   "inSize": 328372,
+   "ok": true,
+   "outSize": 207768,
+   "ms": 4063
+  },
+  "woff2-to-otf": {
+   "sample": "the Lato Medium font",
+   "inSize": 207768,
+   "ok": true,
+   "outSize": 637068,
+   "ms": 228
+  },
+  "woff2-to-woff": {
+   "sample": "the Lato Medium font",
+   "inSize": 207768,
+   "ok": true,
+   "outSize": 328376,
+   "ms": 588
+  },
+  "aac-to-flac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277901,
+   "ok": true,
+   "outSize": 1075232,
+   "ms": 542
+  },
+  "aac-to-m4a": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277901,
+   "ok": true,
+   "outSize": 281431,
+   "ms": 917
+  },
+  "aac-to-mp3": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277901,
+   "ok": true,
+   "outSize": 276524,
+   "ms": 994
+  },
+  "aac-to-ogg": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277901,
+   "ok": true,
+   "outSize": 270084,
+   "ms": 743
+  },
+  "aac-to-opus": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277901,
+   "ok": true,
+   "outSize": 185537,
+   "ms": 1717
+  },
+  "aac-to-wav": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277901,
+   "ok": true,
+   "outSize": 2019406,
+   "ms": 586
+  },
+  "aiff-to-flac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2013238,
+   "ok": true,
+   "outSize": 1095097,
+   "ms": 351
+  },
+  "aiff-to-mp3": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2013238,
+   "ok": true,
+   "outSize": 275270,
+   "ms": 720
+  },
+  "aiff-to-wav": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2013238,
+   "ok": true,
+   "outSize": 2013262,
+   "ms": 327
+  },
+  "flac-to-aac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2101421,
+   "ok": true,
+   "outSize": 279004,
+   "ms": 1070
+  },
+  "flac-to-aiff": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2101421,
+   "ok": true,
+   "outSize": 3019830,
+   "ms": 323
+  },
+  "flac-to-m4a": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2101421,
+   "ok": true,
+   "outSize": 278332,
+   "ms": 1292
+  },
+  "flac-to-ogg": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2101421,
+   "ok": true,
+   "outSize": 266770,
+   "ms": 590
+  },
+  "flac-to-opus": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2101421,
+   "ok": true,
+   "outSize": 184891,
+   "ms": 1427
+  },
+  "flac-to-wav": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2101421,
+   "ok": true,
+   "outSize": 3019878,
+   "ms": 334
+  },
+  "m4a-to-aac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277589,
+   "ok": true,
+   "outSize": 277470,
+   "ms": 1534
+  },
+  "m4a-to-flac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277589,
+   "ok": true,
+   "outSize": 1074155,
+   "ms": 485
+  },
+  "m4a-to-ogg": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277589,
+   "ok": true,
+   "outSize": 269808,
+   "ms": 802
+  },
+  "m4a-to-opus": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277589,
+   "ok": true,
+   "outSize": 185360,
+   "ms": 1772
+  },
+  "m4a-to-wav": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 277589,
+   "ok": true,
+   "outSize": 2015310,
+   "ms": 403
+  },
+  "mp3-to-aac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 275270,
+   "ok": true,
+   "outSize": 277304,
+   "ms": 1461
+  },
+  "mp3-to-flac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 275270,
+   "ok": true,
+   "outSize": 1024651,
+   "ms": 600
+  },
+  "mp3-to-m4a": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 275270,
+   "ok": true,
+   "outSize": 276632,
+   "ms": 1288
+  },
+  "mp3-to-ogg": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 275270,
+   "ok": true,
+   "outSize": 270256,
+   "ms": 729
+  },
+  "mp3-to-opus": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 275270,
+   "ok": true,
+   "outSize": 184891,
+   "ms": 1914
+  },
+  "ogg-to-aac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 573609,
+   "ok": true,
+   "outSize": 277901,
+   "ms": 1451
+  },
+  "ogg-to-flac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 573609,
+   "ok": true,
+   "outSize": 1095097,
+   "ms": 549
+  },
+  "ogg-to-m4a": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 573609,
+   "ok": true,
+   "outSize": 277589,
+   "ms": 1174
+  },
+  "ogg-to-opus": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 573609,
+   "ok": true,
+   "outSize": 184891,
+   "ms": 1754
+  },
+  "ogg-to-wav": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 573609,
+   "ok": true,
+   "outSize": 2013262,
+   "ms": 375
+  },
+  "opus-to-aac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 184891,
+   "ok": true,
+   "outSize": 277607,
+   "ms": 1557
+  },
+  "opus-to-flac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 184891,
+   "ok": true,
+   "outSize": 1133917,
+   "ms": 501
+  },
+  "opus-to-m4a": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 184891,
+   "ok": true,
+   "outSize": 276806,
+   "ms": 1457
+  },
+  "opus-to-mp3": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 184891,
+   "ok": true,
+   "outSize": 275373,
+   "ms": 1222
+  },
+  "opus-to-ogg": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 184891,
+   "ok": true,
+   "outSize": 272587,
+   "ms": 842
+  },
+  "opus-to-wav": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 184891,
+   "ok": true,
+   "outSize": 2191302,
+   "ms": 486
+  },
+  "wav-to-aac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2013262,
+   "ok": true,
+   "outSize": 278138,
+   "ms": 1301
+  },
+  "wav-to-aiff": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2013262,
+   "ok": true,
+   "outSize": 2013238,
+   "ms": 326
+  },
+  "wav-to-flac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2013262,
+   "ok": true,
+   "outSize": 1095097,
+   "ms": 429
+  },
+  "wav-to-m4a": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2013262,
+   "ok": true,
+   "outSize": 277466,
+   "ms": 1375
+  },
+  "wav-to-ogg": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2013262,
+   "ok": true,
+   "outSize": 268513,
+   "ms": 778
+  },
+  "wav-to-opus": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 2013262,
+   "ok": true,
+   "outSize": 184891,
+   "ms": 1650
+  },
+  "wma-to-aac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 198944,
+   "ok": true,
+   "outSize": 278378,
+   "ms": 789
+  },
+  "wma-to-flac": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 198944,
+   "ok": true,
+   "outSize": 962663,
+   "ms": 460
+  },
+  "wma-to-m4a": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 198944,
+   "ok": true,
+   "outSize": 279956,
+   "ms": 824
+  },
+  "wma-to-mp3": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 198944,
+   "ok": true,
+   "outSize": 274643,
+   "ms": 729
+  },
+  "wma-to-ogg": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 198944,
+   "ok": true,
+   "outSize": 220038,
+   "ms": 754
+  },
+  "wma-to-opus": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 198944,
+   "ok": true,
+   "outSize": 184568,
+   "ms": 1464
+  },
+  "wma-to-wav": {
+   "sample": "the 11-second Ubuntu startup sound",
+   "inSize": 198944,
+   "ok": true,
+   "outSize": 2007118,
+   "ms": 374
+  },
+  "mp4-to-aac": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 500395,
+   "ok": true,
+   "outSize": 277741,
+   "ms": 1386
+  },
+  "mp4-to-flac": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 500395,
+   "ok": true,
+   "outSize": 1049701,
+   "ms": 485
+  },
+  "mp4-to-m4a": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 500395,
+   "ok": true,
+   "outSize": 277421,
+   "ms": 1141
+  },
+  "mp4-to-ogg": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 500395,
+   "ok": true,
+   "outSize": 268099,
+   "ms": 919
+  },
+  "mp4-to-opus": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 500395,
+   "ok": true,
+   "outSize": 185360,
+   "ms": 1671
+  },
+  "mp4-to-wav": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 500395,
+   "ok": true,
+   "outSize": 2015310,
+   "ms": 659
+  },
+  "mov-to-m4a": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 500450,
+   "ok": true,
+   "outSize": 277421,
+   "ms": 1256
+  },
+  "mov-to-mp3": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 500450,
+   "ok": true,
+   "outSize": 275988,
+   "ms": 988
+  },
+  "mov-to-wav": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 500450,
+   "ok": true,
+   "outSize": 2015310,
+   "ms": 379
+  },
+  "webm-to-m4a": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 387919,
+   "ok": true,
+   "outSize": 279959,
+   "ms": 1337
+  },
+  "webm-to-mp3": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 387919,
+   "ok": true,
+   "outSize": 275897,
+   "ms": 1132
+  },
+  "webm-to-wav": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 387919,
+   "ok": true,
+   "outSize": 2014030,
+   "ms": 418
+  },
+  "mkv-to-m4a": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 492522,
+   "ok": true,
+   "outSize": 279959,
+   "ms": 1192
+  },
+  "mkv-to-mp3": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 492522,
+   "ok": true,
+   "outSize": 275897,
+   "ms": 948
+  },
+  "mkv-to-wav": {
+   "sample": "an 11-second 640 × 360 video",
+   "inSize": 492522,
+   "ok": true,
+   "outSize": 2014030,
+   "ms": 445
+  }
+ }
+}

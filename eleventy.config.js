@@ -13,6 +13,12 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter('bySlug', (list, slug) => list.find((x) => x.slug === slug));
   eleventyConfig.addFilter('where', (list, key, value) => list.filter((x) => x[key] === value));
   eleventyConfig.addFilter('year', () => new Date().getFullYear());
+  eleventyConfig.addFilter('filesize', (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`));
+  eleventyConfig.addFilter('seconds', (ms) => (ms < 1000 ? 'under a second' : `about ${Math.round(ms / 100) / 10} seconds`));
+  // "a" or "an" by how the format name is spoken: an MP3, an SVG, but a HEIC, a FLAC
+  const AN = new Set(['AVIF', 'AAC', 'AIFF', 'AMR', 'ARW', 'EOT', 'HTML', 'ICO', 'M4A', 'MKV', 'MP3', 'MP4', 'ODS', 'OGG', 'OPUS', 'ORF', 'OTF', 'RW2', 'SVG', 'XLS', 'XLSX', 'XLSM']);
+  eleventyConfig.addFilter('article', (code) => (AN.has(code) ? 'an' : 'a'));
+  eleventyConfig.addFilter('humanDate', (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
   const BUILD_ID = Date.now().toString(36);
   eleventyConfig.addFilter('buildId', () => BUILD_ID);
   // Display spelling of a format code: WEBP -> WebP

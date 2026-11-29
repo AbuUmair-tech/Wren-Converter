@@ -8,7 +8,7 @@ pagination:
 permalink: "/{{ tool.slug }}/"
 eleventyComputed:
   title: "{% if tool.from %}{{ tool.from | fmt }} to {{ tool.to | fmt }} Converter{% else %}{{ tool.name }}{% endif %}: free, no upload"
-  description: "{{ tool.summary }}"
+  description: "{{ tool.description }}"
 ---
 {%- from "icons.njk" import icon -%}
 {%- set cat = categories | bySlug(tool.category) %}
@@ -38,11 +38,33 @@ eleventyComputed:
       <li>Press <strong>Convert</strong>, then download each file or all of them as a ZIP.</li>
     </ol>
 
+    {%- if tool.why %}
+    <h2>Why convert {{ tool.from | fmt }} to {{ tool.to | fmt }}?</h2>
+    <p>{{ tool.why }}</p>
+    {%- endif %}
+
+    {%- set tr = testResults.results[tool.slug] %}
+    {%- if tr and tr.ok %}
+    {%- set pct = ((tr.outSize / tr.inSize - 1) * 100) | round %}
+    <h2>Tested with a real file</h2>
+    <div class="test-result">
+      <p>I converted {{ tr.sample }} on this page with the default settings.</p>
+      <dl>
+        <div><dt>{{ tool.from | fmt }} file</dt><dd>{{ tr.inSize | filesize }}</dd></div>
+        <div><dt>{{ tool.to | fmt }} file</dt><dd>{{ tr.outSize | filesize }}{% if pct != 0 %} <span class="delta {{ 'down' if pct < 0 else 'up' }}">{{ '+' if pct > 0 }}{{ pct }}%</span>{% endif %}</dd></div>
+        {%- if tr.w %}<div><dt>Size in pixels</dt><dd>{{ tr.w }} × {{ tr.h }}</dd></div>{% endif %}
+        {%- if tr.sheets %}<div><dt>Sheets</dt><dd>{{ tr.sheets }}</dd></div>{% endif %}
+        <div><dt>Time</dt><dd>{{ tr.ms | seconds }}</dd></div>
+      </dl>
+      <p class="test-note">Measured in Chrome on a laptop on {{ testResults.meta.date | humanDate }}. The time includes loading the converter, which only happens the first time you use it. Your result depends on your file and your device.</p>
+    </div>
+    {%- endif %}
+
     {%- if fromInfo and toInfo %}
     <h2>{{ tool.from | fmt }} and {{ tool.to | fmt }} compared</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col"></th><th scope="col">{{ tool.from | fmt }}</th><th scope="col">{{ tool.to | fmt }}</th></tr></thead>
+        <thead><tr><th scope="col"><span class="visually-hidden">Property</span></th><th scope="col">{{ tool.from | fmt }}</th><th scope="col">{{ tool.to | fmt }}</th></tr></thead>
         <tbody>
           <tr><th scope="row">Full name</th><td>{{ fromInfo.full }}</td><td>{{ toInfo.full }}</td></tr>
           <tr><th scope="row">Made by</th><td>{{ fromInfo.by }}</td><td>{{ toInfo.by }}</td></tr>
@@ -55,11 +77,41 @@ eleventyComputed:
     {%- endif %}
     {%- endif %}
 
+    {%- if tool.action == "Compress" %}
+    <h2>How to compress an image</h2>
+    <ol>
+      <li>Add your images to the box above. JPG, PNG, WebP and AVIF work, and other formats are saved as JPG.</li>
+      <li>Choose <strong>Quality</strong> for a quick, sensible reduction, or <strong>Target size</strong> and type the largest size you are allowed, in KB.</li>
+      <li>Press <strong>Compress</strong> and download the results. The original files are not changed.</li>
+    </ol>
+    <h2>Which setting should I use?</h2>
+    <p>For photos you will share or put on a website, a quality of 70 to 80% usually looks the same as the original at a fraction of the size. For an upload form with a size limit, such as job applications, exam or visa portals that ask for a photo under 100 KB or 200 KB, use Target size and type that number: the compressor finds the highest quality that fits, and only shrinks the picture's dimensions if even the lowest quality is too big.</p>
+    <p>Screenshots and graphics saved as PNG are made smaller by reducing the number of colours, which usually can't be seen. If a PNG is a photo, saving it as JPG or WebP will make it far smaller still.</p>
+    {%- elif tool.action == "Resize" %}
+    <h2>How to resize an image</h2>
+    <ol>
+      <li>Add your images to the box above.</li>
+      <li>Choose <strong>Pixels</strong> and type a width, a height or both, or choose <strong>Percent</strong> to scale by a percentage.</li>
+      <li>Press <strong>Resize</strong> and download the results, one by one or as a ZIP.</li>
+    </ol>
+    <h2>Picking a size</h2>
+    <p>Phone photos are often 4000 pixels wide, far more than a screen needs. About 1200 to 2000 pixels wide is plenty for websites, email and social media, and makes the file several times smaller. If you type both a width and a height, the image is fitted inside that box without stretching; type just one and the other follows.</p>
+    <p>Making an image bigger than it is can't add detail, so it will look soft. To make a file smaller without changing its dimensions, use the Image Compressor instead.</p>
+    {%- endif %}
+
     {%- if tool.notes and tool.notes.length %}
     <h2>Good to know</h2>
     <ul class="notes">
       {%- for n in tool.notes %}<li>{{ n }}</li>{% endfor %}
     </ul>
+    {%- endif %}
+
+    {%- if tool.from %}
+    {%- for code in [tool.from, tool.to] %}{% set g = formatGuides[code] %}{% if g %}
+    <h2>What is {{ code | article }} {{ code | fmt }} file?</h2>
+    <p>{{ g.what }}</p>
+    <p><strong>Opens in:</strong> {{ g.opens }}</p>
+    {%- endif %}{% endfor %}
     {%- endif %}
 
     <div class="callout">
