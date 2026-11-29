@@ -31,11 +31,24 @@
           {%- set cat = categories | bySlug(slug) %}
           <li><a href="/{{ cat.slug }}-converter/"{% if page.url == "/" + cat.slug + "-converter/" %} aria-current="page"{% endif %}>{{ cat.name }}</a></li>
           {%- endfor %}
+          <li><a href="/compress-image/"{% if page.url == "/compress-image/" %} aria-current="page"{% endif %}>Compress</a></li>
           <li><a href="/tools/"{% if page.url == "/tools/" %} aria-current="page"{% endif %}>All tools</a></li>
         </ul>
       </nav>
 
+      <form class="header-search" id="header-search" action="/tools/" method="get" role="search">
+        <label class="hs-box">
+          {{ icon("search", 18) }}
+          <span class="visually-hidden">Search converters</span>
+          <input type="search" name="q" placeholder="Search: heic to jpg" autocomplete="off" spellcheck="false"
+            role="combobox" aria-expanded="false" aria-controls="hs-results" aria-autocomplete="list" enterkeyhint="go">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <ul class="hs-results" id="hs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </form>
+
       <div class="header-actions">
+        <button class="icon-btn search-toggle" type="button" aria-label="Search converters" aria-expanded="false" aria-controls="header-search">{{ icon("search") }}</button>
         <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme">
           <span class="when-light">{{ icon("moon") }}</span><span class="when-dark">{{ icon("sun") }}</span>
         </button>

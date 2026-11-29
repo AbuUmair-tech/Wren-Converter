@@ -1,0 +1,27 @@
+---
+permalink: /assets/search.json
+eleventyExcludeFromCollections: true
+---
+{#- Everything the header search can find: tools, format pairs and the converter hubs.
+    k = extra words people type for it, p = rank boost (indexed and popular pages first) -#}
+{%- set alias = {
+  JPG: "jpeg", JFIF: "jpeg jpg", TIFF: "tif", HEIC: "iphone apple photo", HEIF: "iphone apple", SVG: "vector",
+  ICO: "icon favicon", PSD: "photoshop", XLSX: "excel", XLS: "excel", XLSM: "excel macro", NUMBERS: "apple mac",
+  ODS: "openoffice libreoffice calc", CSV: "comma", TSV: "tab", TTF: "truetype", OTF: "opentype",
+  MP3: "music song", M4A: "itunes apple", OPUS: "whatsapp voice", MP4: "video", MOV: "video iphone",
+  WEBM: "video", MKV: "video", WMA: "windows", PDF: "document"
+} -%}
+{%- set items = [] -%}
+{%- for cat in categories %}{% if cat.live %}
+{%- set items = (items.push({ n: cat.title, u: "/" + cat.slug + "-converter/", c: "All " + cat.name | lower + " formats", k: cat.slug + " converter convert", p: 3 }), items) -%}
+{%- endif %}{% endfor -%}
+{%- for t in tools %}{% if t.live %}
+{%- set catName = (categories | bySlug(t.category)).name -%}
+{%- if t.from -%}
+{%- set items = (items.push({ n: t | toolName, u: "/" + t.slug + "/", c: catName, f: t.from | lower, t: t.to | lower, k: (alias[t.from] or "") + " " + (alias[t.to] or ""), a: alias[t.from] or "", p: (2 if t.popular else 0) + (1 if t.index else 0) }), items) -%}
+{%- else -%}
+{%- set extra = "compress compressor reduce smaller shrink size kb mb optimize optimise jpg png webp avif photo picture" if t.action == "Compress" else "resize resizer scale dimensions width height pixels smaller bigger jpg png webp photo picture" -%}
+{%- set items = (items.push({ n: t.name, u: "/" + t.slug + "/", c: catName, k: extra + " " + t.slug, p: 4 }), items) -%}
+{%- endif %}
+{%- endif %}{% endfor -%}
+{{ items | dump | safe }}

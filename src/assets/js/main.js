@@ -17,7 +17,128 @@
   navBtn?.addEventListener('click', () => {
     const open = nav.classList.toggle('is-open');
     navBtn.setAttribute('aria-expanded', String(open));
+    if (open) setSearchOpen(false);
   });
+
+  // ---------- Header search ----------
+  const hs = document.getElementById('header-search');
+  const hsInput = hs && $('input', hs);
+  const hsList = hs && $('.hs-results', hs);
+  const hsBtn = $('.search-toggle');
+  let index = null, loading = null, hits = [], active = -1;
+
+  function setSearchOpen(open) {
+    if (!hs || !hsBtn) return;
+    hs.classList.toggle('is-open', open);
+    hsBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      nav?.classList.remove('is-open');
+      navBtn?.setAttribute('aria-expanded', 'false');
+      hsInput.focus();
+    } else closeResults();
+  }
+  hsBtn?.addEventListener('click', () => setSearchOpen(!hs.classList.contains('is-open')));
+
+  const loadIndex = () => loading ||= fetch('/assets/search.json').then((r) => r.json()).then((d) => {
+    index = d.map((it) => ({ ...it, words: `${it.n} ${it.f || ''} ${it.t || ''} ${it.k} ${it.c}`.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean) }));
+  }).catch(() => { loading = null; });
+
+  // When results tie, the target most people want comes first
+  const COMMON = { jpg: 1, mp3: 1, xlsx: 1, woff2: 1, png: .5, pdf: .5, csv: .5, wav: .5, ttf: .5 };
+  const STOP = new Set(['to', 'into', 'convert', 'converter', 'conversion', 'file', 'files', 'online', 'free', 'a', 'an', 'the', 'format', 'from', 'and', 'in']);
+  const queryWords = (q) => {
+    const all = q.toLowerCase().replace(/([a-z])2([a-z])/g, '$1 $2').split(/[^a-z0-9]+/).filter(Boolean)
+      .map((w) => (w === 'jpeg' ? 'jpg' : w === 'tif' ? 'tiff' : w));
+    const kept = all.filter((w) => !STOP.has(w));
+    return kept.length ? kept : all;
+  };
+
+  function find(q) {
+    const words = queryWords(q);
+    if (!words.length || !index) return [];
+    const out = [];
+    for (const it of index) {
+      let score = it.p + (COMMON[it.t] || 0);
+      const ok = words.every((w, i) => {
+        if (it.f === w || it.t === w) {
+          // "png jpg" means PNG to JPG, so the order of the words counts
+          score += 6 + (i === 0 && it.f === w ? 4 : 0) + (i === words.length - 1 && it.t === w ? 3 : 0);
+          return true;
+        }
+        if (it.words.includes(w)) { score += 3 + (it.a && it.a.split(' ').includes(w) ? 2 : 0); return true; }
+        if (w.length > 1 && it.words.some((x) => x.startsWith(w))) { score += 1; return true; }
+        return false;
+      });
+      if (ok) out.push([score, it]);
+    }
+    return out.sort((a, b) => b[0] - a[0]).slice(0, 8).map((x) => x[1]);
+  }
+
+  const highlight = (name, words) => {
+    const alt = words.map((w) => w.replace(/[^a-z0-9]/g, '')).filter(Boolean).join('|');
+    return alt ? esc(name).replace(new RegExp(`\\b(${alt})`, 'gi'), '<mark>$1</mark>') : esc(name);
+  };
+
+  function closeResults() {
+    if (!hsList) return;
+    hsList.hidden = true;
+    hsInput.setAttribute('aria-expanded', 'false');
+    hsInput.removeAttribute('aria-activedescendant');
+    active = -1;
+  }
+
+  function setActive(i) {
+    active = i;
+    $$('li[role="option"]', hsList).forEach((li, n) => li.setAttribute('aria-selected', String(n === i)));
+    const li = i >= 0 ? document.getElementById(`hs-opt-${i}`) : null;
+    if (li) { hsInput.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+    else hsInput.removeAttribute('aria-activedescendant');
+  }
+
+  async function renderResults() {
+    const q = hsInput.value.trim();
+    if (!q) return closeResults();
+    if (!index) { await loadIndex(); if (hsInput.value.trim() !== q) return; }
+    hits = find(q);
+    const words = queryWords(q);
+    hsList.innerHTML = hits.length
+      ? hits.map((it, i) => `<li role="option" id="hs-opt-${i}" aria-selected="false"><a href="${it.u}" tabindex="-1"><span>${highlight(it.n, words)}</span><small>${esc(it.c)}</small></a></li>`).join('')
+      : `<li class="hs-empty">Nothing found for “${esc(q)}”. <a href="/tools/">See all tools</a> or <a href="/contact/">ask for a format</a>.</li>`;
+    hsList.hidden = false;
+    hsInput.setAttribute('aria-expanded', 'true');
+    setActive(hits.length ? 0 : -1);
+  }
+
+  if (hs) {
+    hsInput.addEventListener('focus', () => { loadIndex(); if (hsInput.value.trim()) renderResults(); });
+    hsInput.addEventListener('input', renderResults);
+    hsInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!hits.length || hsList.hidden) return;
+        e.preventDefault();
+        setActive((active + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length);
+      } else if (e.key === 'Escape') {
+        if (!hsList.hidden) closeResults();
+        else if (hs.classList.contains('is-open')) { setSearchOpen(false); hsBtn.focus(); }
+        else hsInput.blur();
+      }
+    });
+    hs.addEventListener('submit', (e) => {
+      // Enter opens the highlighted result; with no match it falls back to the All tools page
+      const hit = hits[active];
+      if (hit && !hsList.hidden) { e.preventDefault(); location.href = hit.u; }
+    });
+    document.addEventListener('click', (e) => { if (!hs.contains(e.target) && !hsBtn?.contains(e.target)) closeResults(); });
+    document.addEventListener('keydown', (e) => {
+      // "/" jumps to search, unless you are typing somewhere
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = document.activeElement;
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      e.preventDefault();
+      if (hsBtn && getComputedStyle(hsBtn).display !== 'none') setSearchOpen(true);
+      else hsInput.focus();
+    });
+  }
 
   // ---------- Toast ----------
   const toastEl = $('.toast');
@@ -600,4 +721,7 @@
     });
     $('[data-no-results]').hidden = any;
   });
+  // The header search falls back to /tools/?q=..., so start the list filtered
+  const q0 = new URLSearchParams(location.search).get('q');
+  if (search && q0) { search.value = q0; search.dispatchEvent(new Event('input')); }
 })();
