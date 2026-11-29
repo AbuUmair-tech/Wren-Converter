@@ -1,0 +1,87 @@
+---
+layout: layouts/base.njk
+permalink: /sitemap/
+title: Sitemap
+description: Every page on WrenConvert in one place, from the image, spreadsheet, font and audio converters to the help and policy pages.
+---
+{%- from "icons.njk" import icon -%}
+{%- set live = tools | where("live", true) -%}
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Sitemap</span></nav>
+    <h1>Sitemap</h1>
+    <p class="lede">Every page on WrenConvert in one place: {{ live.length }} converters and tools in {{ categories.length }} families, plus the pages that explain how the site works.</p>
+    <nav class="sm-jump" aria-label="Jump to a section">
+      <a href="#site">Site pages</a>
+      {%- for cat in categories %}
+      <a href="#{{ cat.slug }}">{{ cat.name }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</section>
+
+<section class="section sm">
+  <div class="container">
+    <div class="sm-block" id="site">
+      <h2>Site pages</h2>
+      <div class="sm-cols sm-cols-wide">
+        <div>
+          <h3>Start here</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/">All tools</a></li>
+            <li><a href="/how-it-works/">How it works</a></li>
+            <li><a href="/faq/">Frequently asked questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Converters</h3>
+          <ul>
+            {%- for cat in categories %}
+            <li><a href="/{{ cat.slug }}-converter/">{{ cat.title }}</a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3>About WrenConvert</h3>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    {%- for cat in categories %}
+    {%- set catTools = live | inCategory(cat.slug) %}
+    {%- set catGroup = catalog.groups | bySlug(cat.slug) %}
+    <div class="sm-block" id="{{ cat.slug }}">
+      <h2><span class="cat-icon cat-{{ cat.slug }}">{{ icon(cat.icon, 18) }}</span> <a href="/{{ cat.slug }}-converter/">{{ cat.title }}</a> <span class="sm-count">{{ catTools.length }} pages</span></h2>
+      {%- set extras = [] %}{% for t in catTools %}{% if not t.from %}{% set extras = (extras.push(t), extras) %}{% endif %}{% endfor %}
+      {%- if extras.length %}
+      <ul class="sm-tools">
+        {%- for t in extras %}
+        <li><a href="/{{ t.slug }}/">{{ t.name }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      <div class="sm-cols">
+        {%- for f in catGroup.formats %}{% set fromTools = catTools | where("from", f) %}{% if fromTools.length %}
+        <div>
+          <h3>From {{ f | fmt }}</h3>
+          <ul>
+            {%- for t in fromTools %}
+            <li><a href="/{{ t.slug }}/">{{ t | toolName }}</a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}{% endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+
+    <p class="muted sm-foot">Looking for a format that isn't here? <a href="/contact/">Tell me</a> and I'll look at adding it. Search engines can use the <a href="/sitemap.xml">XML sitemap</a>.</p>
+  </div>
+</section>

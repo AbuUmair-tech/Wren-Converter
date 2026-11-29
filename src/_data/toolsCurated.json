@@ -101,7 +101,7 @@
     "action": "Compress",
     "name": "Image Compressor",
     "popular": true,
-    "summary": "Make JPG, PNG and WebP images smaller while keeping them sharp. Pick a target size in KB or a quality level."
+    "summary": "Make JPG, PNG and WebP images smaller without visible quality loss. Smart mode checks every result against your original, or pick a target size in KB."
   },
   {
     "slug": "resize-image",

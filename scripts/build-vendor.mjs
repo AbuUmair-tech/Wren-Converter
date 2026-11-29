@@ -9,7 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'src/assets/vendor');
 mkdirSync(out, { recursive: true });
 
-const entries = ['heic', 'utif', 'psd', 'gif', 'pdf', 'zip', 'pako', 'avif', 'webp', 'xlsx', 'fonts'];
+const entries = ['heic', 'utif', 'psd', 'gif', 'pdf', 'zip', 'pako', 'avif', 'webp', 'jpeg', 'oxipng', 'resize', 'quant', 'xlsx', 'fonts'];
 const stamp = join(out, '.built');
 const lock = statSync(join(root, 'package-lock.json')).mtimeMs;
 if (existsSync(stamp) && statSync(stamp).mtimeMs > lock && process.argv[2] !== '--force') {
@@ -34,6 +34,9 @@ await build({
 copyFileSync(join(root, 'node_modules/@jsquash/avif/codec/enc/avif_enc.wasm'), join(out, 'avif_enc.wasm'));
 copyFileSync(join(root, 'node_modules/@jsquash/webp/codec/enc/webp_enc.wasm'), join(out, 'webp_enc.wasm'));
 copyFileSync(join(root, 'node_modules/fonteditor-core/woff2/woff2.wasm'), join(out, 'woff2.wasm'));
+copyFileSync(join(root, 'node_modules/@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm'), join(out, 'mozjpeg_enc.wasm'));
+copyFileSync(join(root, 'node_modules/@jsquash/oxipng/codec/pkg/squoosh_oxipng_bg.wasm'), join(out, 'squoosh_oxipng_bg.wasm'));
+copyFileSync(join(root, 'node_modules/@jsquash/resize/lib/resize/pkg/squoosh_resize_bg.wasm'), join(out, 'squoosh_resize_bg.wasm'));
 // ffmpeg.wasm ships as browser-ready ES modules plus a worker; copy them as they are
 mkdirSync(join(out, 'ffmpeg/core'), { recursive: true });
 for (const f of ['classes.js', 'const.js', 'errors.js', 'index.js', 'types.js', 'utils.js', 'worker.js']) {

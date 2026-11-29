@@ -140,6 +140,92 @@
     });
   }
 
+  // ---------- Before / after viewer ----------
+  let cmp;
+  function openCompare(it, afterLabel) {
+    if (!cmp) {
+      cmp = document.createElement('dialog');
+      cmp.className = 'cmp-dialog';
+      cmp.setAttribute('aria-labelledby', 'cmp-title');
+      cmp.innerHTML = `
+        <div class="cmp-head">
+          <h2 id="cmp-title">Compare</h2>
+          <span class="cmp-info" data-cmp-info></span>
+          <button type="button" class="icon-btn" data-cmp-close aria-label="Close">${'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'}</button>
+        </div>
+        <div class="cmp-stage" data-cmp-stage tabindex="0" role="region" aria-label="Original and result, side by side">
+          <div class="cmp-inner" data-cmp-inner>
+            <img alt="Original" data-cmp-before draggable="false">
+            <div class="cmp-after" data-cmp-clip><img alt="Result" data-cmp-after draggable="false"></div>
+            <div class="cmp-line" data-cmp-line></div>
+          </div>
+          <span class="cmp-tag cmp-tag-l">Original</span><span class="cmp-tag cmp-tag-r" data-cmp-after-label></span>
+        </div>
+        <div class="cmp-foot">
+          <input type="range" min="0" max="100" value="50" step="0.1" data-cmp-range aria-label="Move the divider between original and result">
+          <button type="button" class="btn btn-sm" data-cmp-zoom aria-pressed="false">Zoom to 100%</button>
+        </div>
+        <p class="cmp-hint">Drag across the picture or use the slider. Zoom in to check fine detail; differences hide at normal size.</p>`;
+      document.body.append(cmp);
+      const stage = $('[data-cmp-stage]', cmp), inner = $('[data-cmp-inner]', cmp), range = $('[data-cmp-range]', cmp);
+      const set = (pct) => {
+        pct = Math.max(0, Math.min(100, pct));
+        $('[data-cmp-clip]', cmp).style.clipPath = `inset(0 0 0 ${pct}%)`;
+        $('[data-cmp-line]', cmp).style.left = `${pct}%`;
+        range.value = pct;
+      };
+      cmp.setDivider = set;
+      // Fit: as large as the window allows, never bigger than the real picture. Zoom: real size.
+      cmp.layout = () => {
+        const [W, H] = cmp.size;
+        const fit = Math.min(stage.clientWidth, W, (window.innerHeight * 0.62) * W / H);
+        inner.style.width = `${stage.classList.contains('is-zoom') ? W : Math.max(1, Math.floor(fit))}px`;
+      };
+      window.addEventListener('resize', () => cmp.open && cmp.layout());
+      range.addEventListener('input', () => set(+range.value));
+      let dragging = false;
+      const fromPointer = (e) => { const r = inner.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
+      stage.addEventListener('pointerdown', (e) => { if (stage.classList.contains('is-zoom') && e.pointerType !== 'mouse') return; dragging = true; stage.setPointerCapture(e.pointerId); fromPointer(e); });
+      stage.addEventListener('pointermove', (e) => { if (dragging) fromPointer(e); });
+      stage.addEventListener('pointerup', () => { dragging = false; });
+      stage.addEventListener('pointercancel', () => { dragging = false; });
+      $('[data-cmp-zoom]', cmp).addEventListener('click', (e) => {
+        const on = stage.classList.toggle('is-zoom');
+        cmp.layout();
+        e.currentTarget.setAttribute('aria-pressed', String(on));
+        e.currentTarget.textContent = on ? 'Fit to screen' : 'Zoom to 100%';
+        if (on) { // start on the middle of the picture
+          stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+          stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
+        }
+      });
+      $('[data-cmp-close]', cmp).addEventListener('click', () => cmp.close());
+      cmp.addEventListener('click', (e) => { if (e.target === cmp) cmp.close(); });
+      cmp.addEventListener('close', () => {
+        $('[data-cmp-after]', cmp).removeAttribute('src');
+        $('[data-cmp-before]', cmp).removeAttribute('src');
+      });
+    }
+    const r = it.result;
+    r.url ||= URL.createObjectURL(r.blob);
+    const before = $('[data-cmp-before]', cmp), after = $('[data-cmp-after]', cmp), inner = $('[data-cmp-inner]', cmp);
+    before.src = it.thumb;
+    after.src = r.url;
+    // Both pictures are shown at the result's size, so a resized image lines up with its original
+    cmp.size = [r.width, r.height];
+    inner.style.aspectRatio = `${r.width} / ${r.height}`;
+    $('[data-cmp-after-label]', cmp).textContent = afterLabel;
+    $('[data-cmp-info]', cmp).textContent = `${fmtSize(it.file.size)} → ${fmtSize(r.blob.size)}`;
+    const stage = $('[data-cmp-stage]', cmp), zoom = $('[data-cmp-zoom]', cmp);
+    stage.classList.remove('is-zoom');
+    zoom.setAttribute('aria-pressed', 'false');
+    zoom.textContent = 'Zoom to 100%';
+    cmp.setDivider(50);
+    cmp.showModal();
+    cmp.layout();
+  }
+
+
   // ---------- Toast ----------
   const toastEl = $('.toast');
   let toastTimer;
@@ -346,6 +432,7 @@
   };
   const converters = $$('[data-converter]');
   const ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>';
+  const ICON_COMPARE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 2v20"/></svg>';
   const ICON_X = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 
   converters.forEach((box) => {
@@ -373,7 +460,7 @@
     // ---- options (remembered while the visitor changes format) ----
     const o = {
       quality: mode === 'compress' ? 70 : 85, background: '#ffffff', width: '', page: 'fit', merge: true,
-      cmode: 'quality', targetKB: 200, format: 'same', rmode: 'px', rw: '', rh: '', percent: 50,
+      cmode: 'smart', targetKB: 200, format: 'same', rmode: 'px', rw: '', rh: '', percent: 50,
       sheets: 'all', separator: ',', bom: true, bitrate: '',
     };
     const seg = (key, choices) => `<div class="seg" role="radiogroup">${choices.map(([v, l]) =>
@@ -416,9 +503,14 @@
         }
         if (NO_ALPHA.has(to) && to !== 'PDF') h += `<label class="field field-color"><span>Background</span><input type="color" value="${o.background}" data-opt="background" title="Fills transparent areas"></label>`;
       } else if (mode === 'compress') {
-        h += `<div class="field"><span>Make smaller by</span>${seg('cmode', [['quality', 'Quality'], ['size', 'Target size']])}</div>`;
-        h += o.cmode === 'quality' ? qualityField
-          : `<label class="field field-num"><span>Max size (KB)</span><input type="number" min="5" step="10" inputmode="numeric" value="${o.targetKB}" data-opt="targetKB"></label>`;
+        h += `<div class="field"><span>Compression</span>${seg('cmode', [['smart', 'Smart'], ['quality', 'Custom'], ['size', 'Target size']])}</div>`;
+        if (o.cmode === 'quality') h += qualityField;
+        if (o.cmode === 'size') h += `<label class="field field-num"><span>Max size (KB)</span><input type="number" min="5" step="10" inputmode="numeric" value="${o.targetKB}" data-opt="targetKB"></label>`;
+        h += `<p class="opt-hint">${{
+          smart: 'Finds the smallest file that still looks the same as your original. Each image gets its own setting.',
+          quality: 'You choose the quality. Lower is smaller; each result shows how close it stays to the original.',
+          size: 'Keeps the best quality that fits. If even that is too big, the picture is made a little smaller instead of blocky.',
+        }[o.cmode]}</p>`;
         h += formatSelect([['same', 'Same as original'], ['JPG', 'JPG'], ['WEBP', 'WebP'], ['AVIF', 'AVIF'], ['PNG', 'PNG']]);
       } else if (mode === 'resize') {
         h += `<div class="field"><span>Resize by</span>${seg('rmode', [['px', 'Pixels'], ['pct', 'Percent']])}</div>`;
@@ -547,12 +639,15 @@
         if (it.state === 'done' && it.result) {
           const r = it.result;
           const pct = Math.max(-99, Math.round((r.blob.size / it.file.size - 1) * 100));
-          meta = `${esc(extOf(it.file.name))} ${fmtSize(it.file.size)} → <strong>${esc(extOf(r.name))} ${fmtSize(r.blob.size)}</strong>${pct ? ` <span class="delta ${pct < 0 ? 'down' : 'up'}">${pct > 0 ? '+' : ''}${pct}%</span>` : ''}${r.width ? ` · ${r.width}×${r.height}` : ''}${r.sheets > 1 ? ` · ${r.sheets} sheets` : ''}${r.font ? ` · ${esc(r.font)}` : ''}${r.unchanged ? ' · already as small as it gets' : ''}`;
+          meta = `${esc(extOf(it.file.name))} ${fmtSize(it.file.size)} → <strong>${esc(extOf(r.name))} ${fmtSize(r.blob.size)}</strong>${pct ? ` <span class="delta ${pct < 0 ? 'down' : 'up'}">${pct > 0 ? '+' : ''}${pct}%</span>` : ''}${r.width ? ` · ${r.width}×${r.height}` : ''}${r.sheets > 1 ? ` · ${r.sheets} sheets` : ''}${r.font ? ` · ${esc(r.font)}` : ''}${r.unchanged ? ` · ${esc(r.unchanged)}` : ''}${mode === 'compress' && !r.unchanged && r.match != null ? ` · <span class="match${r.match >= 0.993 ? ' is-same' : ''}" title="How closely the result matches your original (structural similarity)">${r.lossless || r.match >= 0.99995 ? 'no visible change' : `${(Math.floor(r.match * 1000) / 10).toFixed(1)}% match`}</span>` : ''}`;
           right = resultRow(r);
+          if ((mode === 'compress' || mode === 'resize') && !r.unchanged && it.thumb) right = `<span class="file-actions"><button type="button" class="btn btn-sm btn-compare" data-compare="${i}">${ICON_COMPARE}<span>Compare</span></button>${right}</span>`;
         }
         if (it.state === 'done' && !it.result) right = '<span class="file-status">Added to PDF</span>';
         if (it.state === 'error') { meta = `<span class="file-error">${esc(it.error)}</span>`; right = '<span class="file-status is-error">Failed</span>'; }
         li.innerHTML = `${thumb}<div class="file-info"><div class="file-name">${esc(it.file.name)}</div><div class="file-meta">${meta}</div></div>${right}<button type="button" class="icon-btn file-remove" aria-label="Remove ${esc(it.file.name)}"${busy ? ' disabled' : ''}>${ICON_X}</button>`;
+        const cmpBtn = $('[data-compare]', li);
+        if (cmpBtn) cmpBtn.onclick = () => openCompare(it, mode === 'resize' ? 'Resized' : 'Compressed');
         $('.file-remove', li).onclick = () => {
           dropResult(it);
           if (it.thumb) URL.revokeObjectURL(it.thumb);
@@ -623,8 +718,9 @@
         for (const it of todo) {
           try {
             if (mode === 'compress') {
+              setStatus(it, o.cmode === 'smart' ? 'Finding best quality' : 'Compressing');
               it.result = await E.compress(it.file, {
-                quality: o.quality / 100, targetKB: o.cmode === 'size' ? num(o.targetKB) : undefined,
+                mode: o.cmode, quality: o.quality / 100, targetKB: o.cmode === 'size' ? num(o.targetKB) : undefined,
                 format: o.format === 'same' ? undefined : o.format,
               });
             } else if (mode === 'resize') {

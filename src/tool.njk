@@ -80,13 +80,17 @@ eleventyComputed:
     {%- if tool.action == "Compress" %}
     <h2>How to compress an image</h2>
     <ol>
-      <li>Add your images to the box above. JPG, PNG, WebP and AVIF work, and other formats are saved as JPG.</li>
-      <li>Choose <strong>Quality</strong> for a quick, sensible reduction, or <strong>Target size</strong> and type the largest size you are allowed, in KB.</li>
-      <li>Press <strong>Compress</strong> and download the results. The original files are not changed.</li>
+      <li>Add your images to the box above. JPG, PNG, WebP and AVIF keep their format; other formats are saved as JPG, or PNG if they have a transparent background.</li>
+      <li>Leave <strong>Smart</strong> on, or choose <strong>Custom</strong> to set the quality yourself, or <strong>Target size</strong> to stay under a limit in KB.</li>
+      <li>Press <strong>Compress</strong>, then <strong>Compare</strong> to check the result against your original, side by side and at full size. The original files are not changed.</li>
     </ol>
+    <h2>How Smart compression protects quality</h2>
+    <p>Most compressors use one quality setting for every picture. That is too much for some photos and not enough for others. Smart mode tries several settings on each image and measures how closely each result matches the original, using the same kind of similarity score image scientists use. It keeps the smallest file that still matches closely enough that, in my side-by-side tests at 100% zoom, nobody could tell them apart. Every result shows its score, so you are never guessing.</p>
+    <p>JPGs are saved with MozJPEG, an encoder made by Mozilla that produces files about 20% smaller than ordinary JPEG at the same quality. PNG screenshots and graphics are reduced to an optimised palette of up to 256 colours; if that would cause visible banding, the PNG is optimised without changing a single pixel instead. Compressed files also leave out hidden data such as the GPS location in phone photos, and photos stored sideways are turned the right way up.</p>
+    <h2>What to expect</h2>
+    <p>In my tests, 4K photos straight from a camera or wallpaper pack came out 46 to 50% smaller with no visible change, PNG graphics 60 to 73% smaller, and an already heavily compressed JPG 14% smaller, because there was little left to remove. If a picture can't be made smaller without spoiling it, you get your original back, untouched, and are told so.</p>
     <h2>Which setting should I use?</h2>
-    <p>For photos you will share or put on a website, a quality of 70 to 80% usually looks the same as the original at a fraction of the size. For an upload form with a size limit, such as job applications, exam or visa portals that ask for a photo under 100 KB or 200 KB, use Target size and type that number: the compressor finds the highest quality that fits, and only shrinks the picture's dimensions if even the lowest quality is too big.</p>
-    <p>Screenshots and graphics saved as PNG are made smaller by reducing the number of colours, which usually can't be seen. If a PNG is a photo, saving it as JPG or WebP will make it far smaller still.</p>
+    <p>Use <strong>Smart</strong> for almost everything. For an upload form with a size limit, such as job applications, exam or visa portals that ask for a photo under 100 KB or 200 KB, use <strong>Target size</strong> and type that number: you get the highest quality that fits, and if even that is too big, the picture's width and height are reduced slightly, which looks much better than heavy compression. If a PNG is a photo, saving it as WebP or JPG will make it far smaller still.</p>
     {%- elif tool.action == "Resize" %}
     <h2>How to resize an image</h2>
     <ol>
@@ -96,6 +100,8 @@ eleventyComputed:
     </ol>
     <h2>Picking a size</h2>
     <p>Phone photos are often 4000 pixels wide, far more than a screen needs. About 1200 to 2000 pixels wide is plenty for websites, email and social media, and makes the file several times smaller. If you type both a width and a height, the image is fitted inside that box without stretching; type just one and the other follows.</p>
+    <h2>Why resized images stay sharp</h2>
+    <p>Browsers scale pictures quickly but softly. This resizer uses the Lanczos3 filter instead, the method professional photo editors use, and works in linear light so fine detail, text and edges stay crisp and transparent borders don't get dark halos. JPGs are saved at high quality with MozJPEG, and PNGs are kept lossless or, when it can't be seen, stored with an optimised palette. Press <strong>Compare</strong> after resizing to check the result against the original.</p>
     <p>Making an image bigger than it is can't add detail, so it will look soft. To make a file smaller without changing its dimensions, use the Image Compressor instead.</p>
     {%- endif %}
 

@@ -6,6 +6,36 @@ const VENDOR = '/assets/vendor/';
 const libs = {};
 const load = (name) => (libs[name] ||= import(`${VENDOR}${name}.js`));
 
+// Heavy codecs run in a Web Worker so the page never freezes. Browsers without
+// module workers run the same code on the page instead.
+let worker, seq = 0;
+const waiting = new Map();
+const inPage = (op, args) => import('./codecs.js').then((c) => c[op](...args));
+function codec(op, ...args) {
+  if (worker === undefined) {
+    try {
+      worker = new Worker('/assets/js/codec-worker.js', { type: 'module' });
+      worker.onmessage = ({ data }) => {
+        const w = waiting.get(data.id);
+        if (!w) return;
+        waiting.delete(data.id);
+        if (data.error) w.reject(new Error(data.error)); else w.resolve(data.out);
+      };
+      worker.onerror = () => {
+        worker = null;
+        for (const w of waiting.values()) inPage(w.op, w.args).then(w.resolve, w.reject);
+        waiting.clear();
+      };
+    } catch (e) { worker = null; }
+  }
+  if (!worker) return inPage(op, args);
+  return new Promise((resolve, reject) => {
+    const id = ++seq;
+    waiting.set(id, { resolve, reject, op, args });
+    worker.postMessage({ id, op, args });
+  });
+}
+
 export const MIME = {
   JPG: 'image/jpeg', JFIF: 'image/jpeg', PNG: 'image/png', WEBP: 'image/webp', AVIF: 'image/avif',
   GIF: 'image/gif', BMP: 'image/bmp', TIFF: 'image/tiff', TGA: 'image/x-tga', ICO: 'image/x-icon',
@@ -305,6 +335,28 @@ function draw(img, w, h, background) {
   return c;
 }
 
+/**
+ * Like draw(), but resamples with a Lanczos3 filter in linear light, which keeps fine
+ * detail and edges sharper than the browser's own scaling. Falls back to draw().
+ */
+async function drawHQ(img, w, h, background) {
+  if (img.vector || (w === img.width && h === img.height) || img.width * img.height > 60e6) return draw(img, w, h, background);
+  try {
+    const out = await codec('resize', pixels(draw(img, img.width, img.height)), w, h);
+    const c = imageDataToCanvas(new Uint8ClampedArray(out.data.buffer || out.data), w, h);
+    if (!background) return c;
+    const flat = document.createElement('canvas');
+    flat.width = w; flat.height = h;
+    const ctx = flat.getContext('2d');
+    ctx.fillStyle = background; ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(c, 0, 0);
+    return flat;
+  } catch (e) {
+    console.warn('Lanczos resize unavailable, using the browser', e);
+    return draw(img, w, h, background);
+  }
+}
+
 const pixels = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height);
 const hasTransparency = (data) => { for (let i = 3; i < data.length; i += 4) if (data[i] < 255) return true; return false; };
 
@@ -410,48 +462,6 @@ async function encodeSvg(c) {
   return new Blob([svg], { type: MIME.SVG });
 }
 
-// ---------------------------------------------------------------- PNG optimiser
-
-let crcTable;
-function crc32(bytes, start, end) {
-  if (!crcTable) {
-    crcTable = new Uint32Array(256);
-    for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; crcTable[n] = c >>> 0; }
-  }
-  let c = 0xffffffff;
-  for (let i = start; i < end; i++) c = crcTable[(c ^ bytes[i]) & 255] ^ (c >>> 8);
-  return (c ^ 0xffffffff) >>> 0;
-}
-
-/** Lossy PNG compression: reduce to a palette of `colors` and write an indexed PNG */
-async function encodePngQuantized(c, colors) {
-  const [{ quantize, applyPalette }, { deflate }] = await Promise.all([load('gif'), load('pako')]);
-  const { data, width: w, height: h } = pixels(c);
-  const palette = quantize(data, colors, { format: 'rgba4444' });
-  const index = applyPalette(data, palette, 'rgba4444');
-  const raw = new Uint8Array((w + 1) * h);
-  for (let y = 0; y < h; y++) raw.set(index.subarray(y * w, y * w + w), y * (w + 1) + 1);
-  const idat = deflate(raw, { level: 9 });
-  const alpha = palette.some((p) => (p[3] ?? 255) < 255);
-  const chunks = [];
-  const chunk = (type, body) => {
-    const u = new Uint8Array(12 + body.length), v = new DataView(u.buffer);
-    v.setUint32(0, body.length);
-    for (let i = 0; i < 4; i++) u[4 + i] = type.charCodeAt(i);
-    u.set(body, 8);
-    v.setUint32(8 + body.length, crc32(u, 4, 8 + body.length));
-    chunks.push(u);
-  };
-  const ihdr = new Uint8Array(13), iv = new DataView(ihdr.buffer);
-  iv.setUint32(0, w); iv.setUint32(4, h); ihdr[8] = 8; ihdr[9] = 3;
-  chunk('IHDR', ihdr);
-  chunk('PLTE', Uint8Array.from(palette.flatMap((p) => [p[0], p[1], p[2]])));
-  if (alpha) chunk('tRNS', Uint8Array.from(palette.map((p) => p[3] ?? 255)));
-  chunk('IDAT', idat);
-  chunk('IEND', new Uint8Array(0));
-  return new Blob([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), ...chunks], { type: MIME.PNG });
-}
-
 // ---------------------------------------------------------------- public API
 
 /**
@@ -463,7 +473,7 @@ export async function encode(img, target, opts = {}) {
   const [w, h] = targetSize(img.width, img.height, opts);
   if (target === 'ICO') return encodeIco(w === img.width && h === img.height ? img : { ...img, src: draw(img, w, h), width: w, height: h });
   const bg = NO_ALPHA.has(target) ? (opts.background || '#ffffff') : null;
-  const c = draw(img, w, h, bg);
+  const c = await drawHQ(img, w, h, bg);
   switch (target) {
     case 'JPG': case 'JFIF': return canvasBlob(c, 'image/jpeg', q);
     case 'PNG': return canvasBlob(c, 'image/png');
@@ -531,52 +541,192 @@ export async function toPdf(files, opts = {}, onEach = () => {}) {
   return results;
 }
 
+// ---------------------------------------------------------------- compression
+
+// "Looks the same" bar, set by comparing real photos, screenshots and graphics at 100%
+// zoom: above it, differences could not be seen side by side.
+const LOOKS_SAME = (s) => s.mean >= 0.993 && s.p1 >= 0.978;
+
+async function decodePixels(blob, w, h) {
+  let src;
+  try { src = await createImageBitmap(blob); } catch (e) { src = await blobToImg(blob); }
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(src, 0, 0, w, h);
+  src.close?.();
+  return ctx.getImageData(0, 0, w, h);
+}
+
+const LOSSY_ENC = {
+  JPG: async (c, q) => {
+    try { return new Blob([await codec('jpeg', pixels(c), q)], { type: MIME.JPG }); }
+    catch (e) { console.warn('MozJPEG unavailable, using the browser', e); return canvasBlob(c, 'image/jpeg', q); }
+  },
+  WEBP: (c, q) => encodeWebp(c, q),
+  AVIF: (c, q) => encodeAvif(c, q),
+};
+
 /**
- * Make an image smaller. opts: { quality 0..1, targetKB, format }
- * JPG/WebP/AVIF re-encode at lower quality (searching for a size if targetKB is set);
- * PNG is reduced to a smaller colour palette.
+ * A stand-in for a big image: its 12 most detailed 256-pixel tiles plus 4 spread
+ * across it, in one 1024 × 1024 picture. Testing quality settings on this is ~8×
+ * faster than on a 12-megapixel photo and finds the same problems.
+ */
+function sampleOf(c) {
+  const T = 256, cols = Math.floor(c.width / T), rows = Math.floor(c.height / T);
+  if (c.width * c.height <= 1.3e6 || cols * rows <= 16) return c;
+  const d = pixels(c).data, W = c.width;
+  const tiles = [];
+  for (let ty = 0; ty < rows; ty++) for (let tx = 0; tx < cols; tx++) {
+    let s = 0, ss = 0, n = 0;
+    for (let y = ty * T; y < ty * T + T; y += 4) for (let x = tx * T; x < tx * T + T; x += 4) {
+      const j = (y * W + x) * 4, v = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2];
+      s += v; ss += v * v; n++;
+    }
+    tiles.push({ tx, ty, v: ss / n - (s / n) ** 2 });
+  }
+  const busiest = [...tiles].sort((a, b) => b.v - a.v).slice(0, 12);
+  const rest = tiles.filter((t) => !busiest.includes(t));
+  const spread = [0, 1, 2, 3].map((i) => rest[Math.floor((i + 0.5) * rest.length / 4)]).filter(Boolean);
+  const pick = busiest.concat(spread);
+  const m = document.createElement('canvas');
+  m.width = T * 4; m.height = T * Math.ceil(pick.length / 4);
+  const ctx = m.getContext('2d');
+  pick.forEach((t, i) => ctx.drawImage(c, t.tx * T, t.ty * T, T, T, (i % 4) * T, Math.floor(i / 4) * T, T, T));
+  return m;
+}
+
+/** The lowest quality at which this picture still looks the same as the original */
+async function smartQuality(c, fmt) {
+  if (fmt === 'AVIF') return 0.82; // AVIF is too slow to test repeatedly; 82 is safe for photos
+  const enc = LOSSY_ENC[fmt];
+  const sample = sampleOf(c), ref = pixels(sample);
+  const looksSame = async (q) => LOOKS_SAME(await codec('similarity', ref, await decodePixels(await enc(sample, q / 100), sample.width, sample.height)));
+  let lo = 70, hi = fmt === 'WEBP' ? 92 : 90;
+  if (await looksSame(lo)) return lo / 100;
+  if (!(await looksSame(hi))) return Math.min(hi + 4, 95) / 100;
+  while (hi - lo > 2) { const mid = Math.round((lo + hi) / 2); if (await looksSame(mid)) hi = mid; else lo = mid; }
+  return hi / 100;
+}
+
+async function smartPng(c) {
+  const px = pixels(c);
+  // 256 colours, first without dithering (smaller, clean flat areas), then with it (smooth gradients)
+  for (const dither of [false, true]) {
+    const r = await codec('png8', px, 256, dither);
+    if (r.lossless) return { blob: new Blob([r.png], { type: MIME.PNG }), lossless: true, match: 1 };
+    const s = await codec('similarity', px, r.image);
+    if (LOOKS_SAME(s)) return { blob: new Blob([r.png], { type: MIME.PNG }), match: s.mean };
+  }
+  // Too many subtle colours for a palette (a photo saved as PNG): optimise without losing anything
+  const lossless = await codec('pngLossless', px);
+  return { blob: lossless ? new Blob([lossless], { type: MIME.PNG }) : await canvasBlob(c, 'image/png'), lossless: true, match: 1 };
+}
+
+const pngColors = (q) => Math.max(8, Math.min(256, Math.round(256 * q * q)));
+
+/**
+ * Make an image smaller.
+ * opts.mode: 'smart' (smallest file that still looks the same; the default),
+ *            'quality' (opts.quality 0..1), or 'size' (opts.targetKB).
+ * opts.format: JPG | PNG | WEBP | AVIF (default: keep the original format).
+ * Returns { blob, name, width, height, quality, match (0..1 likeness), lossless, unchanged }
  */
 export async function compress(file, opts = {}) {
   const img = await decode(file);
   try {
+    const mode = opts.mode || (opts.targetKB ? 'size' : opts.quality != null ? 'quality' : 'smart');
     let fmt = opts.format || img.format;
     if (fmt === 'JFIF') fmt = 'JPG';
-    if (!['JPG', 'PNG', 'WEBP', 'AVIF'].includes(fmt)) fmt = 'JPG';
-    const name = outName(file.name, fmt);
-    let w = img.width, h = img.height;
-    const make = async (q, scale = 1) => {
-      const sw = Math.max(1, Math.round(w * scale)), sh = Math.max(1, Math.round(h * scale));
-      const c = draw(img, sw, sh, fmt === 'JPG' ? (opts.background || '#ffffff') : null);
-      if (fmt === 'PNG') return encodePngQuantized(c, Math.max(8, Math.round(256 * Math.pow(q, 2))));
-      return fmt === 'JPG' ? canvasBlob(c, 'image/jpeg', q) : fmt === 'WEBP' ? encodeWebp(c, q) : encodeAvif(c, q);
-    };
-    let blob;
-    if (opts.targetKB) {
-      const limit = opts.targetKB * 1024;
-      let scale = 1;
-      for (let attempt = 0; attempt < 8 && !blob; attempt++) {
-        // Binary search the highest quality that fits
-        let lo = 0.05, hi = 0.95, best = null;
-        const first = await make(lo, scale);
-        if (first.size <= limit) {
-          best = first;
-          for (let k = 0; k < 7; k++) {
-            const mid = (lo + hi) / 2;
-            const b = await make(mid, scale);
-            if (b.size <= limit) { best = b; lo = mid; } else hi = mid;
-          }
-          blob = best;
-        } else scale *= 0.8; // even the lowest quality is too big: shrink the image a little and retry
-      }
-      if (!blob) throw new ConvertError(`Could not get this image under ${opts.targetKB} KB.`);
-      w = Math.round(w * scale); h = Math.round(h * scale);
-    } else {
-      blob = await make(opts.quality ?? 0.75);
+    if (!['JPG', 'PNG', 'WEBP', 'AVIF'].includes(fmt)) {
+      // Formats we can't write compressed (TIFF, BMP, HEIC…): keep transparency if there is any
+      fmt = hasTransparency(pixels(draw(img, img.width, img.height)).data) ? 'PNG' : 'JPG';
     }
+    const src = extOf(file.name);
+    const sameFormat = src === fmt || (fmt === 'JPG' && ['JPEG', 'JFIF', 'JPE'].includes(src));
+    const name = outName(file.name, fmt);
+    const bg = fmt === 'JPG' ? (opts.background || '#ffffff') : null;
+    const unchanged = (note) => ({ blob: file, name: file.name, width: img.width, height: img.height, unchanged: note, match: 1 });
+    const limit = mode === 'size' ? Math.max(1, opts.targetKB) * 1024 : Infinity;
+    if (mode === 'size' && sameFormat && file.size <= limit) return unchanged('already under the size you asked for');
+
+    let scale = 1, c = draw(img, img.width, img.height, bg);
+    let out;
+
+    if (fmt === 'PNG') {
+      if (mode === 'quality') {
+        const px = pixels(c);
+        if (opts.quality >= 0.95) {
+          const ll = await codec('pngLossless', px);
+          out = { blob: ll ? new Blob([ll], { type: MIME.PNG }) : await canvasBlob(c, 'image/png'), lossless: true, match: 1 };
+        } else {
+          const r = await codec('png8', px, pngColors(opts.quality), true);
+          out = { blob: new Blob([r.png], { type: MIME.PNG }), lossless: r.lossless, match: r.lossless ? 1 : (await codec('similarity', px, r.image)).mean };
+        }
+      } else {
+        out = await smartPng(c);
+        // Target size: fewer colours first, then smaller dimensions
+        for (let round = 0; out.blob.size > limit && round < 8; round++) {
+          let lo = 8, hi = 256, best = null;
+          const px = pixels(c);
+          while (hi - lo > 8) {
+            const mid = Math.round((lo + hi) / 2);
+            const r = await codec('png8', px, mid, true);
+            if (r.png.byteLength <= limit) { best = { r, px }; lo = mid; } else hi = mid;
+          }
+          if (!best) { const r = await codec('png8', px, 8, true); if (r.png.byteLength <= limit) best = { r, px }; }
+          if (best) {
+            out = { blob: new Blob([best.r.png], { type: MIME.PNG }), match: (await codec('similarity', best.px, best.r.image)).mean };
+            break;
+          }
+          scale *= Math.min(0.9, Math.sqrt(limit / out.blob.size) * 0.95);
+          c = await drawHQ(img, Math.max(1, Math.round(img.width * scale)), Math.max(1, Math.round(img.height * scale)), bg);
+          out = await smartPng(c);
+        }
+      }
+    } else {
+      const enc = LOSSY_ENC[fmt];
+      const likeness = async (blob, canvas) => (await codec('similarity', pixels(canvas), await decodePixels(blob, canvas.width, canvas.height))).mean;
+      if (mode === 'quality') {
+        const blob = await enc(c, opts.quality);
+        out = { blob, quality: opts.quality, match: await likeness(blob, c) };
+      } else {
+        let q = await smartQuality(c, fmt);
+        let blob = await enc(c, q);
+        let match = await likeness(blob, c);
+        // The sample can miss a spot: check the whole picture and go up a step if needed
+        if (match < 0.993 && q < 0.95) { q = Math.min(0.95, q + 0.05); blob = await enc(c, q); match = await likeness(blob, c); }
+        out = { blob, quality: q, match };
+        // Target size: highest quality that fits, then smaller dimensions. Below 60% JPEG
+        // blocks start to show, and a slightly smaller picture looks better than a blocky one.
+        for (let round = 0; out.blob.size > limit && round < 8; round++) {
+          let lo = 60, hi = Math.round(q * 100), best = null;
+          const low = await enc(c, lo / 100);
+          if (low.size <= limit) {
+            best = { blob: low, q: lo / 100 };
+            while (hi - lo > 2) {
+              const mid = Math.round((lo + hi) / 2);
+              const b = await enc(c, mid / 100);
+              if (b.size <= limit) { best = { blob: b, q: mid / 100 }; lo = mid; } else hi = mid;
+            }
+            out = { blob: best.blob, quality: best.q, match: await likeness(best.blob, c) };
+            break;
+          }
+          scale *= Math.min(0.9, Math.sqrt(limit / low.size) * 0.95);
+          c = await drawHQ(img, Math.max(1, Math.round(img.width * scale)), Math.max(1, Math.round(img.height * scale)), bg);
+          out = { blob: await enc(c, q), quality: q };
+        }
+      }
+    }
+
+    if (out.blob.size > limit) throw new ConvertError(`Could not get this image under ${opts.targetKB} KB.`);
     // Never hand back a bigger file than the one we were given, in the same format
-    const same = extOf(file.name) === fmt || (fmt === 'JPG' && ['JPEG', 'JFIF'].includes(extOf(file.name)));
-    if (same && blob.size >= file.size && !opts.targetKB) return { blob: file, name: file.name, width: img.width, height: img.height, unchanged: true };
-    return { blob, name, width: w, height: h };
+    if (sameFormat && out.blob.size >= file.size && mode !== 'size') {
+      return unchanged(fmt === 'PNG' && out.lossless
+        ? 'already as small as a PNG can be without visible change. Save as WebP for a much smaller file'
+        : 'already as small as it gets');
+    }
+    return { ...out, name, width: c.width, height: c.height };
   } finally { img.close(); }
 }
 
@@ -586,8 +736,15 @@ export async function resize(file, opts = {}) {
   try {
     let fmt = opts.format || img.format;
     if (!OUTPUTS.includes(fmt) || fmt === 'PDF') fmt = NO_ALPHA.has(fmt) || ['HEIC', 'HEIF'].includes(fmt) || RAW.has(fmt) ? 'JPG' : 'PNG';
-    const blob = await encode(img, fmt, { ...opts, quality: opts.quality ?? 0.9 });
     const [width, height] = targetSize(img.width, img.height, opts);
+    let blob;
+    if (['JPG', 'JFIF', 'PNG', 'WEBP'].includes(fmt)) {
+      const c = await drawHQ(img, width, height, NO_ALPHA.has(fmt) ? (opts.background || '#ffffff') : null);
+      if (fmt === 'PNG') blob = (await smartPng(c).catch(() => null))?.blob || await canvasBlob(c, 'image/png'); else if (fmt === 'WEBP') blob = await encodeWebp(c, 0.92);
+      else blob = await LOSSY_ENC.JPG(c, 0.9);
+    } else {
+      blob = await encode(img, fmt, { ...opts, quality: 0.9 });
+    }
     return { blob, name: outName(file.name, fmt), width, height };
   } finally { img.close(); }
 }

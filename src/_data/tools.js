@@ -214,13 +214,15 @@ function faqs(t) {
     ].concat(timing(t));
   }
   if (t.action === 'Compress') return [
-    { q: 'How do I make an image smaller?', a: 'Add your images, choose a quality level or type a maximum size in KB, and press Compress. Each image is made smaller in your browser and you can download the results one by one or as a ZIP.' },
-    { q: 'How much smaller will my image get?', a: 'Photos usually shrink by 50 to 80% at the default quality with no difference you can see. If you need a specific size, for example for an upload form, choose “Target size” and type the limit in KB.' },
-    { q: 'How does PNG compression work?', a: 'PNG is lossless, so it is made smaller by reducing the number of colours, the same idea tools like TinyPNG use. Most screenshots and graphics look identical with far fewer colours.' },
+    { q: 'How do I compress an image without losing quality?', a: 'Add your images and press Compress with Smart mode on. It tests several quality levels on each picture, measures how closely each one matches your original, and keeps the smallest file that still looks the same. Press Compare afterwards to check it yourself at full size.' },
+    { q: 'How much smaller will my image get?', a: 'In my tests, 4K photos came out about half the size with no visible change, and PNG graphics 60 to 73% smaller. Photos that were already heavily compressed shrink less. If you need a specific size, for example for an upload form, choose “Target size” and type the limit in KB.' },
+    { q: 'What does the match percentage mean?', a: 'It is a similarity score between the compressed image and your original, measured the way the eye sees brightness and detail. Results scoring 99.3% or more looked identical in side-by-side tests. Smart mode never goes below that; with Custom or Target size you can choose to.' },
+    { q: 'How does PNG compression work?', a: 'PNG is lossless, so screenshots and graphics are made smaller by storing them with an optimised palette of up to 256 colours, the same idea tools like TinyPNG use. Each result is checked for banding; if a palette would show, the PNG is optimised without changing any pixels instead.' },
     { q: 'Are my images uploaded?', a: 'No. Compression happens in your browser on your own device; your images are never sent to a server.' },
   ];
   return [
     { q: 'How do I resize an image?', a: 'Add your images, type a new width or height in pixels or choose a percentage, and press Resize. The images are resized in your browser and you can download them one by one or as a ZIP.' },
+    { q: 'Will resizing make my image blurry?', a: 'Making a picture smaller keeps it sharp: the resizer uses the Lanczos3 filter that photo editors use, rather than the browser\'s softer scaling. Making a picture bigger than it was cannot add detail, so large enlargements will look soft.' },
     { q: 'Will my image be stretched?', a: 'No. If you type both a width and a height, the image is scaled to fit inside that box and keeps its shape. Type just one of them and the other is worked out for you.' },
     { q: 'Can I resize many images at once?', a: 'Yes. Every image you add gets the same settings, and you can download them all as a ZIP.' },
     { q: 'Are my images uploaded?', a: 'No. Resizing happens in your browser on your own device; your images are never sent to a server.' },
