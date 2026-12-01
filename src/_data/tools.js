@@ -242,7 +242,8 @@ tools.forEach((t) => {
 // Search snippets: 70 to 160 characters
 tools.forEach((t) => {
   let d = t.summary;
-  if (d.length < 110) d += ' Free, no sign-up, and nothing is uploaded.';
+  // Short summaries get the privacy line, unless they already say it
+  if (d.length < 110 && !/upload/i.test(d)) d += ' Free, no sign-up, and nothing is uploaded.';
   if (d.length > 160) d = d.slice(0, 157).replace(/[\s,.;:]+\S*$/, '') + '…';
   t.description = d;
 });

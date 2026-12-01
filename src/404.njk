@@ -11,6 +11,26 @@ description: "This page does not exist on WrenConvert. Try one of the free in-br
     {{ wren(96) }}
     <h1>This page flew away</h1>
     <p class="lede">The page you were looking for isn't here. Try one of the converters instead.</p>
+    <p class="nf-suggest" data-nf-suggest hidden></p>
     <p><a class="btn btn-primary" href="/">Go home</a> <a class="btn" href="/tools/">All tools</a></p>
   </div>
 </section>
+
+<script>
+  // Guessed URLs like /jpeg-to-png/ or /tif-to-jpg: point to the real converter page if there is one.
+  addEventListener('DOMContentLoaded', function () {
+    var pages = window.WREN_PAGES || [], box = document.querySelector('[data-nf-suggest]');
+    var ALIAS = { jpeg: 'jpg', jpe: 'jpg', tif: 'tiff', heics: 'heic', xlxs: 'xlsx', excel: 'xlsx', wave: 'wav', aif: 'aiff', woff1: 'woff' };
+    var slug = location.pathname.toLowerCase().replace(/\.html?$/, '').replace(/^\/+|\/+$/g, '').split('/').pop() || '';
+    var m = slug.replace(/[_\s]+|%20/g, '-').match(/^([a-z0-9]+)-(?:to|2|into)-([a-z0-9]+)(?:-converter)?$/);
+    if (!m || !box) return;
+    var a = ALIAS[m[1]] || m[1], b = ALIAS[m[2]] || m[2], hit = a + '-to-' + b;
+    if (pages.indexOf(hit) === -1) return;
+    var link = document.createElement('a');
+    link.href = '/' + hit + '/';
+    var up = function (f) { return f === 'webp' ? 'WebP' : f.toUpperCase(); };
+    link.textContent = up(a) + ' to ' + up(b) + ' converter';
+    box.append('Did you mean the ', link, '?');
+    box.hidden = false;
+  });
+</script>

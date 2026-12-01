@@ -5,7 +5,7 @@ permalink: /privacy/
 description: "WrenConvert's privacy policy: your files are converted in your browser and never uploaded. No accounts, no tracking cookies."
 lede: "The short version: your files never leave your device, and the site does not track you."
 ---
-<p class="updated">Last updated: {{ site.updatedHuman }}</p>
+<p class="updated">Last updated: {{ page.url | pageDate | humanDate }}</p>
 
 This policy covers the website at {{ site.url | replace("https://", "") }} ("WrenConvert", "the site"), run by {{ site.author }}. If anything here is unclear, email [{{ site.email }}](mailto:{{ site.email }}).
 

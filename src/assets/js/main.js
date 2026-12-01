@@ -151,7 +151,7 @@
         <div class="cmp-head">
           <h2 id="cmp-title">Compare</h2>
           <span class="cmp-info" data-cmp-info></span>
-          <button type="button" class="icon-btn" data-cmp-close aria-label="Close">${'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'}</button>
+          <button type="button" class="icon-btn" data-cmp-close aria-label="Close">${'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'}</button>
         </div>
         <div class="cmp-stage" data-cmp-stage tabindex="0" role="region" aria-label="Original and result, side by side">
           <div class="cmp-inner" data-cmp-inner>
@@ -278,19 +278,20 @@
   pop.className = 'fmt-pop';
   pop.hidden = true;
   pop.setAttribute('role', 'dialog');
+  pop.setAttribute('aria-labelledby', 'fmt-pop-title');
   pop.innerHTML = `
     <div class="fmt-pop-head">
-      <span class="fmt-pop-title"></span>
+      <span class="fmt-pop-title" id="fmt-pop-title"></span>
       <button type="button" class="icon-btn fmt-pop-close" aria-label="Close">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <label class="fmt-search">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input type="search" placeholder="Search format" autocomplete="off" spellcheck="false" aria-label="Search format">
     </label>
     <div class="fmt-pop-body">
-      <ul class="fmt-groups" role="tablist"></ul>
+      <ul class="fmt-groups" role="tablist" aria-label="Format groups"></ul>
       <div class="fmt-grid"></div>
     </div>
     <p class="fmt-legend" hidden><i></i> Coming soon</p>`;
@@ -310,7 +311,7 @@
     const { groups, current, activeGroup } = popState;
     const term = popSearch.value.trim().toUpperCase().replace(/^\./, '');
     popGroups.innerHTML = groups.map((g) =>
-      `<li><button type="button" role="tab" data-pgroup="${g.slug}" aria-selected="${!term && g.slug === activeGroup}">${esc(g.name)}<span>${g.formats.length}</span></button></li>`
+      `<li role="presentation"><button type="button" role="tab" data-pgroup="${g.slug}" aria-selected="${!term && g.slug === activeGroup}">${esc(g.name)}<span>${g.formats.length}</span></button></li>`
     ).join('');
     let list;
     if (term) {
@@ -407,7 +408,15 @@
   window.addEventListener('resize', placePop);
 
   // ---------- Converter widgets ----------
-  const fmtSize = (b) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
+  const fmtSize = (b) => (b < 1024 ? `${b} bytes` : b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
+  // Size change badge: -57%, +80%, or "9.2× larger" once the file has grown past double
+  const delta = (before, after) => {
+    if (!before || !after) return '';
+    const ratio = after / before;
+    if (ratio >= 2) return ` <span class="delta up">${ratio < 10 ? ratio.toFixed(1) : Math.round(ratio)}× larger</span>`;
+    const pct = Math.max(-99, Math.round((ratio - 1) * 100));
+    return pct ? ` <span class="delta ${pct < 0 ? 'down' : 'up'}">${pct > 0 ? '+' : ''}${pct}%</span>` : '';
+  };
   const extOf = (name) => {
     const e = (name.includes('.') ? name.split('.').pop() : '').toUpperCase();
     return ({ JPEG: 'JPG', JPE: 'JPG', TIF: 'TIFF', HIF: 'HEIF' })[e] || e.slice(0, 7) || 'FILE';
@@ -614,8 +623,7 @@
       if (allDone) {
         const before = items.filter((i) => i.state === 'done').reduce((a, i) => a + i.file.size, 0);
         const after = merged ? merged.blob.size : items.filter((i) => i.state === 'done').reduce((a, i) => a + i.result.blob.size, 0);
-        const pct = before ? Math.max(-99, Math.round((after / before - 1) * 100)) : 0;
-        resultsSummary.innerHTML = `<strong>${merged ? 1 : done} ${(merged ? 1 : done) === 1 ? 'file' : 'files'} ready.</strong> ${fmtSize(before)} → ${fmtSize(after)}${pct ? ` <span class="delta ${pct < 0 ? 'down' : 'up'}">${pct > 0 ? '+' : ''}${pct}%</span>` : ''}${failed ? ` · ${failed} failed` : ''}`;
+        resultsSummary.innerHTML = `<strong>${merged ? 1 : done} ${(merged ? 1 : done) === 1 ? 'file' : 'files'} ready.</strong> ${fmtSize(before)} → ${fmtSize(after)}${delta(before, after)}${failed ? ` · ${failed} failed` : ''}`;
       }
 
       list.innerHTML = '';
@@ -630,16 +638,15 @@
             .then((face) => { document.fonts.add(face); it.fontReady = true; $$(`[data-font="${it.fontFam}"]`).forEach((el) => el.classList.add('is-ready')); })
             .catch(() => {});
         }
-        const thumb = it.fontFam ? `<span class="file-thumb file-thumb-font${it.fontReady ? ' is-ready' : ''}" data-font="${it.fontFam}" style="font-family:'${it.fontFam}',serif">Aa</span>` : it.thumb ? `<img class="file-thumb" src="${it.thumb}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'file-thumb',textContent:'${esc(extOf(it.file.name))}'}))">`
-          : `<span class="file-thumb">${esc(extOf(it.file.name))}</span>`;
-        let meta = `${esc(extOf(it.file.name))} · ${fmtSize(it.file.size)}`;
+        const thumb = it.fontFam ? `<span class="file-thumb file-thumb-font${it.fontReady ? ' is-ready' : ''}" data-font="${it.fontFam}" style="font-family:'${it.fontFam}',serif">Aa</span>` : it.thumb ? `<img class="file-thumb" src="${it.thumb}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'file-thumb',textContent:'${esc(label(extOf(it.file.name)))}'}))">`
+          : `<span class="file-thumb">${esc(label(extOf(it.file.name)))}</span>`;
+        let meta = `${esc(label(extOf(it.file.name)))} · ${fmtSize(it.file.size)}`;
         let right = '';
         if (it.state === 'ready') right = `<span class="file-status">${mode === 'convert' ? `→ ${esc(label(to))}` : 'Ready'}</span>`;
         if (it.state === 'working') right = `<span class="file-status is-working"><span class="spinner"></span><span class="status-text">${esc(it.statusText || 'Working')}</span></span>`;
         if (it.state === 'done' && it.result) {
           const r = it.result;
-          const pct = Math.max(-99, Math.round((r.blob.size / it.file.size - 1) * 100));
-          meta = `${esc(extOf(it.file.name))} ${fmtSize(it.file.size)} → <strong>${esc(extOf(r.name))} ${fmtSize(r.blob.size)}</strong>${pct ? ` <span class="delta ${pct < 0 ? 'down' : 'up'}">${pct > 0 ? '+' : ''}${pct}%</span>` : ''}${r.width ? ` · ${r.width}×${r.height}` : ''}${r.sheets > 1 ? ` · ${r.sheets} sheets` : ''}${r.font ? ` · ${esc(r.font)}` : ''}${r.unchanged ? ` · ${esc(r.unchanged)}` : ''}${mode === 'compress' && !r.unchanged && r.match != null ? ` · <span class="match${r.match >= 0.993 ? ' is-same' : ''}" title="How closely the result matches your original (structural similarity)">${r.lossless || r.match >= 0.99995 ? 'no visible change' : `${(Math.floor(r.match * 1000) / 10).toFixed(1)}% match`}</span>` : ''}`;
+          meta = `${esc(label(extOf(it.file.name)))} ${fmtSize(it.file.size)} → <strong>${esc(label(extOf(r.name)))} ${fmtSize(r.blob.size)}</strong>${delta(it.file.size, r.blob.size)}${r.width ? ` · ${r.width}×${r.height}` : ''}${r.sheets > 1 ? ` · ${r.sheets} sheets` : ''}${r.font ? ` · ${esc(r.font)}` : ''}${r.unchanged ? ` · ${esc(r.unchanged)}` : ''}${mode === 'compress' && !r.unchanged && r.match != null ? ` · <span class="match${r.match >= 0.993 ? ' is-same' : ''}" title="How closely the result matches your original (structural similarity)">${r.lossless || r.match >= 0.99995 ? 'no visible change' : `${(Math.floor(r.match * 1000) / 10).toFixed(1)}% match`}</span>` : ''}`;
           right = resultRow(r);
           if ((mode === 'compress' || mode === 'resize') && !r.unchanged && it.thumb) right = `<span class="file-actions"><button type="button" class="btn btn-sm btn-compare" data-compare="${i}">${ICON_COMPARE}<span>Compare</span></button>${right}</span>`;
         }

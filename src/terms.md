@@ -5,7 +5,7 @@ permalink: /terms/
 description: "The terms for using WrenConvert's free in-browser file converters: your files and rights, no warranty, liability and open-source licences."
 lede: "Plain-language terms for using the site. By using WrenConvert you agree to them."
 ---
-<p class="updated">Last updated: {{ site.updatedHuman }}</p>
+<p class="updated">Last updated: {{ page.url | pageDate | humanDate }}</p>
 
 ## Using the site
 

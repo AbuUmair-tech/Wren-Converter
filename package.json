@@ -6,7 +6,8 @@
   "scripts": {
     "vendor": "node scripts/build-vendor.mjs",
     "dev": "node scripts/build-vendor.mjs && eleventy --serve --port 8080",
-    "build": "node scripts/build-vendor.mjs && eleventy"
+    "build": "node scripts/build-vendor.mjs && eleventy",
+    "dates": "node scripts/page-dates.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",

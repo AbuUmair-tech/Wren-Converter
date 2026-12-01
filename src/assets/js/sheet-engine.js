@@ -76,6 +76,12 @@ export async function read(file) {
   const XLSX = await xlsx();
   const fmt = await sniff(file);
   if (!fmt) throw new ConvertError('This file type is not supported. Try XLSX, XLS, ODS, CSV or Numbers files.');
+  // XLSX, XLSM, ODS and Numbers files are always ZIP archives. Without the ZIP header the file is damaged or
+  // misnamed, and the spreadsheet library would otherwise read the raw bytes as CSV and "succeed" with junk.
+  if (['XLSX', 'XLSM', 'ODS', 'NUMBERS'].includes(fmt)) {
+    const b = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+    if (b[0] !== 0x50 || b[1] !== 0x4b) throw new ConvertError(`This file is not a real ${fmt === 'NUMBERS' ? 'Numbers' : fmt} file. It may be damaged, or it may be another kind of file renamed.`);
+  }
   try {
     if (fmt === 'CSV' || fmt === 'TSV') {
       const text = await readText(file);

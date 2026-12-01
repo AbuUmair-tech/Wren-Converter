@@ -22,7 +22,7 @@ eleventyComputed:
     </nav>
     <h1>{% if tool.from %}{{ tool.from | fmt }} to {{ tool.to | fmt }} Converter{% else %}{{ tool.name }}{% endif %}</h1>
     <p class="lede">{{ tool.summary }}</p>
-    <p class="byline">By <a href="/about/">{{ site.author }}</a> · Updated <time datetime="{{ site.updated }}">{{ site.updatedHuman }}</time></p>
+    <p class="byline">By <a href="/about/">{{ site.author }}</a> · Updated <time datetime="{{ page.url | pageDate }}">{{ page.url | pageDate | humanDate }}</time></p>
     {%- if tool.from %}{% set dz = { from: tool.from, to: tool.to, slug: tool.slug } %}{% else %}{% set dz = { picker: false, mode: tool.action | lower, verb: tool.action, title: tool.name, icon: ("shrink" if tool.action == "Compress" else "maximize"), slug: tool.slug } %}{% endif %}
     {% include "dropzone.njk" %}
   </div>
@@ -45,13 +45,14 @@ eleventyComputed:
 
     {%- set tr = testResults.results[tool.slug] %}
     {%- if tr and tr.ok %}
-    {%- set pct = ((tr.outSize / tr.inSize - 1) * 100) | round %}
+    {%- set ratio = tr.outSize / tr.inSize %}
+    {%- set pct = ((ratio - 1) * 100) | round %}
     <h2>Tested with a real file</h2>
     <div class="test-result">
       <p>I converted {{ tr.sample }} on this page with the default settings.</p>
       <dl>
         <div><dt>{{ tool.from | fmt }} file</dt><dd>{{ tr.inSize | filesize }}</dd></div>
-        <div><dt>{{ tool.to | fmt }} file</dt><dd>{{ tr.outSize | filesize }}{% if pct != 0 %} <span class="delta {{ 'down' if pct < 0 else 'up' }}">{{ '+' if pct > 0 }}{{ pct }}%</span>{% endif %}</dd></div>
+        <div><dt>{{ tool.to | fmt }} file</dt><dd>{{ tr.outSize | filesize }}{% if ratio >= 2 %} <span class="delta up">{{ (ratio * 10) | round / 10 if ratio < 10 else ratio | round }}× larger</span>{% elif pct != 0 %} <span class="delta {{ 'down' if pct < 0 else 'up' }}">{{ '+' if pct > 0 }}{{ pct }}%</span>{% endif %}</dd></div>
         {%- if tr.w %}<div><dt>Size in pixels</dt><dd>{{ tr.w }} × {{ tr.h }}</dd></div>{% endif %}
         {%- if tr.sheets %}<div><dt>Sheets</dt><dd>{{ tr.sheets }}</dd></div>{% endif %}
         <div><dt>Time</dt><dd>{{ tr.ms | seconds }}</dd></div>
