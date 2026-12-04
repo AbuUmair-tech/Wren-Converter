@@ -103,6 +103,9 @@
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/terms/">Terms</a></li>
           <li><a href="/sitemap/">Sitemap</a></li>
+          {%- if site.gaId %}
+          <li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li>
+          {%- endif %}
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </div>
@@ -114,6 +117,17 @@
   </footer>
 
   <div class="toast" role="status" aria-live="polite" hidden></div>
+  {%- if site.gaId %}
+  <div class="consent" data-consent role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+    <p id="consent-title" class="consent-title">Can we count your visit?</p>
+    <p id="consent-text">We'd like to use Google Analytics to see which converters people use. It sets cookies, but it never sees your files: they stay on your device either way. <a href="/privacy/#analytics">Privacy policy</a></p>
+    <div class="consent-actions">
+      <button type="button" class="btn" data-consent-choice="denied">Decline</button>
+      <button type="button" class="btn btn-primary" data-consent-choice="granted">Accept</button>
+    </div>
+  </div>
+  <script>window.WREN_GA = '{{ site.gaId }}';</script>
+  {%- endif %}
   <script src="/assets/js/catalog.js?v={{ "" | buildId }}" defer></script>
   <script src="/assets/js/main.js?v={{ "" | buildId }}" defer></script>
 </body>

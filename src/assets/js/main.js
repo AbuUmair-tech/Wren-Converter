@@ -20,6 +20,51 @@
     if (open) setSearchOpen(false);
   });
 
+  // ---------- Analytics, only with consent ----------
+  // Google Analytics loads only after the visitor presses Accept. Declining (or never
+  // answering) means no Google script and no cookies. "Cookie settings" in the footer
+  // lets people change their mind at any time.
+  const GA = window.WREN_GA;
+  const consentBox = $('[data-consent]');
+  const readConsent = () => { try { return localStorage.getItem('wren-consent'); } catch (e) { return null; } };
+  const loadAnalytics = () => {
+    if (!GA || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA)}`;
+    document.head.append(s);
+  };
+  const forgetAnalytics = () => {
+    // Remove Google Analytics cookies set on this site (and its parent domain)
+    document.cookie.split(';').map((c) => c.trim().split('=')[0]).filter((n) => /^_ga/.test(n)).forEach((n) => {
+      for (const d of ['', `; domain=${location.hostname}`, `; domain=.${location.hostname.replace(/^www\./, '')}`]) {
+        document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
+      }
+    });
+  };
+  if (GA && consentBox) {
+    if (readConsent() === 'granted') loadAnalytics();
+    else if (!readConsent()) consentBox.hidden = false;
+    consentBox.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-consent-choice]');
+      if (!b) return;
+      const choice = b.dataset.consentChoice;
+      try { localStorage.setItem('wren-consent', choice); } catch (err) { /* private mode: ask again next time */ }
+      consentBox.hidden = true;
+      if (choice === 'granted') loadAnalytics();
+      else if (window.gtag) { forgetAnalytics(); location.reload(); } // stop a running tracker
+      else forgetAnalytics();
+    });
+    $$('[data-consent-open]').forEach((b) => b.addEventListener('click', () => {
+      consentBox.hidden = false;
+      $('[data-consent-choice="denied"]', consentBox).focus();
+    }));
+  }
+
   // ---------- Header search ----------
   const hs = document.getElementById('header-search');
   const hsInput = hs && $('input', hs);

@@ -821,3 +821,16 @@ tbody th { font-weight: 600; color: var(--muted); white-space: nowrap; }
   .spinner { animation-duration: .7s !important; animation-iteration-count: infinite !important; }
   [class*="-card"]:hover, .tool-row:hover .icon { transform: none !important; }
 }
+
+/* ---------- Analytics consent ---------- */
+.consent {
+  position: fixed; left: 16px; bottom: 16px; z-index: 80; width: min(420px, calc(100vw - 32px)); padding: 18px 18px 16px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+}
+.consent p { margin: 0 0 12px; font-size: .92rem; line-height: 1.5; color: var(--ink-2); }
+.consent .consent-title { margin-bottom: 6px; font-weight: 700; font-size: 1rem; color: var(--ink); }
+.consent a { color: var(--accent-ink); }
+.consent-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.consent-actions .btn { min-height: 40px; padding: 0 16px; }
+.link-btn { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.link-btn:hover { text-decoration: underline; }

@@ -2,8 +2,8 @@
 layout: layouts/page.njk
 title: Privacy policy
 permalink: /privacy/
-description: "WrenConvert's privacy policy: your files are converted in your browser and never uploaded. No accounts, no tracking cookies."
-lede: "The short version: your files never leave your device, and the site does not track you."
+description: "WrenConvert's privacy policy: your files are converted in your browser and never uploaded. No accounts. Google Analytics only if you agree."
+lede: "The short version: your files never leave your device. Visits are counted with Google Analytics only if you press Accept."
 ---
 <p class="updated">Last updated: {{ page.url | pageDate | humanDate }}</p>
 
@@ -22,13 +22,17 @@ You can check this yourself: load a converter, switch off your internet connecti
 
 You can remove both at any time by clearing this site's data in your browser settings.
 
-WrenConvert does not use cookies, does not ask you to sign in, and does not fingerprint your browser.
+WrenConvert does not ask you to sign in and does not fingerprint your browser. The only cookies are Google Analytics cookies, and only if you accept them (see below).
 
-## Analytics and advertising
+<h2 id="analytics">Analytics and advertising</h2>
 
-The site currently uses **no analytics and no advertising**, and loads no scripts, fonts or images from other companies. Everything comes from this website.
+To learn which converters people use, the site can count visits with **Google Analytics**, run by Google. It is **off until you choose**: when you first visit, a small box asks whether you agree.
 
-If that ever changes, for example to count visits or to show ads that pay for the site, this policy will be updated first, with the date at the top changed and the providers named here.
+- **If you press Accept**, your browser loads Google's analytics script, which sets cookies (named `_ga…`) and sends Google the pages you visit, your approximate location, your device and browser type, and how you arrived. Google Analytics never receives your files or their contents: files are processed only on your device.
+- **If you press Decline**, or ignore the box, no Google script is loaded and no cookies are set.
+- You can change your mind at any time with **Cookie settings** in the footer. Declining after accepting removes the analytics cookies from this site.
+
+Your choice is remembered in your browser's local storage. The site shows no advertising. See [how Google uses data from sites that use its services](https://policies.google.com/technologies/partner-sites) and [Google's Privacy Policy](https://policies.google.com/privacy).
 
 ## Hosting
 
