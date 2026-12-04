@@ -1,4 +1,4 @@
-{%- from "icons.njk" import icon, wren -%}
+{%- from "icons.njk" import icon, wren, brand -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -68,6 +68,11 @@
         <p>Free file converter that works inside your browser. Nothing is uploaded, so your files stay yours.</p>
         <p class="footer-tagline">Small, quick and private, like a wren.</p>
         <p class="footer-sister">Also by {{ site.author }}: <a href="https://toolsbuilt.com/">ToolsBuilt</a>, free calculators and everyday online tools.</p>
+        <ul class="footer-social" aria-label="WrenConvert on social media">
+          {%- for s in site.social %}
+          <li><a href="{{ s.url }}" rel="me noopener" target="_blank" aria-label="WrenConvert on {{ s.name }}">{{ brand(s.name, 18) }}</a></li>
+          {%- endfor %}
+        </ul>
       </div>
       <div>
         <h2>Image</h2>

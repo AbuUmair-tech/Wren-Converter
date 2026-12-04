@@ -8,5 +8,9 @@
   "updated": "2026-11-29",
   "updatedHuman": "29 November 2026",
   "launched": "2026",
-  "gaId": "G-RBD7F5T4ES"
+  "gaId": "G-RBD7F5T4ES",
+  "social": [
+    { "name": "Facebook", "url": "https://www.facebook.com/profile.php?id=61597112765068" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/@wrenconvert" }
+  ]
 }

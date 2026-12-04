@@ -11,6 +11,10 @@ lede: "Found a bug, have a question, or need a format the site doesn't handle ye
 
 I read every message myself and try to reply within a few days.
 
+## Follow WrenConvert
+
+New converters and tips are posted on {% for s in site.social %}<a href="{{ s.url }}" rel="me noopener">{{ s.name }}</a>{% if not loop.last %} and {% endif %}{% endfor %}. You can also send a message there, but email is the quickest way to reach me.
+
 ## Reporting a problem
 
 If a file won't convert, these details help me find the cause quickly:

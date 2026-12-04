@@ -26,6 +26,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
 {#- JSON-LD graph -#}
+{%- set socialUrls = [] -%}{%- for s in site.social %}{% set socialUrls = (socialUrls.push(s.url), socialUrls) %}{% endfor -%}
 {%- set orgId = site.url + "/#organization" -%}
 {%- set personId = site.url + "/about/#author" -%}
 {%- set graph = [
@@ -33,7 +34,8 @@
     "@type": "Organization", "@id": orgId, "name": site.name, "url": site.url + "/",
     "logo": { "@type": "ImageObject", "url": site.url + "/assets/img/icon-512.png", "width": 512, "height": 512 },
     "email": site.email, "founder": { "@id": personId },
-    "contactPoint": { "@type": "ContactPoint", "email": site.email, "contactType": "customer support", "availableLanguage": "English" }
+    "contactPoint": { "@type": "ContactPoint", "email": site.email, "contactType": "customer support", "availableLanguage": "English" },
+    "sameAs": socialUrls
   },
   { "@type": "Person", "@id": personId, "name": site.author, "url": site.url + "/about/", "email": site.email,
     "sameAs": ["https://toolsbuilt.com/about/#author"] },
