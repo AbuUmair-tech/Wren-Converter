@@ -5,7 +5,7 @@ permalink: /about/
 description: "Why WrenConvert exists, who runs it, and the open-source software it is built on."
 lede: "A file converter that does the work on your own device instead of sending your files to a server."
 ---
-## Why I built it
+## Why we built it
 
 Most online converters work the same way: you upload your file, it gets converted on someone else's server, and you download the result. That means waiting for the upload, size limits, daily caps, and a copy of your photo, spreadsheet or recording sitting on a computer you know nothing about.
 
@@ -13,11 +13,11 @@ Browsers today are fast enough to do the converting themselves. So every tool on
 
 ## Who runs it
 
-I'm {{ site.author }}, a software developer. WrenConvert is a small independent project that I build and look after myself. There is no company, investor or data business behind it.
+WrenConvert is created by [{{ site.author }}]({{ site.authorUrl }}), a small studio that makes games, free browser tools and custom Odoo software. There is no investor or data business behind it.
 
-I also run [ToolsBuilt](https://toolsbuilt.com/), a collection of free calculators and everyday tools such as GPA and grade calculators, date tools and text utilities. Like WrenConvert, it works in your browser without sign-ups.
+{{ site.author }} also makes [ToolsBuilt](https://toolsbuilt.com/), a collection of free calculators and everyday tools such as GPA and grade calculators, date tools and text utilities. Like WrenConvert, it works in your browser without sign-ups.
 
-If something is wrong on the site, a conversion fails, or you want a format added, [email me]({{ "/contact/" }}).
+If something is wrong on the site, a conversion fails, or you want a format added, [email us]({{ "/contact/" }}).
 
 ## What it can do today
 

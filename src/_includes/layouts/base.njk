@@ -67,7 +67,7 @@
         <a class="brand" href="/">{{ wren(30) }}<span>Wren<b>Convert</b></span></a>
         <p>Free file converter that works inside your browser. Nothing is uploaded, so your files stay yours.</p>
         <p class="footer-tagline">Small, quick and private, like a wren.</p>
-        <p class="footer-sister">Also by {{ site.author }}: <a href="https://toolsbuilt.com/">ToolsBuilt</a>, free calculators and everyday online tools.</p>
+        <p class="footer-sister">Also by <a href="{{ site.authorUrl }}" rel="noopener">{{ site.author }}</a>: <a href="https://toolsbuilt.com/">ToolsBuilt</a>, free calculators and everyday online tools.</p>
         <ul class="footer-social" aria-label="WrenConvert on social media">
           {%- for s in site.social %}
           <li><a href="{{ s.url }}" rel="me noopener" target="_blank" aria-label="WrenConvert on {{ s.name }}">{{ brand(s.name, 18) }}</a></li>
@@ -117,7 +117,7 @@
     </div>
     <div class="container footer-bottom">
       <p>© {{ "" | year }} {{ site.name }}</p>
-      <p>Made by <a href="/about/">{{ site.author }}</a>. Runs on your device, not ours.</p>
+      <p>Created by <a href="{{ site.authorUrl }}" rel="noopener">{{ site.author }}</a>. Runs on your device, not ours.</p>
     </div>
   </footer>
 

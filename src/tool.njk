@@ -22,7 +22,7 @@ eleventyComputed:
     </nav>
     <h1>{% if tool.from %}{{ tool.from | fmt }} to {{ tool.to | fmt }} Converter{% else %}{{ tool.name }}{% endif %}</h1>
     <p class="lede">{{ tool.summary }}</p>
-    <p class="byline">By <a href="/about/">{{ site.author }}</a> · Updated <time datetime="{{ page.url | pageDate }}">{{ page.url | pageDate | humanDate }}</time></p>
+    <p class="byline">By <a href="{{ site.authorUrl }}" rel="noopener">{{ site.author }}</a> · Updated <time datetime="{{ page.url | pageDate }}">{{ page.url | pageDate | humanDate }}</time></p>
     {%- if tool.from %}{% set dz = { from: tool.from, to: tool.to, slug: tool.slug } %}{% else %}{% set dz = { picker: false, mode: tool.action | lower, verb: tool.action, title: tool.name, icon: ("shrink" if tool.action == "Compress" else "maximize"), slug: tool.slug } %}{% endif %}
     {% include "dropzone.njk" %}
   </div>

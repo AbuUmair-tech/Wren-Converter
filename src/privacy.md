@@ -7,7 +7,7 @@ lede: "The short version: your files never leave your device. Visits are counted
 ---
 <p class="updated">Last updated: {{ page.url | pageDate | humanDate }}</p>
 
-This policy covers the website at {{ site.url | replace("https://", "") }} ("WrenConvert", "the site"), run by {{ site.author }}. If anything here is unclear, email [{{ site.email }}](mailto:{{ site.email }}).
+This policy covers the website at {{ site.url | replace("https://", "") }} ("WrenConvert", "the site"), run by [{{ site.author }}]({{ site.authorUrl }}). If anything here is unclear, email [{{ site.email }}](mailto:{{ site.email }}).
 
 ## Your files
 
