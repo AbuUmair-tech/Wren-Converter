@@ -141,16 +141,25 @@
     "slug": "pdf",
     "name": "PDF",
     "title": "PDF Tools",
-    "phase": 5,
-    "formats": 6,
+    "phase": 4,
+    "formats": 3,
     "icon": "file",
-    "blurb": "Images to PDF, PDF to images, merge and split.",
+    "blurb": "Turn PDF pages into JPG or PNG images and merge several PDFs into one.",
     "examples": [
       "PDF",
       "JPG",
       "PNG"
     ],
-    "hidden": true
+    "live": true,
+    "demo": [
+      "PDF",
+      "JPG"
+    ],
+    "about": [
+      "PDFs are made for reading and printing, which makes them awkward when you need what is inside: a page as a picture for a presentation or a website, or several separate PDFs sent as one file to an office, a school or a visa portal.",
+      "The PDF to JPG and PDF to PNG converters draw every page at the resolution you choose, the same way a PDF reader does, and save each one as an image. A one-page PDF gives one picture; longer documents give a ZIP with one image per page, numbered in order. Merge PDF joins files page for page without re-saving them, so text stays sharp and searchable.",
+      "Many PDFs hold private things: bank statements, contracts, ID scans and medical letters. Every PDF tool here runs inside your browser, so the files never leave your device. To go the other way and put photos into a PDF, use JPG to PDF or PNG to PDF."
+    ]
   },
   {
     "slug": "vector",

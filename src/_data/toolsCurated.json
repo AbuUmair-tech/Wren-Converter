@@ -133,7 +133,7 @@
     "from": "XLS",
     "to": "XLSX",
     "popular": true,
-    "summary": "Upgrade old Excel 97\u20132003 XLS files to the modern XLSX format, with every sheet, formula and value carried over."
+    "summary": "Upgrade old Excel 97–2003 XLS files to the modern XLSX format, with every sheet, formula and value carried over."
   },
   {
     "slug": "xlsx-to-pdf",
@@ -254,5 +254,29 @@
     "to": "MP3",
     "popular": true,
     "summary": "Convert OGG audio, such as WhatsApp voice notes and game sounds, to MP3."
+  },
+  {
+    "slug": "pdf-to-jpg",
+    "category": "pdf",
+    "from": "PDF",
+    "to": "JPG",
+    "popular": true,
+    "summary": "Turn every page of a PDF into a JPG image, sharp enough to print. Your PDF is converted in your browser and never uploaded."
+  },
+  {
+    "slug": "pdf-to-png",
+    "category": "pdf",
+    "from": "PDF",
+    "to": "PNG",
+    "popular": true,
+    "summary": "Save PDF pages as lossless PNG images with crisp text and lines. Converted in your browser; your PDF is never uploaded."
+  },
+  {
+    "slug": "merge-pdf",
+    "category": "pdf",
+    "action": "Merge",
+    "name": "Merge PDF",
+    "popular": true,
+    "summary": "Combine several PDFs into one file, in the order you choose. Pages are joined as they are, so text stays sharp, and nothing is uploaded."
   }
 ]

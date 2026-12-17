@@ -23,7 +23,7 @@ eleventyComputed:
     <h1>{% if tool.from %}{{ tool.from | fmt }} to {{ tool.to | fmt }} Converter{% else %}{{ tool.name }}{% endif %}</h1>
     <p class="lede">{{ tool.summary }}</p>
     <p class="byline">By <a href="{{ site.authorUrl }}" rel="noopener">{{ site.author }}</a> · Updated <time datetime="{{ page.url | pageDate }}">{{ page.url | pageDate | humanDate }}</time></p>
-    {%- if tool.from %}{% set dz = { from: tool.from, to: tool.to, slug: tool.slug } %}{% else %}{% set dz = { picker: false, mode: tool.action | lower, verb: tool.action, title: tool.name, icon: ("shrink" if tool.action == "Compress" else "maximize"), slug: tool.slug } %}{% endif %}
+    {%- if tool.from %}{% set dz = { from: tool.from, to: tool.to, slug: tool.slug } %}{% else %}{% set dz = { picker: false, mode: tool.action | lower, verb: tool.action, title: tool.name, icon: { Compress: "shrink", Resize: "maximize", Merge: "merge" }[tool.action], slug: tool.slug } %}{% endif %}
     {% include "dropzone.njk" %}
   </div>
 </section>
@@ -34,8 +34,13 @@ eleventyComputed:
     <h2>How to convert {{ tool.from | fmt }} to {{ tool.to | fmt }}</h2>
     <ol>
       <li>Drop your {{ tool.from | fmt }} files into the box above, or tap <strong>choose files</strong>.</li>
+      {%- if tool.category == "pdf" %}
+      <li>Check that <strong>{{ tool.to | fmt }}</strong> is selected and pick a resolution: 150 DPI for screens, 300 DPI for printing.</li>
+      <li>Press <strong>Convert</strong>. A one-page PDF gives one {{ tool.to | fmt }}; longer PDFs give a ZIP with one image per page.</li>
+      {%- else %}
       <li>Check that <strong>{{ tool.to | fmt }}</strong> is selected, and move the quality slider if you want smaller files.</li>
       <li>Press <strong>Convert</strong>, then download each file or all of them as a ZIP.</li>
+      {%- endif %}
     </ol>
 
     {%- if tool.why %}
@@ -104,6 +109,22 @@ eleventyComputed:
     <h2>Why resized images stay sharp</h2>
     <p>Browsers scale pictures quickly but softly. This resizer uses the Lanczos3 filter instead, the method professional photo editors use, and works in linear light so fine detail, text and edges stay crisp and transparent borders don't get dark halos. JPGs are saved at high quality with MozJPEG, and PNGs are kept lossless or, when it can't be seen, stored with an optimised palette. Press <strong>Compare</strong> after resizing to check the result against the original.</p>
     <p>Making an image bigger than it is can't add detail, so it will look soft. To make a file smaller without changing its dimensions, use the Image Compressor instead.</p>
+    {%- elif tool.action == "Merge" %}
+    <h2>How to merge PDF files</h2>
+    <ol>
+      <li>Add two or more PDFs to the box above. You can add them all at once or a few at a time.</li>
+      <li>Put them in order with the up and down arrows. The first file's pages come first.</li>
+      <li>Press <strong>Merge</strong> and download the combined PDF.</li>
+    </ol>
+    <h2>Pages stay exactly as they were</h2>
+    <p>Many online tools rebuild each page as a picture, which blurs text and makes it impossible to search or copy. This tool copies the pages across as they are, using pdf-lib, an open-source PDF library. Text stays sharp and selectable, page sizes and orientation are kept, and nothing is compressed.</p>
+    <p>That makes it a good fit for the everyday jobs: putting a scanned ID, certificates and a letter into one file for a visa, university or job application, or joining invoices and statements before sending them on. Because those documents are usually private, it matters that the files never leave your device.</p>
+    <h2>Good to know</h2>
+    <ul class="notes">
+      <li>PDFs with a password to open them can't be merged. Open the file, save a copy without the password, and add that instead.</li>
+      <li>Bookmarks and form fields from the original files are not carried over; the pages themselves, including their text, images and links, are.</li>
+      <li>To turn photos or scans into a PDF first, use <a href="/jpg-to-pdf/">JPG to PDF</a>, then merge the result with your other PDFs.</li>
+    </ul>
     {%- endif %}
 
     {%- if tool.notes and tool.notes.length %}

@@ -40,6 +40,7 @@ WrenConvert is built on open-source code. Each library is downloaded to your bro
 
 - [FFmpeg](https://ffmpeg.org/) via [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) for audio (GPL 2.0 or later; [source code](https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v0.12.10))
 - [libheif](https://github.com/strukturag/libheif) via [heic-to](https://github.com/hoppergee/heic-to) for HEIC photos (LGPL 3.0)
+- [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla for reading PDF pages (Apache 2.0)
 - [SheetJS](https://sheetjs.com/) for spreadsheets (Apache 2.0)
 - [jSquash](https://github.com/jamsinclair/jSquash) for AVIF and WebP (Apache 2.0)
 - [Google woff2](https://github.com/google/woff2) via [fonteditor-core](https://github.com/kekee000/fonteditor-core) for fonts (MIT)

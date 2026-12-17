@@ -86,6 +86,14 @@ function notes(t) {
     n.push(`The converter (about 30 MB) downloads the first time you use it and is then kept by your browser, so later conversions start at once and work offline.`);
     return n;
   }
+  if (t.category === 'pdf') {
+    n.push(`Every page becomes its own ${T} image, drawn the same way a PDF reader shows it. A one-page PDF gives one ${T}; longer PDFs give a ZIP with the pages numbered in order.`);
+    n.push(`Choose the resolution before converting. 150 DPI is sharp on screen and fine for most uses; pick 300 DPI for printing or zooming in on small text, which makes bigger files.`);
+    if (to === 'JPG') n.push(`JPG keeps files small, which suits pages with photos. For pages that are mostly text, lines or diagrams, PNG keeps every edge crisp.`);
+    if (to === 'PNG') n.push(`PNG is lossless, so text and lines stay perfectly crisp, but pages full of photos make large files. Use PDF to JPG for those.`);
+    n.push(`PDFs protected with a password to open them can't be converted. Open the file, save a copy without the password, and convert that.`);
+    return n;
+  }
   if (t.category === 'font') {
     if (from === 'WOFF' || from === 'WOFF2') n.push(`${F} is a packed version of a TTF or OTF font. Unpacking gives back exactly the font that was packed, with nothing changed.`);
     if (from === 'EOT') n.push(`EOT is the old Internet Explorer web font format. Plain EOT files work; EOT files squeezed with MicroType Express compression are not supported yet.`);
@@ -146,6 +154,7 @@ function indexable(t) {
     case 'spreadsheet':
       return to !== 'XLSM' && !(from === 'XLSM' && ['TSV', 'ODS', 'HTML'].includes(to));
     case 'font':
+    case 'pdf':
       return true;
     case 'audio':
       if (['MOV', 'WEBM', 'MKV'].includes(from)) return ['MP3', 'WAV', 'M4A'].includes(to);
@@ -179,6 +188,10 @@ function quality(t) {
     if (from === 'CSV' || from === 'TSV') return `Every value is kept. Numbers become real numbers, and values with leading zeros such as 00123 stay exactly as written.`;
     return `Values, ${to === 'XLS' ? '' : 'formulas, '}number formats, merged cells and column widths are kept. Colours, fonts, borders and charts are not.`;
   }
+  if (t.category === 'pdf') {
+    if (to === 'JPG') return `Pages are drawn at the resolution you pick and saved as high-quality JPG. At 150 DPI text is sharp on screen; choose 300 DPI for printing. JPG adds a little softness around text, so use PNG if the page is mostly text.`;
+    return `No. Each page is drawn at the resolution you pick and saved as a lossless PNG, so text and lines stay crisp. Choose 300 DPI if you need to print the pages or zoom in.`;
+  }
   if (t.category === 'font') {
     if (to === 'TTF' && from !== 'TTF') return `Packing and unpacking is lossless. If the ${F} uses PostScript (CFF) outlines, they are redrawn as TrueType curves, a difference too small to see at normal sizes; kerning and ligatures are kept.`;
     return `No. Converting to ${T} is lossless: outlines, kerning, ligatures and language support stay exactly the same.`;
@@ -210,6 +223,7 @@ function faqs(t) {
     return [
       { q: `How do I convert ${F} to ${T}?`, a: `Add your ${F} files to the converter at the top of this page, check that ${T} is selected and press Convert. Each file is converted in your browser, usually in a few seconds, and you can then download it, or all files together as a ZIP. Nothing is uploaded.` },
       { q: `Will I lose quality converting ${F} to ${T}?`, a: quality(t) },
+      ...(t.category === 'pdf' ? [{ q: `Can I convert a PDF with many pages to ${T}?`, a: `Yes. Every page is saved as its own ${T}, and you download them together in a ZIP, numbered in order. Long PDFs take a little longer, because your own device draws each page.` }] : []),
       { q: `Is it safe to convert my ${F} files here?`, a: `Yes. The conversion runs inside your browser on your own device and your files are never sent to a server, so nobody else can see them. You can check by switching off your internet after the converter has loaded: it still works.` },
     ].concat(timing(t));
   }
@@ -219,6 +233,13 @@ function faqs(t) {
     { q: 'What does the match percentage mean?', a: 'It is a similarity score between the compressed image and your original, measured the way the eye sees brightness and detail. Results scoring 99.3% or more looked identical in side-by-side tests. Smart mode never goes below that; with Custom or Target size you can choose to.' },
     { q: 'How does PNG compression work?', a: 'PNG is lossless, so screenshots and graphics are made smaller by storing them with an optimised palette of up to 256 colours, the same idea tools like TinyPNG use. Each result is checked for banding; if a palette would show, the PNG is optimised without changing any pixels instead.' },
     { q: 'Are my images uploaded?', a: 'No. Compression happens in your browser on your own device; your images are never sent to a server.' },
+  ];
+  if (t.action === 'Merge') return [
+    { q: 'How do I merge PDF files?', a: 'Add two or more PDFs to the box above, put them in the order you want with the arrow buttons, and press Merge. You get one PDF with all the pages, in that order, ready to download.' },
+    { q: 'Does merging change the quality of my PDFs?', a: 'No. Pages are copied across as they are, without being re-saved as pictures, so text stays sharp and searchable and links inside the pages still work.' },
+    { q: 'Can I merge PDFs that have a password?', a: 'Not while the password is on. Open the PDF, save a copy without the password, and merge that copy instead.' },
+    { q: 'Is there a limit on files or pages?', a: 'You can merge up to 100 files at once. There is no page limit; very large PDFs just take a little longer and need enough free memory on your device.' },
+    { q: 'Are my PDFs uploaded?', a: 'No. Merging happens in your browser on your own device; your PDFs are never sent to a server.' },
   ];
   return [
     { q: 'How do I resize an image?', a: 'Add your images, type a new width or height in pixels or choose a percentage, and press Resize. The images are resized in your browser and you can download them one by one or as a ZIP.' },

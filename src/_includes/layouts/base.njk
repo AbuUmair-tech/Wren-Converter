@@ -27,7 +27,7 @@
 
       <nav class="main-nav" id="main-nav" aria-label="Main">
         <ul>
-          {%- for slug in ["image", "spreadsheet", "font", "audio"] %}
+          {%- for slug in ["image", "pdf", "spreadsheet", "font", "audio"] %}
           {%- set cat = categories | bySlug(slug) %}
           <li><a href="/{{ cat.slug }}-converter/"{% if page.url == "/" + cat.slug + "-converter/" %} aria-current="page"{% endif %}>{{ cat.name }}</a></li>
           {%- endfor %}

@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "bf555f07735154fd",
-  "date": "2026-11-29"
+  "hash": "c82f3442ed683c2c",
+  "date": "2026-12-17"
  },
  "/aac-to-aiff/": {
   "hash": "656bfb8525be1cf3",
@@ -32,8 +32,8 @@
   "date": "2026-12-08"
  },
  "/about/": {
-  "hash": "a35bfa24f92bc9b9",
-  "date": "2026-12-08"
+  "hash": "aeae3c26c5b505e6",
+  "date": "2026-12-17"
  },
  "/aiff-to-aac/": {
   "hash": "c65e1f70fbcc7c7b",
@@ -432,8 +432,8 @@
   "date": "2026-12-08"
  },
  "/faq/": {
-  "hash": "7a05205e5d397090",
-  "date": "2026-11-29"
+  "hash": "1ace83b165ea717c",
+  "date": "2026-12-17"
  },
  "/flac-to-aac/": {
   "hash": "7c45148a4bc86791",
@@ -608,8 +608,8 @@
   "date": "2026-12-08"
  },
  "/how-it-works/": {
-  "hash": "bacf46ce3884cb6f",
-  "date": "2026-11-29"
+  "hash": "f6ccf1663e318ecd",
+  "date": "2026-12-17"
  },
  "/ico-to-avif/": {
   "hash": "6cd17a1f1f6247a1",
@@ -774,6 +774,10 @@
  "/m4a-to-wav/": {
   "hash": "35267ed3362e0f67",
   "date": "2026-12-08"
+ },
+ "/merge-pdf/": {
+  "hash": "5b195f273adde101",
+  "date": "2026-12-17"
  },
  "/mkv-to-aac/": {
   "hash": "ef5e332e5a40bbc5",
@@ -1123,6 +1127,18 @@
   "hash": "64d6b4036bd9f52d",
   "date": "2026-12-08"
  },
+ "/pdf-converter/": {
+  "hash": "fbc49ce2d0b22e48",
+  "date": "2026-12-17"
+ },
+ "/pdf-to-jpg/": {
+  "hash": "01ee3811c9191f7c",
+  "date": "2026-12-17"
+ },
+ "/pdf-to-png/": {
+  "hash": "79572ef827bf3d2a",
+  "date": "2026-12-17"
+ },
  "/png-to-avif/": {
   "hash": "f6cd5702a541f001",
   "date": "2026-12-08"
@@ -1272,8 +1288,8 @@
   "date": "2026-12-08"
  },
  "/sitemap/": {
-  "hash": "cea3922886c67a9e",
-  "date": "2026-11-29"
+  "hash": "890e966582a55abd",
+  "date": "2026-12-17"
  },
  "/spreadsheet-converter/": {
   "hash": "12b722a8a8815f1b",
@@ -1416,8 +1432,8 @@
   "date": "2026-12-08"
  },
  "/tools/": {
-  "hash": "0eff234fbdb442ea",
-  "date": "2026-11-29"
+  "hash": "ddc782cbc4772019",
+  "date": "2026-12-17"
  },
  "/tsv-to-csv/": {
   "hash": "6c21647d7162094b",

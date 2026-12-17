@@ -290,7 +290,7 @@
   const slugFor = (a, b) => `${a}-to-${b}`.toLowerCase().replace(/\./g, '');
   // What most people want when they start from a format in each family
   const PREFERRED = {
-    image: ['JPG', 'PNG'], spreadsheet: ['XLSX', 'CSV'], font: ['WOFF2', 'TTF'], audio: ['MP3', 'WAV'], video: ['MP4', 'MP3'],
+    image: ['JPG', 'PNG'], pdf: ['JPG', 'PNG'], spreadsheet: ['XLSX', 'CSV'], font: ['WOFF2', 'TTF'], audio: ['MP3', 'WAV'], video: ['MP4', 'MP3'],
     document: ['PDF', 'DOCX'], presentation: ['PDF'], ebook: ['EPUB', 'PDF'], vector: ['SVG', 'PNG'], archive: ['ZIP'],
   };
 
@@ -473,20 +473,24 @@
   const isSheet = (fmt) => groupOf(fmt)?.slug === 'spreadsheet';
   const isFont = (fmt) => groupOf(fmt)?.slug === 'font';
   const isAudio = (fmt) => groupOf(fmt)?.slug === 'audio';
+  const isPdf = (fmt) => fmt === 'PDF';
   // Each family of formats has its own engine; each loads only when needed
   const engineFor = (fmt) => {
-    const file = isSheet(fmt) ? 'sheet-engine' : isFont(fmt) ? 'font-engine' : isAudio(fmt) ? 'audio-engine' : 'engine';
+    const file = isSheet(fmt) ? 'sheet-engine' : isFont(fmt) ? 'font-engine' : isAudio(fmt) ? 'audio-engine' : isPdf(fmt) ? 'pdf-engine' : 'engine';
     return (engines[file] ||= import(`/assets/js/${file}.js`));
   };
   const ACCEPT = {
     image: 'image/*,.heic,.heif,.jfif,.tif,.tiff,.psd,.tga,.ico,.svg,.arw,.cr2,.cr3,.dng,.nef,.orf,.rw2',
     audio: 'audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.opus,.aiff,.aif,.amr,.wma,.mp4,.mov,.webm,.mkv,video/mp4,video/quicktime,video/webm',
+    pdf: '.pdf,application/pdf',
     font: '.ttf,.otf,.woff,.woff2,.eot,font/ttf,font/otf,font/woff,font/woff2',
     spreadsheet: '.csv,.tsv,.txt,.xlsx,.xlsm,.xls,.ods,.numbers,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   };
   const converters = $$('[data-converter]');
   const ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>';
   const ICON_COMPARE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 2v20"/></svg>';
+  const ICON_UP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>';
+  const ICON_DOWN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
   const ICON_X = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 
   converters.forEach((box) => {
@@ -515,7 +519,7 @@
     const o = {
       quality: mode === 'compress' ? 70 : 85, background: '#ffffff', width: '', page: 'fit', merge: true,
       cmode: 'smart', targetKB: 200, format: 'same', rmode: 'px', rw: '', rh: '', percent: 50,
-      sheets: 'all', separator: ',', bom: true, bitrate: '',
+      sheets: 'all', separator: ',', bom: true, bitrate: '', dpi: '150',
     };
     const seg = (key, choices) => `<div class="seg" role="radiogroup">${choices.map(([v, l]) =>
       `<button type="button" role="radio" aria-checked="${o[key] === v}" data-seg="${key}" data-v="${v}">${l}</button>`).join('')}</div>`;
@@ -542,6 +546,12 @@
             .map(([v, l]) => [v, to === 'OPUS' && v === '128' ? '128 kbps (recommended)' : to === 'OPUS' && v === '192' ? '192 kbps' : l]);
           h += `<label class="field"><span>Quality</span><select data-opt="bitrate">${rates.map(([v, l]) => `<option value="${v}"${cur === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
         }
+      } else if (mode === 'convert' && isPdf(from)) {
+        h += `<label class="field"><span>Resolution</span><select data-opt="dpi">${[['72', '72 DPI (small)'], ['150', '150 DPI (recommended)'], ['300', '300 DPI (print)']]
+          .map(([v, l]) => `<option value="${v}"${o.dpi === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
+        if (to === 'JPG') h += qualityField;
+      } else if (mode === 'merge') {
+        h += `<p class="opt-hint">${items.length > 1 ? 'Pages are joined in the order shown. Use the arrows to move a file up or down.' : 'Add at least two PDFs to merge them.'}</p>`;
       } else if (mode === 'convert' && isFont(from)) {
         // Fonts need no settings: packing is lossless
       } else if (mode === 'convert') {
@@ -593,7 +603,7 @@
 
     // ---- format pair ----
     const updatePair = () => {
-      input.accept = ACCEPT[groupOf(from)?.slug] || ACCEPT.image;
+      input.accept = mode === 'merge' ? ACCEPT.pdf : ACCEPT[groupOf(from)?.slug] || ACCEPT.image;
       if (!fromBtn) return;
       $('[data-val]', fromBtn).textContent = label(from);
       $('[data-val]', toBtn).textContent = label(to);
@@ -688,16 +698,24 @@
         let meta = `${esc(label(extOf(it.file.name)))} · ${fmtSize(it.file.size)}`;
         let right = '';
         if (it.state === 'ready') right = `<span class="file-status">${mode === 'convert' ? `→ ${esc(label(to))}` : 'Ready'}</span>`;
+        if (it.state === 'ready' && mode === 'merge' && n > 1) right = `<span class="file-order"><button type="button" class="icon-btn" data-move="-1" aria-label="Move ${esc(it.file.name)} up"${i === 0 ? ' disabled' : ''}>${ICON_UP}</button><button type="button" class="icon-btn" data-move="1" aria-label="Move ${esc(it.file.name)} down"${i === n - 1 ? ' disabled' : ''}>${ICON_DOWN}</button></span>`;
         if (it.state === 'working') right = `<span class="file-status is-working"><span class="spinner"></span><span class="status-text">${esc(it.statusText || 'Working')}</span></span>`;
         if (it.state === 'done' && it.result) {
           const r = it.result;
-          meta = `${esc(label(extOf(it.file.name)))} ${fmtSize(it.file.size)} → <strong>${esc(label(extOf(r.name)))} ${fmtSize(r.blob.size)}</strong>${delta(it.file.size, r.blob.size)}${r.width ? ` · ${r.width}×${r.height}` : ''}${r.sheets > 1 ? ` · ${r.sheets} sheets` : ''}${r.font ? ` · ${esc(r.font)}` : ''}${r.unchanged ? ` · ${esc(r.unchanged)}` : ''}${mode === 'compress' && !r.unchanged && r.match != null ? ` · <span class="match${r.match >= 0.993 ? ' is-same' : ''}" title="How closely the result matches your original (structural similarity)">${r.lossless || r.match >= 0.99995 ? 'no visible change' : `${(Math.floor(r.match * 1000) / 10).toFixed(1)}% match`}</span>` : ''}`;
+          meta = `${esc(label(extOf(it.file.name)))} ${fmtSize(it.file.size)} → <strong>${esc(label(extOf(r.name)))} ${fmtSize(r.blob.size)}</strong>${delta(it.file.size, r.blob.size)}${r.width ? ` · ${r.width}×${r.height}` : ''}${r.sheets > 1 ? ` · ${r.sheets} sheets` : ''}${r.pages > 1 ? ` · ${r.pages} pages` : ''}${r.font ? ` · ${esc(r.font)}` : ''}${r.unchanged ? ` · ${esc(r.unchanged)}` : ''}${mode === 'compress' && !r.unchanged && r.match != null ? ` · <span class="match${r.match >= 0.993 ? ' is-same' : ''}" title="How closely the result matches your original (structural similarity)">${r.lossless || r.match >= 0.99995 ? 'no visible change' : `${(Math.floor(r.match * 1000) / 10).toFixed(1)}% match`}</span>` : ''}`;
           right = resultRow(r);
           if ((mode === 'compress' || mode === 'resize') && !r.unchanged && it.thumb) right = `<span class="file-actions"><button type="button" class="btn btn-sm btn-compare" data-compare="${i}">${ICON_COMPARE}<span>Compare</span></button>${right}</span>`;
         }
         if (it.state === 'done' && !it.result) right = '<span class="file-status">Added to PDF</span>';
         if (it.state === 'error') { meta = `<span class="file-error">${esc(it.error)}</span>`; right = '<span class="file-status is-error">Failed</span>'; }
         li.innerHTML = `${thumb}<div class="file-info"><div class="file-name">${esc(it.file.name)}</div><div class="file-meta">${meta}</div></div>${right}<button type="button" class="icon-btn file-remove" aria-label="Remove ${esc(it.file.name)}"${busy ? ' disabled' : ''}>${ICON_X}</button>`;
+        $$('[data-move]', li).forEach((b) => (b.onclick = () => {
+          const j = i + +b.dataset.move;
+          if (j < 0 || j >= items.length) return;
+          [items[i], items[j]] = [items[j], items[i]];
+          render();
+          list.children[j]?.querySelector(`[data-move="${b.dataset.move}"]:not([disabled])`)?.focus();
+        }));
         const cmpBtn = $('[data-compare]', li);
         if (cmpBtn) cmpBtn.onclick = () => openCompare(it, mode === 'resize' ? 'Resized' : 'Compressed');
         $('.file-remove', li).onclick = () => {
@@ -713,7 +731,7 @@
       if (merged) {
         const li = document.createElement('li');
         li.className = 'file-item is-done is-merged';
-        li.innerHTML = `<span class="file-thumb">PDF</span><div class="file-info"><div class="file-name">${esc(merged.name)}</div><div class="file-meta"><strong>${fmtSize(merged.blob.size)}</strong> · ${items.filter((x) => x.state === 'done').length} pages</div></div>${resultRow(merged)}`;
+        li.innerHTML = `<span class="file-thumb">PDF</span><div class="file-info"><div class="file-name">${esc(merged.name)}</div><div class="file-meta"><strong>${fmtSize(merged.blob.size)}</strong> · ${merged.pages || items.filter((x) => x.state === 'done').length} pages</div></div>${resultRow(merged)}`;
         list.append(li);
       }
     };
@@ -728,7 +746,7 @@
         if (ext !== from && groupOf(ext)) { from = ext; to = bestTarget(from, to); updatePair(); }
       }
       // Fetch the converter code while the visitor is still choosing options
-      engineFor(from).then((E) => { E.preload(from); E.preload(to); incoming.forEach((f) => E.preload(extOf(f.name))); }).catch(() => {});
+      engineFor(mode === 'merge' ? 'PDF' : from).then((E) => { E.preload(from); E.preload(to); incoming.forEach((f) => E.preload(extOf(f.name))); }).catch(() => {});
       renderOptions();
       render();
     };
@@ -746,7 +764,8 @@
     const run = async () => {
       if (busy || !items.length) return;
       let E;
-      try { E = await engineFor(mode === 'convert' ? from : 'JPG'); } catch (e) { toast('The converter could not load. Check your connection and reload the page.'); return; }
+      if (mode === 'merge' && items.length < 2) { toast('Add at least two PDFs to merge.'); return; }
+      try { E = await engineFor(mode === 'convert' ? from : mode === 'merge' ? 'PDF' : 'JPG'); } catch (e) { toast('The converter could not load. Check your connection and reload the page.'); return; }
       busy = true;
       btn.disabled = true;
       const todo = items.filter((it) => it.state !== 'done');
@@ -755,7 +774,14 @@
       const msg = (e) => (e instanceof E.ConvertError ? e.message : 'Something went wrong with this file. It may be damaged or in an unusual variant.');
       const num = (v) => (v === '' || v == null ? undefined : Math.max(1, Math.round(+v)));
 
-      if (mode === 'convert' && to === 'PDF' && !isSheet(from)) {
+      if (mode === 'merge') {
+        const all = items.slice();
+        all.forEach((it) => { it.state = 'working'; });
+        render();
+        merged = await E.merge(all.map((it) => it.file), (i, err) => {
+          if (err) { all[i].state = 'error'; all[i].error = msg(err); console.error(err); } else all[i].state = 'done';
+        });
+      } else if (mode === 'convert' && to === 'PDF' && !isSheet(from)) {
         const out = await E.toPdf(todo.map((it) => it.file), { page: o.page, merge: o.merge && todo.length > 1 }, (i, err) => {
           if (err) { todo[i].state = 'error'; todo[i].error = msg(err); console.error(err); }
         });
@@ -784,6 +810,9 @@
               it.result = await E.convert(it.file, to, { bitrate: o.bitrate }, (x) => setStatus(it, `Working ${Math.round(x * 100)}%`));
             } else if (isFont(from)) {
               it.result = await E.convert(it.file, to);
+            } else if (isPdf(from)) {
+              if (!E.isLoaded()) setStatus(it, 'Loading converter');
+              it.result = await E.convert(it.file, to, { dpi: +o.dpi, quality: o.quality / 100 }, (k, t) => setStatus(it, t > 1 ? `Page ${k} of ${t}` : 'Working'));
             } else if (isSheet(from)) {
               it.result = await E.convert(it.file, to, { sheets: o.sheets, separator: o.separator, bom: o.bom, page: o.page === 'fit' ? 'A4' : o.page });
             } else {

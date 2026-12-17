@@ -88,6 +88,13 @@
       ]
     },
     {
+      "slug": "pdf",
+      "name": "PDF",
+      "formats": [
+        "PDF"
+      ]
+    },
+    {
       "slug": "document",
       "name": "Document",
       "formats": [
@@ -207,9 +214,6 @@
   },
   "pdfTargets": [
     "JPG",
-    "PNG",
-    "DOCX",
-    "TXT",
-    "HTML"
+    "PNG"
   ]
 }

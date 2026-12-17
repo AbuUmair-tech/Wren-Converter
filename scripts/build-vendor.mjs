@@ -1,7 +1,7 @@
 // Bundles third-party codecs into small ES modules under src/assets/vendor/.
 // They are loaded on demand, only when a file actually needs them.
 import { build } from 'esbuild';
-import { copyFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -44,6 +44,14 @@ for (const f of ['classes.js', 'const.js', 'errors.js', 'index.js', 'types.js', 
 }
 for (const f of ['ffmpeg-core.js', 'ffmpeg-core.wasm']) {
   copyFileSync(join(root, 'node_modules/@ffmpeg/core/dist/esm', f), join(out, 'ffmpeg/core', f));
+}
+// pdf.js ships as ready-made ES modules (legacy build, for older browsers) plus font data
+mkdirSync(join(out, 'pdfjs'), { recursive: true });
+for (const f of ['pdf.min.mjs', 'pdf.worker.min.mjs']) {
+  copyFileSync(join(root, 'node_modules/pdfjs-dist/legacy/build', f), join(out, 'pdfjs', f));
+}
+for (const d of ['cmaps', 'standard_fonts']) {
+  cpSync(join(root, 'node_modules/pdfjs-dist', d), join(out, 'pdfjs', d), { recursive: true });
 }
 import('node:fs').then((fs) => fs.writeFileSync(stamp, new Date().toISOString()));
 console.log('vendor: built', entries.length, 'modules');

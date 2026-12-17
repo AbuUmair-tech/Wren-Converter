@@ -35,6 +35,7 @@ You don't have to take my word for it:
 | AVIF and WebP output | jSquash (libavif and libwebp) | Used when the browser cannot save the format itself |
 | Compressing and resizing | MozJPEG, OxiPNG, image-q and the Lanczos3 resampler from Squoosh | About 0.6 MB; runs in a background thread so the page stays responsive |
 | TIFF, PSD, TGA, camera RAW | UTIF.js, ag-psd and WrenConvert's own readers | RAW files use the full-size preview the camera stores inside them |
+| PDF to JPG and PNG, Merge PDF | PDF.js by Mozilla and pdf-lib | About 1.8 MB, downloaded the first time you need it |
 | Excel, CSV, ODS, Numbers | SheetJS | About 1.3 MB |
 | Fonts | WrenConvert's own font packer and Google's WOFF2 codec | Lossless except CFF to TrueType outlines |
 | Audio | FFmpeg, compiled to WebAssembly | About 31 MB, downloaded once and then kept by your browser |

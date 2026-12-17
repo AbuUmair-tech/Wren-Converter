@@ -33,7 +33,7 @@
   },
   {
     "q": "Which file types can I convert?",
-    "a": "Images (JPG, PNG, WebP, AVIF, HEIC, GIF, TIFF, SVG, PSD, camera RAW and more), spreadsheets (Excel, CSV, OpenDocument, Apple Numbers), fonts (TTF, OTF, WOFF, WOFF2, EOT) and audio (MP3, WAV, M4A, AAC, FLAC, OGG, Opus, AIFF, and sound from MP4, MOV, WebM and MKV videos)."
+    "a": "Images (JPG, PNG, WebP, AVIF, HEIC, GIF, TIFF, SVG, PSD, camera RAW and more), PDFs (to JPG or PNG, and merging several PDFs into one), spreadsheets (Excel, CSV, OpenDocument, Apple Numbers), fonts (TTF, OTF, WOFF, WOFF2, EOT) and audio (MP3, WAV, M4A, AAC, FLAC, OGG, Opus, AIFF, and sound from MP4, MOV, WebM and MKV videos)."
   },
   {
     "q": "A file will not convert. What can I do?",
