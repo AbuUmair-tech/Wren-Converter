@@ -249,7 +249,10 @@ function faqs(t) {
     { q: 'Are my images uploaded?', a: 'No. Resizing happens in your browser on your own device; your images are never sent to a server.' },
   ];
 }
-tools.forEach((t) => (t.faqs = faqs(t)));
+// Hand-written extra sections and questions for pages people already find in search
+const extras = require('./toolExtras.json');
+tools.forEach((t) => Object.assign(t, extras[t.slug] || {}));
+tools.forEach((t) => (t.faqs = (t.extraFaqs || []).concat(faqs(t))));
 
 // Why people convert this exact pair: the trouble with the source format plus what the
 // target format is good at. Both halves are hand-written per format in formatGuides.json.

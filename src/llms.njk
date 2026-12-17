@@ -22,6 +22,9 @@ eleventyExcludeFromCollections: true
 
 ## How it works and policies
 
+{%- for g in collections.guide %}
+- [{{ g.data.title }}]({{ site.url }}{{ g.url }}): {{ g.data.description }}
+{%- endfor %}
 - [How it works]({{ site.url }}/how-it-works/): what happens to a file, how to verify nothing is uploaded, how the converters were tested, and limits
 - [FAQ]({{ site.url }}/faq/)
 - [Privacy policy]({{ site.url }}/privacy/): no uploads; Google Analytics only with consent; no ads

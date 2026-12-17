@@ -4,8 +4,11 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{%- for path in ["/", "/tools/", "/how-it-works/", "/faq/", "/about/", "/contact/", "/privacy/", "/terms/", "/sitemap/"] %}
+{%- for path in ["/", "/tools/", "/how-it-works/", "/faq/", "/guides/", "/about/", "/contact/", "/privacy/", "/terms/", "/sitemap/"] %}
   <url><loc>{{ site.url }}{{ path }}</loc><lastmod>{{ path | pageDate }}</lastmod></url>
+{%- endfor %}
+{%- for g in collections.guide %}
+  <url><loc>{{ site.url }}{{ g.url }}</loc><lastmod>{{ g.url | pageDate }}</lastmod></url>
 {%- endfor %}
 {%- for cat in categories %}
   <url><loc>{{ site.url }}/{{ cat.slug }}-converter/</loc><lastmod>{{ ("/" + cat.slug + "-converter/") | pageDate }}</lastmod></url>

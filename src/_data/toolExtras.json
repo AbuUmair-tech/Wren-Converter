@@ -1,0 +1,161 @@
+{
+  "png-to-ico": {
+    "summary": "Make a favicon or Windows icon from a PNG, with every size from 16 to 256 pixels in one ICO file. Converted in your browser, never uploaded.",
+    "guide": [
+      {
+        "h": "How to make a favicon from a PNG",
+        "p": [
+          "Start from a square PNG at least 256 × 256 pixels, ideally with a transparent background. Drop it above and press Convert: you get one ICO file that holds the 16, 24, 32, 48, 64, 128 and 256 pixel sizes, so browsers, the Windows taskbar and desktop shortcuts each pick the size that looks sharpest.",
+          "Rename the file to favicon.ico and upload it to the top folder of your website, so it opens at yoursite.com/favicon.ico. Browsers look there on their own; you can also point to it from the head of your pages with a link tag: rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\"."
+        ]
+      },
+      {
+        "h": "Tips for an icon that stays readable",
+        "p": [
+          "At 16 pixels there is room for very little detail. Use a simple mark or one or two letters rather than a full logo with small text, and give it strong contrast so it shows on light and dark browser tabs.",
+          "Pictures smaller than 256 pixels only get the icon sizes they can fill without being blown up."
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": "What size should my PNG be for a favicon?",
+        "a": "Square, and at least 256 × 256 pixels. The converter scales it down to every smaller icon size with a high-quality filter, so starting big gives the sharpest results."
+      },
+      {
+        "q": "Does the favicon keep my transparent background?",
+        "a": "Yes. Every size inside the ICO file keeps full transparency, so rounded or irregular logos look right on any tab colour."
+      }
+    ]
+  },
+  "svg-to-ico": {
+    "summary": "Turn an SVG logo into a favicon or Windows icon with every size from 16 to 256 pixels in one ICO file. Free, in your browser, never uploaded.",
+    "guide": [
+      {
+        "h": "Why SVG is a good start for a favicon",
+        "p": [
+          "An SVG is drawn from shapes rather than pixels, so it can be drawn large and sharp before the icon sizes are made. Edges stay crisp even at 16 pixels.",
+          "Modern browsers can also use an SVG favicon directly, but Windows shortcuts, older browsers and many website builders still want an .ico file. Keeping both covers everyone."
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Do I still need a favicon.ico if I have an SVG favicon?",
+        "a": "It is a good idea. Some browsers, Windows shortcuts and tools that read your site only look for /favicon.ico, so keep one alongside the SVG."
+      }
+    ]
+  },
+  "heic-to-pdf": {
+    "summary": "Turn iPhone HEIC photos into one PDF, or one PDF per photo, ready to email or upload to a form. Converted in your browser; your photos are never uploaded.",
+    "guide": [
+      {
+        "h": "Sending iPhone photos as one PDF",
+        "p": [
+          "Forms for visas, universities, insurance claims and jobs often ask for a single PDF. Add all your HEIC photos above, put them in the order you want with the arrows, keep \"One PDF for all images\" ticked and press Convert. Each photo becomes one page.",
+          "Choose \"Same as image\" to keep each page the size of the photo, or A4 or US Letter if the PDF will be printed. Photos taken sideways are turned the right way up automatically."
+        ]
+      },
+      {
+        "h": "Keeping the PDF small enough to upload",
+        "p": [
+          "iPhone photos are large, so a PDF of many photos can pass an upload limit. If that happens, run the photos through the Image Compressor or Image Resizer first, then make the PDF from the smaller JPGs."
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Can I put several HEIC photos into one PDF?",
+        "a": "Yes. Add them all, set the order with the arrows next to each file, and leave \"One PDF for all images\" ticked. You get one PDF with one photo per page."
+      },
+      {
+        "q": "Is it free to convert HEIC to PDF here?",
+        "a": "Yes, with no sign-up, watermark or limit on the number of photos. Your phone or computer does the work, so there is nothing to pay for."
+      }
+    ]
+  },
+  "mp4-to-mp3": {
+    "guide": [
+      {
+        "h": "Choosing the MP3 quality",
+        "p": [
+          "192 kbps is the default and sounds the same as the original for nearly everyone. Pick 320 kbps for music you want at the best quality, or 96 or 128 kbps for talks, lectures and voice notes, which makes the file much smaller.",
+          "An hour of audio at 192 kbps is about 85 MB; at 128 kbps it is about 57 MB."
+        ]
+      },
+      {
+        "h": "Long and large videos",
+        "p": [
+          "Your device does the converting, so the limit is its memory rather than an upload size. Videos up to about 1.5 GB work on most computers; phones handle less. The first conversion downloads the converter once (about 31 MB); after that your browser keeps it and it starts straight away."
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Can I convert an MP4 to MP3 on my phone?",
+        "a": "Yes. Open this page in your phone browser, choose the video from your files or gallery and press Convert. Long videos take longer on a phone because the phone does the work."
+      },
+      {
+        "q": "Is this MP4 to MP3 converter free?",
+        "a": "Yes, with no sign-up, watermark or daily limit. Nothing is uploaded, so there are no server costs to charge you for."
+      }
+    ]
+  },
+  "png-to-jpg": {
+    "guide": [
+      {
+        "h": "When PNG to JPG is worth it",
+        "p": [
+          "Photos, and screenshots of photos, saved as PNG are often five to ten times bigger than they need to be. As a JPG at 85% quality they look the same and become small enough for email, forms and websites.",
+          "For logos, icons and screenshots of text, PNG is usually the better format: JPG softens sharp edges slightly and cannot keep a transparent background."
+        ]
+      },
+      {
+        "h": "What happens to transparency",
+        "p": [
+          "JPG has no transparency, so transparent areas are filled with a colour. White is used by default; pick another colour under Background before converting."
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Will converting PNG to JPG make the picture smaller?",
+        "a": "For photos, usually a lot smaller. For simple graphics with few colours, a PNG can already be small and a JPG may not save much; check the size shown after converting."
+      }
+    ]
+  },
+  "png-to-pdf": {
+    "guide": [
+      {
+        "h": "Several images into one PDF",
+        "p": [
+          "Add all your PNGs, put them in order with the arrows, keep \"One PDF for all images\" ticked and press Convert. Each picture becomes one page at full quality.",
+          "Pick A4 or US Letter if the PDF will be printed or submitted to a form that expects standard pages; \"Same as image\" makes each page fit its picture exactly."
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Can I change the order of the pages?",
+        "a": "Yes. After adding the images, use the up and down arrows next to each file. The PDF pages follow that order."
+      }
+    ]
+  },
+  "woff2-to-otf": {
+    "guide": [
+      {
+        "h": "Using a web font in desktop apps",
+        "p": [
+          "WOFF2 is a compressed package made for websites, so Word, Photoshop and your operating system will not install it. Converting unpacks the font into a normal OTF file that installs like any other font. Letter shapes, spacing and kerning are kept.",
+          "Only convert fonts you are allowed to use on the desktop. Many fonts sold for websites have a separate licence for desktop use; open-licence fonts such as those on Google Fonts can be used either way."
+        ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Why can't I install a WOFF2 font directly?",
+        "a": "Windows and macOS install TTF and OTF fonts. WOFF2 is the same font compressed for websites, so it needs unpacking first, which is what this converter does."
+      }
+    ]
+  }
+}

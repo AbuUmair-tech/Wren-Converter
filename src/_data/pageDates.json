@@ -240,8 +240,8 @@
   "date": "2026-12-08"
  },
  "/contact/": {
-  "hash": "8b2cbbe6177ca507",
-  "date": "2026-12-05"
+  "hash": "6e6d4b05ca395f73",
+  "date": "2026-12-17"
  },
  "/cr2-to-avif/": {
   "hash": "2394247a5a615a19",
@@ -511,6 +511,22 @@
   "hash": "32d55798d672fd31",
   "date": "2026-12-08"
  },
+ "/guides/": {
+  "hash": "72fded917a0aad95",
+  "date": "2026-12-17"
+ },
+ "/guides/combine-documents-one-pdf/": {
+  "hash": "f77bed38f4ddcccd",
+  "date": "2026-12-17"
+ },
+ "/guides/heic-on-windows/": {
+  "hash": "9785764382f7ef96",
+  "date": "2026-12-17"
+ },
+ "/guides/photo-under-100kb/": {
+  "hash": "59d88a9984359d13",
+  "date": "2026-12-17"
+ },
  "/heic-to-avif/": {
   "hash": "6f7016bf4507de33",
   "date": "2026-12-08"
@@ -536,8 +552,8 @@
   "date": "2026-12-08"
  },
  "/heic-to-pdf/": {
-  "hash": "dad8d2f88b919675",
-  "date": "2026-12-08"
+  "hash": "ad9786b964d998bc",
+  "date": "2026-12-17"
  },
  "/heic-to-png/": {
   "hash": "6252adb98ed8281f",
@@ -888,8 +904,8 @@
   "date": "2026-12-08"
  },
  "/mp4-to-mp3/": {
-  "hash": "6e425b10da4de2b4",
-  "date": "2026-12-08"
+  "hash": "53d619fa403dbdc7",
+  "date": "2026-12-17"
  },
  "/mp4-to-ogg/": {
   "hash": "e2a563ebbd64a811",
@@ -1152,20 +1168,20 @@
   "date": "2026-12-08"
  },
  "/png-to-ico/": {
-  "hash": "68b3f567bd816d96",
-  "date": "2026-12-08"
+  "hash": "61db46038db06762",
+  "date": "2026-12-17"
  },
  "/png-to-jfif/": {
   "hash": "452e28bd4e1c5983",
   "date": "2026-12-08"
  },
  "/png-to-jpg/": {
-  "hash": "7947f67299265c77",
-  "date": "2026-12-08"
+  "hash": "1c6837b5b8f2d873",
+  "date": "2026-12-17"
  },
  "/png-to-pdf/": {
-  "hash": "c40dd2a6619c2076",
-  "date": "2026-12-08"
+  "hash": "639ad9a3ef7f212f",
+  "date": "2026-12-17"
  },
  "/png-to-svg/": {
   "hash": "9fc832061703dd92",
@@ -1288,7 +1304,7 @@
   "date": "2026-12-08"
  },
  "/sitemap/": {
-  "hash": "890e966582a55abd",
+  "hash": "ba33906fa29d63b1",
   "date": "2026-12-17"
  },
  "/spreadsheet-converter/": {
@@ -1308,8 +1324,8 @@
   "date": "2026-12-08"
  },
  "/svg-to-ico/": {
-  "hash": "9b1d7cbc668527b0",
-  "date": "2026-12-08"
+  "hash": "bcb59c4d6b17ec62",
+  "date": "2026-12-17"
  },
  "/svg-to-jfif/": {
   "hash": "f90e5e36d0f17686",
@@ -1624,8 +1640,8 @@
   "date": "2026-12-08"
  },
  "/woff2-to-otf/": {
-  "hash": "0f4410c3977ce0bd",
-  "date": "2026-12-08"
+  "hash": "c4c2d4b405714a60",
+  "date": "2026-12-17"
  },
  "/woff2-to-ttf/": {
   "hash": "e89bfbc358c38284",

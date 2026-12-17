@@ -31,6 +31,8 @@ description: Every page on WrenConvert in one place, from the image, spreadsheet
             <li><a href="/">Home</a></li>
             <li><a href="/tools/">All tools</a></li>
             <li><a href="/how-it-works/">How it works</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            {%- for g in collections.guide %}<li><a href="{{ g.url }}">{{ g.data.title }}</a></li>{% endfor %}
             <li><a href="/faq/">Frequently asked questions</a></li>
           </ul>
         </div>

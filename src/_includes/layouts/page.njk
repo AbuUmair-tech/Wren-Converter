@@ -3,7 +3,7 @@ layout: layouts/base.njk
 ---
 <section class="page-hero">
   <div class="container narrow">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">{{ title }}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>{% if tags and ("guide" in tags) and page.url != "/guides/" %}<a href="/guides/">Guides</a><span>/</span>{% endif %}<span aria-current="page">{{ title }}</span></nav>
     <h1>{{ title }}</h1>
     {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
   </div>
@@ -11,5 +11,11 @@ layout: layouts/base.njk
 <article class="section prose-wrap">
   <div class="container narrow prose">
     {{ content | safe }}
+    {%- if guideTools %}
+    <h2>Tools used in this guide</h2>
+    <ul class="chip-list">
+      {%- for slug in guideTools %}{% set gt = tools | bySlug(slug) %}<li><a href="/{{ slug }}/">{{ gt | toolName }}</a></li>{% endfor %}
+    </ul>
+    {%- endif %}
   </div>
 </article>

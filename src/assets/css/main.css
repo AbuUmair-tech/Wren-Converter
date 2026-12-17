@@ -494,7 +494,8 @@ details p { color: var(--ink-2); padding: 0 2px 18px; margin: 0; }
 .tool-hero .converter { margin-top: 28px; }
 .tool-hero .lede { margin-bottom: 0; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; color: var(--muted); margin-bottom: 22px; }
-.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs { align-items: center; }
+.crumbs a { color: var(--muted); text-decoration: none; display: inline-block; padding: 6px 0; min-height: 24px; }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; }
 
 .tool-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }

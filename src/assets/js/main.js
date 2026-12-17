@@ -698,7 +698,7 @@
         let meta = `${esc(label(extOf(it.file.name)))} · ${fmtSize(it.file.size)}`;
         let right = '';
         if (it.state === 'ready') right = `<span class="file-status">${mode === 'convert' ? `→ ${esc(label(to))}` : 'Ready'}</span>`;
-        if (it.state === 'ready' && mode === 'merge' && n > 1) right = `<span class="file-order"><button type="button" class="icon-btn" data-move="-1" aria-label="Move ${esc(it.file.name)} up"${i === 0 ? ' disabled' : ''}>${ICON_UP}</button><button type="button" class="icon-btn" data-move="1" aria-label="Move ${esc(it.file.name)} down"${i === n - 1 ? ' disabled' : ''}>${ICON_DOWN}</button></span>`;
+        if (it.state === 'ready' && (mode === 'merge' || (mode === 'convert' && to === 'PDF' && o.merge && !isSheet(from))) && n > 1) right = `<span class="file-order"><button type="button" class="icon-btn" data-move="-1" aria-label="Move ${esc(it.file.name)} up"${i === 0 ? ' disabled' : ''}>${ICON_UP}</button><button type="button" class="icon-btn" data-move="1" aria-label="Move ${esc(it.file.name)} down"${i === n - 1 ? ' disabled' : ''}>${ICON_DOWN}</button></span>`;
         if (it.state === 'working') right = `<span class="file-status is-working"><span class="spinner"></span><span class="status-text">${esc(it.statusText || 'Working')}</span></span>`;
         if (it.state === 'done' && it.result) {
           const r = it.result;
@@ -765,6 +765,11 @@
       if (busy || !items.length) return;
       let E;
       if (mode === 'merge' && items.length < 2) { toast('Add at least two PDFs to merge.'); return; }
+      if (mode === 'resize' && o.rmode === 'px' && !(+o.rw > 0) && !(+o.rh > 0)) {
+        toast('Type a width or a height first, or switch to Percent.');
+        $('[data-opt="rw"]', box)?.focus();
+        return;
+      }
       try { E = await engineFor(mode === 'convert' ? from : mode === 'merge' ? 'PDF' : 'JPG'); } catch (e) { toast('The converter could not load. Check your connection and reload the page.'); return; }
       busy = true;
       btn.disabled = true;

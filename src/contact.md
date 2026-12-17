@@ -3,21 +3,21 @@ layout: layouts/page.njk
 title: Contact
 permalink: /contact/
 description: "Contact WrenConvert by email to report a bug, ask a question or request a file format."
-lede: "Found a bug, have a question, or need a format the site doesn't handle yet? Send me an email."
+lede: "Found a bug, have a question, or need a format the site doesn't handle yet? Send us an email."
 ---
 ## Email
 
 <p class="contact-email"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
 
-I read every message myself and try to reply within a few days.
+We read every message and try to reply within a few days.
 
 ## Follow WrenConvert
 
-New converters and tips are posted on {% for s in site.social %}<a href="{{ s.url }}" rel="me noopener">{{ s.name }}</a>{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}. You can also send a message there, but email is the quickest way to reach me.
+New converters and tips are posted on {% for s in site.social %}<a href="{{ s.url }}" rel="me noopener">{{ s.name }}</a>{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}. You can also send a message there, but email is the quickest way to reach us.
 
 ## Reporting a problem
 
-If a file won't convert, these details help me find the cause quickly:
+If a file won't convert, these details help us find the cause quickly:
 
 - the page you were on, for example *HEIC to JPG*
 - your browser and device, for example *Chrome on Windows 11* or *Safari on iPhone*
@@ -28,7 +28,7 @@ Please don't email files that contain anything private. WrenConvert never needs 
 
 ## Requesting a format
 
-Tell me which format you want to convert from and to, and what you need it for. Requests that come up often get built first.
+Tell us which format you want to convert from and to, and what you need it for. Requests that come up often get built first.
 
 ## Other things
 

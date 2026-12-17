@@ -1,0 +1,13 @@
+---
+layout: layouts/page.njk
+title: Guides
+permalink: /guides/
+eleventyExcludeFromCollections: ["guide"]
+description: "Short, practical guides for everyday file problems: photos for online forms, iPhone HEIC photos on Windows, and documents in one PDF."
+lede: "Short, practical answers to everyday file problems, using free tools that keep your files on your device."
+---
+<ul class="tool-list">
+{%- for g in collections.guide | sort(false, false, "data.title") %}
+  <li><a class="tool-row" href="{{ g.url }}"><span class="tool-row-name">{{ g.data.title }}</span><span class="tool-row-desc">{{ g.data.description }}</span></a></li>
+{%- endfor %}
+</ul>

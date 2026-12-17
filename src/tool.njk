@@ -48,6 +48,11 @@ eleventyComputed:
     <p>{{ tool.why }}</p>
     {%- endif %}
 
+    {%- for sec in tool.guide %}
+    <h2>{{ sec.h }}</h2>
+    {%- for para in sec.p %}<p>{{ para }}</p>{% endfor %}
+    {%- endfor %}
+
     {%- set tr = testResults.results[tool.slug] %}
     {%- if tr and tr.ok %}
     {%- set ratio = tr.outSize / tr.inSize %}
