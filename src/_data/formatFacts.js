@@ -1,0 +1,257 @@
+// Structured facts about every format, used to write the part of each converter page
+// that is specific to its exact pair: what changes, typical file sizes, which format to
+// pick and pair-specific questions. Keep these factual; every page is built from them.
+//
+// Image sizes are for a 12-megapixel photo (4000 × 3000, a typical phone picture) and a
+// 1000 × 1000 logo or screenshot. Audio sizes are per minute of stereo sound.
+
+const image = (o) => ({ kind: 'image', ...o });
+const audio = (o) => ({ kind: 'audio', ...o });
+const sheet = (o) => ({ kind: 'sheet', ...o });
+const font = (o) => ({ kind: 'font', ...o });
+
+// Camera RAW formats share most facts
+const raw = (maker, cameras, extra) => image({
+  comp: 'raw', alpha: 'none', anim: false, depth: '12 or 14 bits of sensor data per pixel', depthBits: 14,
+  meta: 'full', layers: false, photo: '20–30 MB (more on high-resolution cameras)', logo: null,
+  web: false, iphone: 'not without an editing app', windows: 'with Microsoft\'s free Raw Image Extension',
+  holds: `the unprocessed data from a ${maker} camera sensor, plus a full-size JPEG preview`,
+  people: `photographers with ${cameras}`,
+  keep: `Keep the ${'{F}'} as your master copy: it holds far more highlight and shadow detail than any JPG, so you can still fix exposure and white balance later.`,
+  privacy: 'RAW files carry the camera\'s serial number, lens and settings, and the GPS location if the camera or phone added one.',
+  ...extra,
+});
+
+module.exports = {
+  // ---------- Images ----------
+  JPG: image({
+    comp: 'lossy', alpha: 'none', anim: false, depth: '8 bits per colour channel (16.7 million colours)', depthBits: 8,
+    meta: 'full', layers: false, photo: '3–5 MB', logo: '150–400 KB', web: true, iphone: 'yes', windows: 'yes',
+    holds: 'photos compressed by discarding fine detail the eye barely notices',
+    people: 'everyone: cameras, phones, websites and printing shops',
+    keep: 'Keep the JPG if it only needs to be viewed, shared or uploaded: almost every device and form accepts it.',
+    privacy: 'JPG photos from phones and cameras often include the date, camera model and the GPS location where they were taken.',
+    generations: true,
+  }),
+  JFIF: image({
+    comp: 'lossy', alpha: 'none', anim: false, depth: '8 bits per colour channel (16.7 million colours)', depthBits: 8,
+    meta: 'basic', layers: false, photo: '3–5 MB', logo: '150–400 KB', web: true, iphone: 'yes', windows: 'yes, though some apps reject the ending',
+    holds: 'an ordinary JPEG picture saved with the .jfif ending, usually by Windows when you save an image from a website',
+    people: 'anyone who saved a picture from a website on Windows',
+    keep: 'There is little reason to keep the .jfif ending: the picture is a JPEG, and .jpg is accepted in far more places.',
+    privacy: 'JFIF images saved from websites rarely carry camera details, but they can still show anything that is in the picture.',
+    generations: true,
+  }),
+  PNG: image({
+    comp: 'lossless', alpha: 'full', anim: false, depth: '8 or 16 bits per colour channel', depthBits: 16,
+    meta: 'basic', layers: false, photo: '15–25 MB', logo: '30–150 KB', web: true, iphone: 'yes', windows: 'yes',
+    holds: 'every pixel exactly, with optional see-through areas',
+    people: 'designers, developers and anyone taking screenshots',
+    keep: 'Keep the PNG for logos, screenshots and anything with text or a transparent background: it never blurs edges.',
+    privacy: 'Screenshots saved as PNG can show messages, account names or other private details on screen.',
+  }),
+  WEBP: image({
+    comp: 'lossy or lossless', alpha: 'full', anim: true, depth: '8 bits per colour channel', depthBits: 8,
+    meta: 'basic', layers: false, photo: '2–3 MB', logo: '20–80 KB', web: true, iphone: 'yes (iOS 14 and later)', windows: 'yes in Windows 10 and 11 Photos; older programs often not',
+    holds: 'photos or graphics compressed more tightly than JPG or PNG, made by Google for websites',
+    people: 'websites, which serve WebP to make pages load faster',
+    keep: 'Keep the WebP if it is going on a website: it is usually 25–35% smaller than the same picture as JPG.',
+    privacy: 'WebP images downloaded from websites rarely carry camera details.',
+  }),
+  AVIF: image({
+    comp: 'lossy or lossless', alpha: 'full', anim: true, depth: '8, 10 or 12 bits per colour channel, including HDR', depthBits: 12,
+    meta: 'basic', layers: false, photo: '1–2 MB', logo: '15–60 KB', web: true, iphone: 'yes (iOS 16 and later)', windows: 'in Windows 11 with the free AV1 extension; many programs not yet',
+    holds: 'images compressed with the AV1 video codec, the most efficient format browsers support',
+    people: 'performance-minded websites and newer Android phones',
+    keep: 'Keep the AVIF for a modern website: it is often half the size of a JPG that looks the same.',
+    privacy: 'AVIF images rarely carry camera details, though some phones add them.',
+  }),
+  HEIC: image({
+    comp: 'lossy', alpha: 'none', anim: false, depth: '8 or 10 bits per colour channel', depthBits: 10,
+    meta: 'full', layers: false, photo: '1.5–3 MB', logo: null, web: false, iphone: 'yes, it is the iPhone\'s own photo format', windows: 'only with a paid HEVC extension',
+    holds: 'iPhone photos compressed with the HEVC video codec, about half the size of a JPG',
+    people: 'iPhone and iPad owners, since iOS 11 in 2017',
+    keep: 'Keep the HEIC original in your photo library: it takes half the space of a JPG and stores 10-bit colour.',
+    privacy: 'iPhone HEIC photos usually include the exact GPS location, date and time, and phone model.',
+  }),
+  HEIF: image({
+    comp: 'lossy', alpha: 'none', anim: false, depth: '8 or 10 bits per colour channel', depthBits: 10,
+    meta: 'full', layers: false, photo: '1.5–3 MB', logo: null, web: false, iphone: 'yes', windows: 'only with a paid HEVC extension',
+    holds: 'photos in the High Efficiency Image Format, the same container iPhones use, saved by Samsung and other Android phones',
+    people: 'owners of Samsung and other Android phones with "high efficiency" photos turned on',
+    keep: 'Keep the HEIF original if your phone gallery shows it fine: it is about half the size of a JPG.',
+    privacy: 'HEIF phone photos usually include the GPS location, date and phone model.',
+  }),
+  GIF: image({
+    comp: 'lossless, limited to 256 colours', alpha: '1bit', anim: true, depth: 'a palette of at most 256 colours', depthBits: 1,
+    meta: 'none', layers: false, photo: '8–15 MB', logo: '20–100 KB', web: true, iphone: 'yes', windows: 'yes',
+    holds: 'simple graphics and short animations, with at most 256 colours per frame',
+    people: 'people sharing memes and reaction animations, and old websites',
+    keep: 'Keep the GIF if it is animated and needs to move: most other formats keep only the first frame.',
+    privacy: 'GIF files store no camera details or location.',
+  }),
+  BMP: image({
+    comp: 'uncompressed', alpha: 'none', anim: false, depth: '24 bits per pixel (16.7 million colours)', depthBits: 8,
+    meta: 'none', layers: false, photo: '36 MB', logo: '3 MB', web: true, iphone: 'yes', windows: 'yes, it is Windows\' oldest image format',
+    holds: 'raw pixels with no compression at all, from the early days of Windows',
+    people: 'old Windows programs, embedded devices and some printers or machines',
+    keep: 'Keep BMP only for an old program or device that cannot read anything else; it wastes a lot of space.',
+    privacy: 'BMP files store no camera details or location.',
+  }),
+  TIFF: image({
+    comp: 'lossless', alpha: 'full', anim: false, depth: '8 or 16 bits per colour channel', depthBits: 16,
+    meta: 'full', layers: false, multi: true, photo: '36 MB (saved uncompressed)', logo: '4 MB', web: false, iphone: 'yes, in Photos and Files', windows: 'yes',
+    holds: 'high-quality images for print, scanning and archiving, optionally with several pages in one file',
+    people: 'printers, publishers, scanners and photographers archiving master copies',
+    keep: 'Keep the TIFF as an archive or print master: it is lossless and every print shop accepts it.',
+    privacy: 'TIFF files from cameras and scanners can carry the device model, date and sometimes the location.',
+  }),
+  TGA: image({
+    comp: 'uncompressed or lightly compressed', alpha: 'full', anim: false, depth: '24 or 32 bits per pixel', depthBits: 8,
+    meta: 'none', layers: false, photo: '36–48 MB', logo: '3–4 MB', web: false, iphone: 'no', windows: 'only in image editors',
+    holds: 'texture images with a transparency channel, a format from 1984 still used in 3D and game tools',
+    people: 'game developers, 3D artists and video effects tools',
+    keep: 'Keep the TGA if a game engine, 3D program or video tool asks for it.',
+    privacy: 'TGA files store no camera details or location.',
+  }),
+  ICO: image({
+    comp: 'lossless', alpha: 'full', anim: false, depth: '32 bits per pixel with transparency', depthBits: 8,
+    meta: 'none', layers: false, multi: 'sizes', photo: null, logo: '50–150 KB with all sizes', web: true, iphone: 'no', windows: 'yes',
+    holds: 'one icon at several sizes, from 16 × 16 up to 256 × 256 pixels',
+    people: 'web developers making favicons and Windows app makers',
+    keep: 'Keep the ICO as your favicon or Windows icon; it is the only format that bundles every icon size together.',
+    privacy: 'ICO files store no camera details or location.',
+    maxPx: 256,
+  }),
+  SVG: image({
+    comp: 'vector', alpha: 'full', anim: true, depth: 'shapes and colours described as text, so no fixed pixels', depthBits: 8,
+    meta: 'basic', layers: true, photo: null, logo: '2–20 KB', web: true, iphone: 'yes, in Safari and Files', windows: 'in browsers; most photo viewers cannot open it',
+    holds: 'shapes, lines and text described as code, so it stays sharp at any size',
+    people: 'web designers, icon sets and logos',
+    keep: 'Keep the SVG as your master logo: you can make a sharp picture of it at any size, any time.',
+    privacy: 'SVG files are text and can include the designer\'s name or the software used.',
+  }),
+  PSD: image({
+    comp: 'lossless', alpha: 'full', anim: false, depth: '8, 16 or 32 bits per colour channel', depthBits: 16,
+    meta: 'full', layers: true, photo: '50–200 MB with layers', logo: null, web: false, iphone: 'no', windows: 'only with Photoshop or a compatible editor',
+    holds: 'a full Photoshop project: layers, masks, text and effects, plus a flattened preview',
+    people: 'designers and photo retouchers working in Adobe Photoshop',
+    keep: 'Keep the PSD as the editable project; the converted file is only a flat picture of it.',
+    privacy: 'PSD files can hold hidden layers, the author\'s name and editing history.',
+  }),
+  ARW: raw('Sony', 'Sony Alpha cameras', {}),
+  CR2: raw('Canon', 'Canon EOS cameras made before 2018', {}),
+  CR3: raw('Canon', 'Canon cameras since 2018, such as the EOS R series', {}),
+  DNG: raw('camera or phone', 'Leica, Pentax and Ricoh cameras, and iPhones shooting ProRAW', { holds: 'unprocessed sensor data in Adobe\'s open RAW format, plus a JPEG preview' }),
+  NEF: raw('Nikon', 'Nikon cameras', {}),
+  ORF: raw('Olympus or OM System', 'Olympus and OM System cameras', {}),
+  RW2: raw('Panasonic', 'Panasonic Lumix cameras', {}),
+  PDF: image({
+    comp: 'stores each image as it is', alpha: 'full', anim: false, depth: 'whatever the images inside use', depthBits: 8,
+    meta: 'basic', layers: false, multi: true, photo: null, logo: null, web: true, iphone: 'yes', windows: 'yes',
+    holds: 'pages that look the same on every device and printer',
+    people: 'everyone sending documents, forms and scans',
+    keep: 'Keep the PDF for sending, printing and forms that ask for a document.',
+    privacy: 'PDFs can carry the author\'s name and the software that made them.',
+  }),
+
+  // ---------- Audio ----------
+  MP3: audio({
+    comp: 'lossy', perMin: 1.4, rate: '192 kbps by default', tags: 'full', art: true, devices: 'every phone, computer, car stereo and speaker',
+    holds: 'compressed sound, the format that made digital music portable in the 1990s', people: 'everyone: music libraries, podcasts and car stereos',
+    keep: 'Keep the MP3 for listening anywhere: there is no device that cannot play it.',
+  }),
+  WAV: audio({
+    comp: 'uncompressed', perMin: 10.1, rate: '1,411 kbps for CD-quality 16-bit stereo', tags: 'basic', art: false, devices: 'every computer and editor; most phones',
+    holds: 'raw, uncompressed sound samples', people: 'audio editors, musicians and broadcast tools',
+    keep: 'Keep the WAV as your master for editing: it can be cut and re-saved any number of times with no loss.',
+    limit: 'WAV files cannot be bigger than 4 GB, about 6.5 hours of CD-quality stereo.',
+  }),
+  AIFF: audio({
+    comp: 'uncompressed', perMin: 10.1, rate: '1,411 kbps for CD-quality 16-bit stereo', tags: 'basic', art: false, devices: 'Macs, iPhones, Logic and GarageBand; Windows players with codecs',
+    holds: 'raw, uncompressed sound, Apple\'s equivalent of WAV', people: 'Mac musicians and producers',
+    keep: 'Keep the AIFF as an editing master in Logic or GarageBand.',
+  }),
+  FLAC: audio({
+    comp: 'lossless', perMin: 5.5, rate: 'about 700–1,000 kbps for CD-quality music', tags: 'full', art: false, devices: 'Android, Windows 10 and 11, macOS, and the iPhone Files app; not the Apple Music library',
+    holds: 'compressed sound with every detail kept, about half the size of WAV', people: 'audiophiles and anyone archiving CDs',
+    keep: 'Keep the FLAC as your archive copy: it is bit-for-bit identical to the CD and half the size of WAV.',
+  }),
+  M4A: audio({
+    comp: 'lossy', perMin: 1.4, rate: '192 kbps AAC by default', tags: 'full', art: true, devices: 'iPhones, Macs, iTunes, Android and modern Windows',
+    holds: 'AAC sound inside an MP4 container, the format of iTunes downloads and iPhone voice memos', people: 'Apple users, iTunes buyers and voice memo recorders',
+    keep: 'Keep the M4A on Apple devices: it plays natively and sounds slightly better than MP3 at the same size.',
+  }),
+  AAC: audio({
+    comp: 'lossy', perMin: 1.4, rate: '192 kbps by default', tags: 'none', art: false, devices: 'most phones and computers; some apps want M4A instead',
+    holds: 'a bare AAC audio stream without the MP4 wrapper, often from video tools and streaming', people: 'video editors and streaming tools',
+    keep: 'Keep the AAC if a broadcast or streaming tool asks for a raw stream.',
+  }),
+  OGG: audio({
+    comp: 'lossy', perMin: 1.4, rate: '192 kbps Vorbis by default', tags: 'full', art: false, devices: 'Android, Chrome, Firefox and games; many car stereos and older iPhones cannot',
+    holds: 'Vorbis-compressed sound, an open, patent-free format', people: 'game developers, Linux users and open-source apps',
+    keep: 'Keep the OGG for games, Android apps and websites that use it.',
+  }),
+  OPUS: audio({
+    comp: 'lossy', perMin: 0.96, rate: '128 kbps by default; 24–32 kbps is enough for speech', tags: 'full', art: false, devices: 'Android, browsers, WhatsApp and Discord; some older players and car stereos cannot',
+    holds: 'sound compressed with Opus, the most efficient common audio codec, used for calls and voice notes', people: 'WhatsApp, Discord and video-call users',
+    keep: 'Keep the OPUS if the app that made it plays it: it sounds best at small sizes.',
+  }),
+  AMR: audio({
+    comp: 'lossy', perMin: 0.09, rate: '12.2 kbps, mono, telephone quality', tags: 'none', art: false, devices: 'older phones; most computers need a converter',
+    holds: 'speech recorded at telephone quality by older phones\' voice recorders', people: 'owners of older Android and Nokia phones',
+    keep: 'There is little reason to keep AMR: almost nothing on a computer plays it.',
+    speech: true,
+  }),
+  WMA: audio({
+    comp: 'lossy', perMin: 1.4, rate: 'usually 128–192 kbps', tags: 'full', art: false, devices: 'Windows Media Player; not iPhones or Macs without extra apps',
+    holds: 'Windows Media Audio, Microsoft\'s music format from the CD-ripping days of Windows XP', people: 'people with old Windows music collections',
+    keep: 'Keep WMA only if everything you play it on runs Windows Media Player.',
+  }),
+  MP4: audio({ video: true, comp: 'lossy', track: 'usually AAC', holds: 'video with sound, the most common video format', people: 'everyone recording or downloading video' }),
+  MOV: audio({ video: true, comp: 'lossy', track: 'usually AAC', holds: 'video recorded by iPhones and QuickTime', people: 'iPhone owners and Mac video editors' }),
+  WEBM: audio({ video: true, comp: 'lossy', track: 'usually Opus or Vorbis', holds: 'web video, often from screen recorders and downloads', people: 'browsers, screen recorders and YouTube downloads' }),
+  MKV: audio({ video: true, comp: 'lossy', track: 'often several, in any codec', holds: 'video with any number of audio and subtitle tracks', people: 'film collectors and video downloads' }),
+
+  // ---------- Spreadsheets ----------
+  XLSX: sheet({ sheets: true, formulas: true, styles: true, charts: true, macros: false, rows: '1,048,576', cols: '16,384', text: false,
+    holds: 'workbooks for Excel 2007 and later', people: 'almost every office', opens: 'Excel, Google Sheets, Numbers, LibreOffice',
+    keep: 'Keep the XLSX as the working copy: it is what Excel, Google Sheets and Numbers all open best.' }),
+  XLS: sheet({ sheets: true, formulas: true, styles: true, charts: true, macros: true, rows: '65,536', cols: '256', text: false,
+    holds: 'workbooks in the Excel 97–2003 binary format', people: 'old accounting, banking and government software', opens: 'Excel, LibreOffice, Google Sheets',
+    keep: 'Keep XLS only for old software that rejects XLSX.' }),
+  XLSM: sheet({ sheets: true, formulas: true, styles: true, charts: true, macros: true, rows: '1,048,576', cols: '16,384', text: false,
+    holds: 'Excel workbooks with VBA macros', people: 'teams that automate Excel with macros', opens: 'Excel; others open the data but not the macros',
+    keep: 'Keep the XLSM if you still need its macros: no other format here can store them.' }),
+  ODS: sheet({ sheets: true, formulas: true, styles: true, charts: true, macros: true, rows: '1,048,576', cols: '16,384', text: false,
+    holds: 'OpenDocument spreadsheets, the open ISO standard', people: 'LibreOffice users and many governments', opens: 'LibreOffice, Excel, Google Sheets',
+    keep: 'Keep the ODS if you work in LibreOffice or must follow an open-format policy.' }),
+  CSV: sheet({ sheets: false, formulas: false, styles: false, charts: false, macros: false, rows: 'no limit in the file itself', cols: 'no limit', text: true, sep: 'commas',
+    holds: 'one table as plain text, one row per line and values separated by commas', people: 'databases, online stores, banks and CRM exports', opens: 'any spreadsheet app or text editor',
+    keep: 'Keep the CSV for importing into another system: it is the format nearly every database and online tool accepts.' }),
+  TSV: sheet({ sheets: false, formulas: false, styles: false, charts: false, macros: false, rows: 'no limit in the file itself', cols: 'no limit', text: true, sep: 'tabs',
+    holds: 'one table as plain text with values separated by tabs', people: 'data analysts, scientists and copy-paste between apps', opens: 'any spreadsheet app or text editor',
+    keep: 'Keep the TSV if your data contains commas, such as addresses: tabs separate the values without quoting.' }),
+  NUMBERS: sheet({ sheets: true, formulas: false, styles: true, charts: true, macros: false, rows: '1,000,000', cols: '1,000', text: false,
+    holds: 'Apple Numbers documents, which can hold several tables on each sheet', people: 'Mac, iPhone and iPad users', opens: 'Numbers on Apple devices and iCloud.com only',
+    keep: 'Keep the Numbers file if everyone who edits it uses a Mac, iPhone or iPad.' }),
+  HTML: sheet({ sheets: true, formulas: false, styles: false, charts: false, macros: false, rows: 'no limit', cols: 'no limit', text: true,
+    holds: 'a web page with your data as tables', people: 'anyone putting a table on a website or in an email', opens: 'every web browser' }),
+
+  // ---------- Fonts ----------
+  TTF: font({ packed: false, web: 'all browsers, but larger than WOFF2', install: true, size: '100%', sizeNote: 'the full-size font',
+    holds: 'a TrueType font with quadratic outlines and hinting for screens', people: 'everyone: it installs on Windows, macOS, Linux, iOS and Android',
+    keep: 'Keep the TTF to install on computers and in apps like Word, Photoshop and Canva.' }),
+  OTF: font({ packed: false, web: 'all browsers, but larger than WOFF2', install: true, size: '100%', sizeNote: 'the full-size font',
+    holds: 'an OpenType font, with either TrueType or PostScript (CFF) outlines and advanced typographic features', people: 'designers and type foundries',
+    keep: 'Keep the OTF for design work: it is the format most professional fonts are sold in.' }),
+  WOFF: font({ packed: true, web: 'every browser since about 2012', install: false, size: 'about 60%', sizeNote: 'about 40% smaller than the TTF',
+    holds: 'a TTF or OTF font packed with zlib compression for websites', people: 'websites supporting older browsers',
+    keep: 'Keep WOFF only as a fallback for browsers older than about 2016.' }),
+  WOFF2: font({ packed: true, web: 'every current browser', install: false, size: 'about 40–50%', sizeNote: 'roughly half the size of the TTF',
+    holds: 'a TTF or OTF font packed with Brotli compression, the smallest web font format', people: 'every modern website',
+    keep: 'Keep the WOFF2 for your website: it is the smallest font file every current browser loads.' }),
+  EOT: font({ packed: true, web: 'Internet Explorer only', install: false, size: 'about 100% (or less with MicroType Express)', sizeNote: 'about the same size as the TTF',
+    holds: 'Embedded OpenType, Microsoft\'s web font format for Internet Explorer', people: 'very old websites built for Internet Explorer',
+    keep: 'There is no reason to keep EOT for a current website; no browser other than Internet Explorer reads it.' }),
+};

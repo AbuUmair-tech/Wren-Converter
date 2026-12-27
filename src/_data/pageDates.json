@@ -4,236 +4,236 @@
   "date": "2026-12-17"
  },
  "/aac-to-aiff/": {
-  "hash": "656bfb8525be1cf3",
-  "date": "2026-12-08"
+  "hash": "40dedd90a4f84dc7",
+  "date": "2026-12-26"
  },
  "/aac-to-flac/": {
-  "hash": "40caa8cf7f186d35",
-  "date": "2026-12-08"
+  "hash": "778df01f11c7f486",
+  "date": "2026-12-26"
  },
  "/aac-to-m4a/": {
-  "hash": "c6bfeee560682136",
-  "date": "2026-12-08"
+  "hash": "1dd11850c2c32b0a",
+  "date": "2026-12-26"
  },
  "/aac-to-mp3/": {
-  "hash": "41889513e0e017f1",
-  "date": "2026-12-08"
+  "hash": "18bb901e987c57b7",
+  "date": "2026-12-26"
  },
  "/aac-to-ogg/": {
-  "hash": "26c28c7b9e8b8e14",
-  "date": "2026-12-08"
+  "hash": "faa8e9ac96c8f681",
+  "date": "2026-12-26"
  },
  "/aac-to-opus/": {
-  "hash": "85ef8fbf1380e75e",
-  "date": "2026-12-08"
+  "hash": "c7db2ca238ec6006",
+  "date": "2026-12-26"
  },
  "/aac-to-wav/": {
-  "hash": "4a87acb4bafab0a4",
-  "date": "2026-12-08"
+  "hash": "db6e7c96fa8ee14c",
+  "date": "2026-12-26"
  },
  "/about/": {
   "hash": "aeae3c26c5b505e6",
   "date": "2026-12-17"
  },
  "/aiff-to-aac/": {
-  "hash": "c65e1f70fbcc7c7b",
-  "date": "2026-12-08"
+  "hash": "45868e99e795c36c",
+  "date": "2026-12-26"
  },
  "/aiff-to-flac/": {
-  "hash": "45578835c52151c2",
-  "date": "2026-12-08"
+  "hash": "78b7c33e9758a677",
+  "date": "2026-12-26"
  },
  "/aiff-to-m4a/": {
-  "hash": "d34256483f75aaae",
-  "date": "2026-12-08"
+  "hash": "592c76bcd65fd756",
+  "date": "2026-12-26"
  },
  "/aiff-to-mp3/": {
-  "hash": "19899a24770370a0",
-  "date": "2026-12-08"
+  "hash": "0437dbb12d24a57e",
+  "date": "2026-12-26"
  },
  "/aiff-to-ogg/": {
-  "hash": "d511a7bb7e8522a3",
-  "date": "2026-12-08"
+  "hash": "b053d38b27e0fa35",
+  "date": "2026-12-26"
  },
  "/aiff-to-opus/": {
-  "hash": "9e5fe74f7dc3549c",
-  "date": "2026-12-08"
+  "hash": "e1ade118d27e7bd6",
+  "date": "2026-12-26"
  },
  "/aiff-to-wav/": {
-  "hash": "917b15b8b42d4872",
-  "date": "2026-12-08"
+  "hash": "289b53175942af0e",
+  "date": "2026-12-26"
  },
  "/amr-to-aac/": {
-  "hash": "e7ae6a732af9c13a",
-  "date": "2026-12-08"
+  "hash": "7f12f3ea0af01e0a",
+  "date": "2026-12-26"
  },
  "/amr-to-aiff/": {
-  "hash": "5d33714054e39863",
-  "date": "2026-12-08"
+  "hash": "c31a39477342ea32",
+  "date": "2026-12-26"
  },
  "/amr-to-flac/": {
-  "hash": "035c2f0011b498b0",
-  "date": "2026-12-08"
+  "hash": "991d43a955ded166",
+  "date": "2026-12-26"
  },
  "/amr-to-m4a/": {
-  "hash": "01dbccf775d5b5e6",
-  "date": "2026-12-08"
+  "hash": "f21c17912f566c9f",
+  "date": "2026-12-26"
  },
  "/amr-to-mp3/": {
-  "hash": "ab805822cb140758",
-  "date": "2026-12-08"
+  "hash": "f74c5761151626f2",
+  "date": "2026-12-26"
  },
  "/amr-to-ogg/": {
-  "hash": "3283b1f625498d62",
-  "date": "2026-12-08"
+  "hash": "816917e27ba51122",
+  "date": "2026-12-26"
  },
  "/amr-to-opus/": {
-  "hash": "72b1a7177c6f8f09",
-  "date": "2026-12-08"
+  "hash": "47e1b98cd18c353e",
+  "date": "2026-12-26"
  },
  "/amr-to-wav/": {
-  "hash": "b821ed0a111d434f",
-  "date": "2026-12-08"
+  "hash": "de071dcc0f3597a4",
+  "date": "2026-12-26"
  },
  "/arw-to-avif/": {
-  "hash": "738f232ef3e29106",
-  "date": "2026-12-08"
+  "hash": "ff0687281b1f34e3",
+  "date": "2026-12-26"
  },
  "/arw-to-bmp/": {
-  "hash": "9978e3d0be9f16be",
-  "date": "2026-12-08"
+  "hash": "ae219c0f6ef0c64b",
+  "date": "2026-12-26"
  },
  "/arw-to-gif/": {
-  "hash": "be312893f3b6dac6",
-  "date": "2026-12-08"
+  "hash": "6c039190c5cc6285",
+  "date": "2026-12-26"
  },
  "/arw-to-ico/": {
-  "hash": "1b48952bb5e82592",
-  "date": "2026-12-08"
+  "hash": "be7071590ca8d1d2",
+  "date": "2026-12-26"
  },
  "/arw-to-jfif/": {
-  "hash": "81f299cb39a4b47d",
-  "date": "2026-12-08"
+  "hash": "e8f859f6dd9c5247",
+  "date": "2026-12-26"
  },
  "/arw-to-jpg/": {
-  "hash": "52eb13cf4e4efe2d",
-  "date": "2026-12-08"
+  "hash": "ddd49ba764738034",
+  "date": "2026-12-26"
  },
  "/arw-to-pdf/": {
-  "hash": "e57362859b639c70",
-  "date": "2026-12-08"
+  "hash": "d4f9c056854fe65b",
+  "date": "2026-12-26"
  },
  "/arw-to-png/": {
-  "hash": "1a05b564b6fedfe3",
-  "date": "2026-12-08"
+  "hash": "e1124c193aefcb3c",
+  "date": "2026-12-26"
  },
  "/arw-to-svg/": {
-  "hash": "58e307c8a625f1b5",
-  "date": "2026-12-08"
+  "hash": "43753dfed9ce8db2",
+  "date": "2026-12-26"
  },
  "/arw-to-tga/": {
-  "hash": "fc486773877db6a4",
-  "date": "2026-12-08"
+  "hash": "1299326496c694e2",
+  "date": "2026-12-26"
  },
  "/arw-to-tiff/": {
-  "hash": "16e44c9b1b1d2c93",
-  "date": "2026-12-08"
+  "hash": "318c69e51cf5c3f8",
+  "date": "2026-12-26"
  },
  "/arw-to-webp/": {
-  "hash": "3d5889c300a6d29a",
-  "date": "2026-12-08"
+  "hash": "15cc3bb9f7da0439",
+  "date": "2026-12-26"
  },
  "/audio-converter/": {
   "hash": "0f72bf53acbf8000",
   "date": "2026-11-29"
  },
  "/avif-to-bmp/": {
-  "hash": "327a745027517d98",
-  "date": "2026-12-08"
+  "hash": "a2f98de3d7ee0b4d",
+  "date": "2026-12-26"
  },
  "/avif-to-gif/": {
-  "hash": "b86eba8b17ccabd7",
-  "date": "2026-12-08"
+  "hash": "afca9cbee219b719",
+  "date": "2026-12-26"
  },
  "/avif-to-ico/": {
-  "hash": "364ea7cb61402832",
-  "date": "2026-12-08"
+  "hash": "881f54463470b909",
+  "date": "2026-12-26"
  },
  "/avif-to-jfif/": {
-  "hash": "e86aad24896192f0",
-  "date": "2026-12-08"
+  "hash": "3e04e6a26999d46f",
+  "date": "2026-12-26"
  },
  "/avif-to-jpg/": {
-  "hash": "197405719c9f8c3e",
-  "date": "2026-12-08"
+  "hash": "89b66db7d376ad29",
+  "date": "2026-12-26"
  },
  "/avif-to-pdf/": {
-  "hash": "cebcec83d07ed31a",
-  "date": "2026-12-08"
+  "hash": "7155f9e9b3e67af9",
+  "date": "2026-12-26"
  },
  "/avif-to-png/": {
-  "hash": "26c2b6e6b74b696e",
-  "date": "2026-12-08"
+  "hash": "77475f3ccad1f34e",
+  "date": "2026-12-26"
  },
  "/avif-to-svg/": {
-  "hash": "fb2a92600384ceef",
-  "date": "2026-12-08"
+  "hash": "7da9848c638429f4",
+  "date": "2026-12-26"
  },
  "/avif-to-tga/": {
-  "hash": "769d0ae676135393",
-  "date": "2026-12-08"
+  "hash": "df8cbee0bba999d3",
+  "date": "2026-12-26"
  },
  "/avif-to-tiff/": {
-  "hash": "8f2fa78e6df54613",
-  "date": "2026-12-08"
+  "hash": "7ca78c1f8e5e7ba2",
+  "date": "2026-12-26"
  },
  "/avif-to-webp/": {
-  "hash": "5c2558c57be8462c",
-  "date": "2026-12-08"
+  "hash": "1026e32a4e2c01de",
+  "date": "2026-12-26"
  },
  "/bmp-to-avif/": {
-  "hash": "ccbfa18d81899fde",
-  "date": "2026-12-08"
+  "hash": "7b7bd6cea764162f",
+  "date": "2026-12-26"
  },
  "/bmp-to-gif/": {
-  "hash": "16d68d28a45aee45",
-  "date": "2026-12-08"
+  "hash": "d33ac07f56db36be",
+  "date": "2026-12-26"
  },
  "/bmp-to-ico/": {
-  "hash": "6bf9c799dcbf532e",
-  "date": "2026-12-08"
+  "hash": "70f84cbfcb544da7",
+  "date": "2026-12-26"
  },
  "/bmp-to-jfif/": {
-  "hash": "d9b15307cf2e6910",
-  "date": "2026-12-08"
+  "hash": "881bb93faed5e19d",
+  "date": "2026-12-26"
  },
  "/bmp-to-jpg/": {
-  "hash": "8a124bb7afdd9feb",
-  "date": "2026-12-08"
+  "hash": "f0ff426b9917ef9b",
+  "date": "2026-12-26"
  },
  "/bmp-to-pdf/": {
-  "hash": "94c4b7c9fab597fc",
-  "date": "2026-12-08"
+  "hash": "bd52921d8ba10267",
+  "date": "2026-12-26"
  },
  "/bmp-to-png/": {
-  "hash": "5642f9e47c1ef0ce",
-  "date": "2026-12-08"
+  "hash": "9ea5540b83f58b16",
+  "date": "2026-12-26"
  },
  "/bmp-to-svg/": {
-  "hash": "6484ce1b199cc753",
-  "date": "2026-12-08"
+  "hash": "fba555c761d81978",
+  "date": "2026-12-26"
  },
  "/bmp-to-tga/": {
-  "hash": "5e3eea818d4af8f5",
-  "date": "2026-12-08"
+  "hash": "7f9565168129da40",
+  "date": "2026-12-26"
  },
  "/bmp-to-tiff/": {
-  "hash": "75205ac42c9387c9",
-  "date": "2026-12-08"
+  "hash": "fa576b17776fc21d",
+  "date": "2026-12-26"
  },
  "/bmp-to-webp/": {
-  "hash": "f18874f316c2ff1f",
-  "date": "2026-12-08"
+  "hash": "8fa81d6eef4a7f8f",
+  "date": "2026-12-26"
  },
  "/compress-image/": {
   "hash": "6111f73ca21a427e",
@@ -244,276 +244,276 @@
   "date": "2026-12-17"
  },
  "/cr2-to-avif/": {
-  "hash": "2394247a5a615a19",
-  "date": "2026-12-08"
+  "hash": "c48b5bc3abcd80e7",
+  "date": "2026-12-26"
  },
  "/cr2-to-bmp/": {
-  "hash": "e3b5a4d0eb923045",
-  "date": "2026-12-08"
+  "hash": "62e45db7d2b18c0d",
+  "date": "2026-12-26"
  },
  "/cr2-to-gif/": {
-  "hash": "c4977be46064c6fd",
-  "date": "2026-12-08"
+  "hash": "559e5077495dfd8c",
+  "date": "2026-12-26"
  },
  "/cr2-to-ico/": {
-  "hash": "224e55f4ca3c90b2",
-  "date": "2026-12-08"
+  "hash": "4363d13a83c43589",
+  "date": "2026-12-26"
  },
  "/cr2-to-jfif/": {
-  "hash": "cc8fb58bacbca9e7",
-  "date": "2026-12-08"
+  "hash": "d167af8ce9592e52",
+  "date": "2026-12-26"
  },
  "/cr2-to-jpg/": {
-  "hash": "5e6c140638606d33",
-  "date": "2026-12-08"
+  "hash": "34bd5ff6f0ce1e4f",
+  "date": "2026-12-26"
  },
  "/cr2-to-pdf/": {
-  "hash": "34fe45f0c36ec084",
-  "date": "2026-12-08"
+  "hash": "5e33e905346d2409",
+  "date": "2026-12-26"
  },
  "/cr2-to-png/": {
-  "hash": "cd431d4fb40a3ff1",
-  "date": "2026-12-08"
+  "hash": "cfa6e6be1c1d95ce",
+  "date": "2026-12-26"
  },
  "/cr2-to-svg/": {
-  "hash": "7034db3411ec2cd0",
-  "date": "2026-12-08"
+  "hash": "4fe9c7bcd2b87602",
+  "date": "2026-12-26"
  },
  "/cr2-to-tga/": {
-  "hash": "55414289a5caf32d",
-  "date": "2026-12-08"
+  "hash": "97a06bf4b42fa317",
+  "date": "2026-12-26"
  },
  "/cr2-to-tiff/": {
-  "hash": "a97b61e92554851f",
-  "date": "2026-12-08"
+  "hash": "90bfbdd00d38b5e1",
+  "date": "2026-12-26"
  },
  "/cr2-to-webp/": {
-  "hash": "ec869837ea9c17ce",
-  "date": "2026-12-08"
+  "hash": "34311ee83e33d154",
+  "date": "2026-12-26"
  },
  "/cr3-to-avif/": {
-  "hash": "e37f54eaa1446fb9",
-  "date": "2026-12-08"
+  "hash": "b4925fb0bfd8ae97",
+  "date": "2026-12-26"
  },
  "/cr3-to-bmp/": {
-  "hash": "3bf857b8bbfb14d9",
-  "date": "2026-12-08"
+  "hash": "f3ecb5833689333c",
+  "date": "2026-12-26"
  },
  "/cr3-to-gif/": {
-  "hash": "68fd6836278104cf",
-  "date": "2026-12-08"
+  "hash": "7cde1aa530b8cbcf",
+  "date": "2026-12-26"
  },
  "/cr3-to-ico/": {
-  "hash": "fc96bbc5b36509ec",
-  "date": "2026-12-08"
+  "hash": "37a1d4dc2bacb3e4",
+  "date": "2026-12-26"
  },
  "/cr3-to-jfif/": {
-  "hash": "088d612d8e9d93f8",
-  "date": "2026-12-08"
+  "hash": "48fc6021abac430f",
+  "date": "2026-12-26"
  },
  "/cr3-to-jpg/": {
-  "hash": "44572b6c634f0674",
-  "date": "2026-12-08"
+  "hash": "f0bb091bf07fe5bd",
+  "date": "2026-12-26"
  },
  "/cr3-to-pdf/": {
-  "hash": "8265509c5d2e0bc8",
-  "date": "2026-12-08"
+  "hash": "55cd7ad3864aed41",
+  "date": "2026-12-26"
  },
  "/cr3-to-png/": {
-  "hash": "71fc2909f0002636",
-  "date": "2026-12-08"
+  "hash": "610d97942aecab03",
+  "date": "2026-12-26"
  },
  "/cr3-to-svg/": {
-  "hash": "3add6d28dabc0a76",
-  "date": "2026-12-08"
+  "hash": "fa92d09e706a5105",
+  "date": "2026-12-26"
  },
  "/cr3-to-tga/": {
-  "hash": "713c31cb7d5b2b42",
-  "date": "2026-12-08"
+  "hash": "1931ba070d182f7d",
+  "date": "2026-12-26"
  },
  "/cr3-to-tiff/": {
-  "hash": "dd55eee50a3d5b04",
-  "date": "2026-12-08"
+  "hash": "edcee7e89638d639",
+  "date": "2026-12-26"
  },
  "/cr3-to-webp/": {
-  "hash": "96c9bcfcb9144f53",
-  "date": "2026-12-08"
+  "hash": "ffc53c9e179db264",
+  "date": "2026-12-26"
  },
  "/csv-to-html/": {
-  "hash": "25d3ed9332139fa5",
-  "date": "2026-12-08"
+  "hash": "19e0111c4fff2d21",
+  "date": "2026-12-26"
  },
  "/csv-to-ods/": {
-  "hash": "8e4f858c67cf15c9",
-  "date": "2026-12-08"
+  "hash": "270d9f1a365b73a3",
+  "date": "2026-12-26"
  },
  "/csv-to-pdf/": {
-  "hash": "e88239b68c60d394",
-  "date": "2026-12-08"
+  "hash": "7b3497283af27126",
+  "date": "2026-12-26"
  },
  "/csv-to-tsv/": {
-  "hash": "275cb810bc1d29ab",
-  "date": "2026-12-08"
+  "hash": "19cd1c063f674c7f",
+  "date": "2026-12-26"
  },
  "/csv-to-xls/": {
-  "hash": "d47e6a8a32f1809a",
-  "date": "2026-12-08"
+  "hash": "62fd5a706b9946d9",
+  "date": "2026-12-26"
  },
  "/csv-to-xlsm/": {
-  "hash": "164d9a1c5574b2ff",
-  "date": "2026-12-08"
+  "hash": "5e11f7a942fd7496",
+  "date": "2026-12-26"
  },
  "/csv-to-xlsx/": {
-  "hash": "767767b5bcc0d347",
-  "date": "2026-12-08"
+  "hash": "b29c9cfa3ea8dcd2",
+  "date": "2026-12-26"
  },
  "/dng-to-avif/": {
-  "hash": "2ce79b2be4423556",
-  "date": "2026-12-08"
+  "hash": "c3ba0d43757d7635",
+  "date": "2026-12-26"
  },
  "/dng-to-bmp/": {
-  "hash": "e7a5a3baf39ac3cd",
-  "date": "2026-12-08"
+  "hash": "8db36991c2ad0770",
+  "date": "2026-12-26"
  },
  "/dng-to-gif/": {
-  "hash": "2eee4e18a16db8f2",
-  "date": "2026-12-08"
+  "hash": "1d120e18e05ad684",
+  "date": "2026-12-26"
  },
  "/dng-to-ico/": {
-  "hash": "6cb2575302857200",
-  "date": "2026-12-08"
+  "hash": "d6b4c082383f6885",
+  "date": "2026-12-26"
  },
  "/dng-to-jfif/": {
-  "hash": "ff794960b7e7df05",
-  "date": "2026-12-08"
+  "hash": "75631e84f554996a",
+  "date": "2026-12-26"
  },
  "/dng-to-jpg/": {
-  "hash": "d048b517e22733da",
-  "date": "2026-12-08"
+  "hash": "72f21ede846de3b5",
+  "date": "2026-12-26"
  },
  "/dng-to-pdf/": {
-  "hash": "cbcd6a6224408cf5",
-  "date": "2026-12-08"
+  "hash": "ec007faa9f14cebe",
+  "date": "2026-12-26"
  },
  "/dng-to-png/": {
-  "hash": "f744c0944240e7c7",
-  "date": "2026-12-08"
+  "hash": "0ec0c4c3af0b0009",
+  "date": "2026-12-26"
  },
  "/dng-to-svg/": {
-  "hash": "0f5bff2943606875",
-  "date": "2026-12-08"
+  "hash": "7d036ec2eb30d1f6",
+  "date": "2026-12-26"
  },
  "/dng-to-tga/": {
-  "hash": "834e1d76a8090afc",
-  "date": "2026-12-08"
+  "hash": "037902713cb4b6cc",
+  "date": "2026-12-26"
  },
  "/dng-to-tiff/": {
-  "hash": "1f1dfb31c8e936e3",
-  "date": "2026-12-08"
+  "hash": "5f0fdba6070eb674",
+  "date": "2026-12-26"
  },
  "/dng-to-webp/": {
-  "hash": "2ab9e30bdfa02b7b",
-  "date": "2026-12-08"
+  "hash": "2c4187980215e900",
+  "date": "2026-12-26"
  },
  "/eot-to-otf/": {
-  "hash": "36de164361c429ab",
-  "date": "2026-12-08"
+  "hash": "6574f6a3bf3674f1",
+  "date": "2026-12-26"
  },
  "/eot-to-ttf/": {
-  "hash": "872afcf33128b39f",
-  "date": "2026-12-08"
+  "hash": "c5b22b895ca9530d",
+  "date": "2026-12-26"
  },
  "/eot-to-woff/": {
-  "hash": "ec655ab915aa237d",
-  "date": "2026-12-08"
+  "hash": "7e0f3f895d38572b",
+  "date": "2026-12-26"
  },
  "/eot-to-woff2/": {
-  "hash": "a7bc44a084854986",
-  "date": "2026-12-08"
+  "hash": "3a69214db45af647",
+  "date": "2026-12-26"
  },
  "/faq/": {
   "hash": "1ace83b165ea717c",
   "date": "2026-12-17"
  },
  "/flac-to-aac/": {
-  "hash": "7c45148a4bc86791",
-  "date": "2026-12-08"
+  "hash": "7e56a277909cd73e",
+  "date": "2026-12-26"
  },
  "/flac-to-aiff/": {
-  "hash": "54427f2fe09b974f",
-  "date": "2026-12-08"
+  "hash": "c94002c9d96f2b1c",
+  "date": "2026-12-26"
  },
  "/flac-to-m4a/": {
-  "hash": "94b6b440c2cfa805",
-  "date": "2026-12-08"
+  "hash": "86563a00e4e621d1",
+  "date": "2026-12-26"
  },
  "/flac-to-mp3/": {
-  "hash": "deab08369ba1cd81",
-  "date": "2026-12-08"
+  "hash": "e3ad8a6d90008321",
+  "date": "2026-12-26"
  },
  "/flac-to-ogg/": {
-  "hash": "ffc1a9c47fcc9948",
-  "date": "2026-12-08"
+  "hash": "a84e3decfa83f421",
+  "date": "2026-12-26"
  },
  "/flac-to-opus/": {
-  "hash": "e5a9f56b651daff3",
-  "date": "2026-12-08"
+  "hash": "cba436cf45c55c18",
+  "date": "2026-12-26"
  },
  "/flac-to-wav/": {
-  "hash": "51d2d4909f513d9b",
-  "date": "2026-12-08"
+  "hash": "e2fc3dc223057e4b",
+  "date": "2026-12-26"
  },
  "/font-converter/": {
   "hash": "0f8a55f065486484",
   "date": "2026-11-29"
  },
  "/gif-to-avif/": {
-  "hash": "f4c70c359161c386",
-  "date": "2026-12-08"
+  "hash": "db75a3267bc1593e",
+  "date": "2026-12-26"
  },
  "/gif-to-bmp/": {
-  "hash": "93628fb5f9ecde8f",
-  "date": "2026-12-08"
+  "hash": "eb38987786b181db",
+  "date": "2026-12-26"
  },
  "/gif-to-ico/": {
-  "hash": "17f04fe088145240",
-  "date": "2026-12-08"
+  "hash": "14b30972eaa8c277",
+  "date": "2026-12-26"
  },
  "/gif-to-jfif/": {
-  "hash": "c9fdb68e2705b8cd",
-  "date": "2026-12-08"
+  "hash": "269b06cefd8747c4",
+  "date": "2026-12-26"
  },
  "/gif-to-jpg/": {
-  "hash": "e1e82f960943ba6a",
-  "date": "2026-12-08"
+  "hash": "f6a86ca5c4a6530d",
+  "date": "2026-12-26"
  },
  "/gif-to-pdf/": {
-  "hash": "cc4bfc8718534ff4",
-  "date": "2026-12-08"
+  "hash": "dcefa4acfc0f9e87",
+  "date": "2026-12-26"
  },
  "/gif-to-png/": {
-  "hash": "b3063593917c2b5f",
-  "date": "2026-12-08"
+  "hash": "de91b8f494fd7bd0",
+  "date": "2026-12-26"
  },
  "/gif-to-svg/": {
-  "hash": "a1215124a53964d5",
-  "date": "2026-12-08"
+  "hash": "451efc3a3fc7f2c0",
+  "date": "2026-12-26"
  },
  "/gif-to-tga/": {
-  "hash": "1a1aa05ec6d592c7",
-  "date": "2026-12-08"
+  "hash": "a3ad26a2aa066fd8",
+  "date": "2026-12-26"
  },
  "/gif-to-tiff/": {
-  "hash": "186b8431cde4e48a",
-  "date": "2026-12-08"
+  "hash": "e6892daacf4c57bd",
+  "date": "2026-12-26"
  },
  "/gif-to-webp/": {
-  "hash": "32d55798d672fd31",
-  "date": "2026-12-08"
+  "hash": "90919fc48b00b033",
+  "date": "2026-12-26"
  },
  "/guides/": {
-  "hash": "72fded917a0aad95",
-  "date": "2026-12-17"
+  "hash": "45b983db3bca5075",
+  "date": "2026-12-26"
  },
  "/guides/combine-documents-one-pdf/": {
   "hash": "f77bed38f4ddcccd",
@@ -528,1211 +528,1211 @@
   "date": "2026-12-17"
  },
  "/heic-to-avif/": {
-  "hash": "6f7016bf4507de33",
-  "date": "2026-12-08"
+  "hash": "7916753b1c622d8a",
+  "date": "2026-12-26"
  },
  "/heic-to-bmp/": {
-  "hash": "66d53873c43c7613",
-  "date": "2026-12-08"
+  "hash": "99df69ce1644f176",
+  "date": "2026-12-26"
  },
  "/heic-to-gif/": {
-  "hash": "08e60af5017c08c0",
-  "date": "2026-12-08"
+  "hash": "e8a1f23f95da5776",
+  "date": "2026-12-26"
  },
  "/heic-to-ico/": {
-  "hash": "7da3a679cff4143d",
-  "date": "2026-12-08"
+  "hash": "e844d35f953c2945",
+  "date": "2026-12-26"
  },
  "/heic-to-jfif/": {
-  "hash": "07099b02d6b11f00",
-  "date": "2026-12-08"
+  "hash": "b2a793b5541afb9b",
+  "date": "2026-12-26"
  },
  "/heic-to-jpg/": {
-  "hash": "06452c506e1d8be0",
-  "date": "2026-12-08"
+  "hash": "21d7563b47456540",
+  "date": "2026-12-26"
  },
  "/heic-to-pdf/": {
-  "hash": "ad9786b964d998bc",
-  "date": "2026-12-17"
+  "hash": "cce4aa0084db0471",
+  "date": "2026-12-26"
  },
  "/heic-to-png/": {
-  "hash": "6252adb98ed8281f",
-  "date": "2026-12-08"
+  "hash": "951a3c23f000b6d2",
+  "date": "2026-12-26"
  },
  "/heic-to-svg/": {
-  "hash": "5f4d9c75fc1e03a2",
-  "date": "2026-12-08"
+  "hash": "357065f350739e45",
+  "date": "2026-12-26"
  },
  "/heic-to-tga/": {
-  "hash": "1efb7e38f36950e8",
-  "date": "2026-12-08"
+  "hash": "3472d0bbd39a7326",
+  "date": "2026-12-26"
  },
  "/heic-to-tiff/": {
-  "hash": "96f41eb98e7a7702",
-  "date": "2026-12-08"
+  "hash": "64955a8a3e3ee382",
+  "date": "2026-12-26"
  },
  "/heic-to-webp/": {
-  "hash": "734bf8dccec57610",
-  "date": "2026-12-08"
+  "hash": "9f5ca45350c4dbcd",
+  "date": "2026-12-26"
  },
  "/heif-to-avif/": {
-  "hash": "03f98c5222d6ac7d",
-  "date": "2026-12-08"
+  "hash": "1f7023ec2c50804e",
+  "date": "2026-12-26"
  },
  "/heif-to-bmp/": {
-  "hash": "7d57c9860a40b1d5",
-  "date": "2026-12-08"
+  "hash": "901b359e0e73c1a4",
+  "date": "2026-12-26"
  },
  "/heif-to-gif/": {
-  "hash": "c6414b59609d311d",
-  "date": "2026-12-08"
+  "hash": "940eadc08c4c2b93",
+  "date": "2026-12-26"
  },
  "/heif-to-ico/": {
-  "hash": "2699395b1db3b791",
-  "date": "2026-12-08"
+  "hash": "4853f958adf85405",
+  "date": "2026-12-26"
  },
  "/heif-to-jfif/": {
-  "hash": "b7caf4b1ba3c4f46",
-  "date": "2026-12-08"
+  "hash": "85373b2c5e28e6e0",
+  "date": "2026-12-26"
  },
  "/heif-to-jpg/": {
-  "hash": "6a464e2295477e62",
-  "date": "2026-12-08"
+  "hash": "fdc5efdff26ece92",
+  "date": "2026-12-26"
  },
  "/heif-to-pdf/": {
-  "hash": "1cdd109337be69d9",
-  "date": "2026-12-08"
+  "hash": "94158dd69b341d48",
+  "date": "2026-12-26"
  },
  "/heif-to-png/": {
-  "hash": "fc9efd563893ddba",
-  "date": "2026-12-08"
+  "hash": "e18b1728c9f27aed",
+  "date": "2026-12-26"
  },
  "/heif-to-svg/": {
-  "hash": "71d9004d81de6833",
-  "date": "2026-12-08"
+  "hash": "f447e8070543bb99",
+  "date": "2026-12-26"
  },
  "/heif-to-tga/": {
-  "hash": "06b1fb668279d2f5",
-  "date": "2026-12-08"
+  "hash": "1ce8c57f31cacb9e",
+  "date": "2026-12-26"
  },
  "/heif-to-tiff/": {
-  "hash": "2e694f8d4b24c5da",
-  "date": "2026-12-08"
+  "hash": "c0dd622a8ffbbbfe",
+  "date": "2026-12-26"
  },
  "/heif-to-webp/": {
-  "hash": "c14d566df7b1e5a7",
-  "date": "2026-12-08"
+  "hash": "2585c8c0c7caef23",
+  "date": "2026-12-26"
  },
  "/how-it-works/": {
   "hash": "f6ccf1663e318ecd",
   "date": "2026-12-17"
  },
  "/ico-to-avif/": {
-  "hash": "6cd17a1f1f6247a1",
-  "date": "2026-12-08"
+  "hash": "ffa579c718f3e484",
+  "date": "2026-12-26"
  },
  "/ico-to-bmp/": {
-  "hash": "8664072c46bf7cb8",
-  "date": "2026-12-08"
+  "hash": "58d7d337f2a012d7",
+  "date": "2026-12-26"
  },
  "/ico-to-gif/": {
-  "hash": "0dc70365a44f80db",
-  "date": "2026-12-08"
+  "hash": "153141baa0251ceb",
+  "date": "2026-12-26"
  },
  "/ico-to-jfif/": {
-  "hash": "b610a1f2ec7d7dbe",
-  "date": "2026-12-08"
+  "hash": "bd577d51772fc3d0",
+  "date": "2026-12-26"
  },
  "/ico-to-jpg/": {
-  "hash": "ddc8c763654cc541",
-  "date": "2026-12-08"
+  "hash": "beef5430be6bc4ce",
+  "date": "2026-12-26"
  },
  "/ico-to-pdf/": {
-  "hash": "2f7bd85a49cad031",
-  "date": "2026-12-08"
+  "hash": "5130ca68e190da56",
+  "date": "2026-12-26"
  },
  "/ico-to-png/": {
-  "hash": "d3e7659dc9db21ad",
-  "date": "2026-12-08"
+  "hash": "5af99f1bf2d2bfa2",
+  "date": "2026-12-26"
  },
  "/ico-to-svg/": {
-  "hash": "289be6e4c79b734f",
-  "date": "2026-12-08"
+  "hash": "806aa98832b1583c",
+  "date": "2026-12-26"
  },
  "/ico-to-tga/": {
-  "hash": "4604f74d155dd731",
-  "date": "2026-12-08"
+  "hash": "30c18afa696542be",
+  "date": "2026-12-26"
  },
  "/ico-to-tiff/": {
-  "hash": "ebdcbe18e5be096d",
-  "date": "2026-12-08"
+  "hash": "4130ba35e3ab98df",
+  "date": "2026-12-26"
  },
  "/ico-to-webp/": {
-  "hash": "024ef32c5df6c481",
-  "date": "2026-12-08"
+  "hash": "44837db5c58d93e2",
+  "date": "2026-12-26"
  },
  "/image-converter/": {
   "hash": "1e5aa87285d9d81b",
   "date": "2026-11-29"
  },
  "/jfif-to-avif/": {
-  "hash": "a93913ace777b1d3",
-  "date": "2026-12-08"
+  "hash": "0945b8b7879c10ec",
+  "date": "2026-12-26"
  },
  "/jfif-to-bmp/": {
-  "hash": "bf1496ea1e166865",
-  "date": "2026-12-08"
+  "hash": "432b04d4f00abcad",
+  "date": "2026-12-26"
  },
  "/jfif-to-gif/": {
-  "hash": "bcd34ddb073005da",
-  "date": "2026-12-08"
+  "hash": "55fa9c3d65a72d5e",
+  "date": "2026-12-26"
  },
  "/jfif-to-ico/": {
-  "hash": "a1981f47e7d3f1f0",
-  "date": "2026-12-08"
+  "hash": "412bd578294f3ae1",
+  "date": "2026-12-26"
  },
  "/jfif-to-jpg/": {
-  "hash": "c87fd9481ae2ae7c",
-  "date": "2026-12-08"
+  "hash": "d335774d5bbb0eba",
+  "date": "2026-12-26"
  },
  "/jfif-to-pdf/": {
-  "hash": "753105dcd0eeaa96",
-  "date": "2026-12-08"
+  "hash": "115f945b8e5b6a4f",
+  "date": "2026-12-26"
  },
  "/jfif-to-png/": {
-  "hash": "67dfedd52567b958",
-  "date": "2026-12-08"
+  "hash": "170385d6d6f954fb",
+  "date": "2026-12-26"
  },
  "/jfif-to-svg/": {
-  "hash": "7b207dec0d903a68",
-  "date": "2026-12-08"
+  "hash": "6ee3255050601e97",
+  "date": "2026-12-26"
  },
  "/jfif-to-tga/": {
-  "hash": "0014b677d00b119b",
-  "date": "2026-12-08"
+  "hash": "268941fce4075dbb",
+  "date": "2026-12-26"
  },
  "/jfif-to-tiff/": {
-  "hash": "cf6b92199d359b55",
-  "date": "2026-12-08"
+  "hash": "4f1c792b0a1b7c50",
+  "date": "2026-12-26"
  },
  "/jfif-to-webp/": {
-  "hash": "31c6c365620b72d6",
-  "date": "2026-12-08"
+  "hash": "af93aa038a7becc2",
+  "date": "2026-12-26"
  },
  "/jpg-to-avif/": {
-  "hash": "95c04a422dcadd83",
-  "date": "2026-12-08"
+  "hash": "fe83491649f1dd7f",
+  "date": "2026-12-26"
  },
  "/jpg-to-bmp/": {
-  "hash": "2c5533f13479ff97",
-  "date": "2026-12-08"
+  "hash": "9abfbc1dd9a00788",
+  "date": "2026-12-26"
  },
  "/jpg-to-gif/": {
-  "hash": "9fbc06e865958021",
-  "date": "2026-12-08"
+  "hash": "e3e000c282141337",
+  "date": "2026-12-26"
  },
  "/jpg-to-ico/": {
-  "hash": "330a101180279941",
-  "date": "2026-12-08"
+  "hash": "98bb396ecf0da8fb",
+  "date": "2026-12-26"
  },
  "/jpg-to-jfif/": {
-  "hash": "d92086fbd157892d",
-  "date": "2026-12-08"
+  "hash": "3b1ff7d9744f288f",
+  "date": "2026-12-26"
  },
  "/jpg-to-pdf/": {
-  "hash": "a6b6b4841946c736",
-  "date": "2026-12-08"
+  "hash": "f12fd2eebbd8471b",
+  "date": "2026-12-26"
  },
  "/jpg-to-png/": {
-  "hash": "3d213e4c2c4648d6",
-  "date": "2026-12-08"
+  "hash": "a467f130ac814ddb",
+  "date": "2026-12-26"
  },
  "/jpg-to-svg/": {
-  "hash": "e824206db33953f0",
-  "date": "2026-12-08"
+  "hash": "6432128ca50f6893",
+  "date": "2026-12-26"
  },
  "/jpg-to-tga/": {
-  "hash": "aa2cc5e39d89cace",
-  "date": "2026-12-08"
+  "hash": "1f234b22c8063fed",
+  "date": "2026-12-26"
  },
  "/jpg-to-tiff/": {
-  "hash": "df1da088c9723f17",
-  "date": "2026-12-08"
+  "hash": "1c8e362c4cc97e98",
+  "date": "2026-12-26"
  },
  "/jpg-to-webp/": {
-  "hash": "fe5840f675d05eaf",
-  "date": "2026-12-08"
+  "hash": "24e63e6f3fbb3450",
+  "date": "2026-12-26"
  },
  "/m4a-to-aac/": {
-  "hash": "cb8d24b57f7c22f7",
-  "date": "2026-12-08"
+  "hash": "40646eb1e7d91772",
+  "date": "2026-12-26"
  },
  "/m4a-to-aiff/": {
-  "hash": "3bef9866a1530dc3",
-  "date": "2026-12-08"
+  "hash": "71aec2b05dada939",
+  "date": "2026-12-26"
  },
  "/m4a-to-flac/": {
-  "hash": "9850a5dd2dfbc54e",
-  "date": "2026-12-08"
+  "hash": "9eedecf609911b75",
+  "date": "2026-12-26"
  },
  "/m4a-to-mp3/": {
-  "hash": "a2e126e788b9709e",
-  "date": "2026-12-08"
+  "hash": "556ab71c9feb3588",
+  "date": "2026-12-26"
  },
  "/m4a-to-ogg/": {
-  "hash": "516c038552421731",
-  "date": "2026-12-08"
+  "hash": "79c15c1717149deb",
+  "date": "2026-12-26"
  },
  "/m4a-to-opus/": {
-  "hash": "66d1c226a8455fe1",
-  "date": "2026-12-08"
+  "hash": "2c46f728700e5855",
+  "date": "2026-12-26"
  },
  "/m4a-to-wav/": {
-  "hash": "35267ed3362e0f67",
-  "date": "2026-12-08"
+  "hash": "f10aea31bef15772",
+  "date": "2026-12-26"
  },
  "/merge-pdf/": {
   "hash": "5b195f273adde101",
   "date": "2026-12-17"
  },
  "/mkv-to-aac/": {
-  "hash": "ef5e332e5a40bbc5",
-  "date": "2026-12-08"
+  "hash": "4578cba55255424a",
+  "date": "2026-12-26"
  },
  "/mkv-to-aiff/": {
-  "hash": "4b2c8093fb9fde07",
-  "date": "2026-12-08"
+  "hash": "8db8ad1cf541ed4a",
+  "date": "2026-12-26"
  },
  "/mkv-to-flac/": {
-  "hash": "4437be167608c63f",
-  "date": "2026-12-08"
+  "hash": "5980d72769497a5f",
+  "date": "2026-12-26"
  },
  "/mkv-to-m4a/": {
-  "hash": "b3d59a57fd2a0b83",
-  "date": "2026-12-08"
+  "hash": "5d98b3bdfca697ae",
+  "date": "2026-12-26"
  },
  "/mkv-to-mp3/": {
-  "hash": "b64f8e871f4b2069",
-  "date": "2026-12-08"
+  "hash": "6f588496b57064f4",
+  "date": "2026-12-26"
  },
  "/mkv-to-ogg/": {
-  "hash": "09803e677b38a9cf",
-  "date": "2026-12-08"
+  "hash": "2b6e0da70cde9ea3",
+  "date": "2026-12-26"
  },
  "/mkv-to-opus/": {
-  "hash": "4d623bd96066d7dc",
-  "date": "2026-12-08"
+  "hash": "b8ae5b136bbc21ff",
+  "date": "2026-12-26"
  },
  "/mkv-to-wav/": {
-  "hash": "8180cbe6b995765a",
-  "date": "2026-12-08"
+  "hash": "0270ca3d2e400d94",
+  "date": "2026-12-26"
  },
  "/mov-to-aac/": {
-  "hash": "9fb05d8735c8d57a",
-  "date": "2026-12-08"
+  "hash": "e1c821730224157e",
+  "date": "2026-12-26"
  },
  "/mov-to-aiff/": {
-  "hash": "fc9dbf751335af0e",
-  "date": "2026-12-08"
+  "hash": "05a76474b41d4961",
+  "date": "2026-12-26"
  },
  "/mov-to-flac/": {
-  "hash": "5fef2aefa3ed9040",
-  "date": "2026-12-08"
+  "hash": "a3398c9b04f8e134",
+  "date": "2026-12-26"
  },
  "/mov-to-m4a/": {
-  "hash": "6f7e1b05e1e98daa",
-  "date": "2026-12-08"
+  "hash": "058e9815f52eb1ee",
+  "date": "2026-12-26"
  },
  "/mov-to-mp3/": {
-  "hash": "be1b45d7bcd2ec42",
-  "date": "2026-12-08"
+  "hash": "dcde24335ed6ebc1",
+  "date": "2026-12-26"
  },
  "/mov-to-ogg/": {
-  "hash": "b6f99265baf7d81e",
-  "date": "2026-12-08"
+  "hash": "17bf49dc0bec7ea7",
+  "date": "2026-12-26"
  },
  "/mov-to-opus/": {
-  "hash": "2318f729b400d68a",
-  "date": "2026-12-08"
+  "hash": "caea91e264743784",
+  "date": "2026-12-26"
  },
  "/mov-to-wav/": {
-  "hash": "e1bc4705547475b7",
-  "date": "2026-12-08"
+  "hash": "2cd340190bc61f9b",
+  "date": "2026-12-26"
  },
  "/mp3-to-aac/": {
-  "hash": "b5e5871094269156",
-  "date": "2026-12-08"
+  "hash": "d2acd0f7bc7b11b7",
+  "date": "2026-12-26"
  },
  "/mp3-to-aiff/": {
-  "hash": "4ad0b94ea73c6b97",
-  "date": "2026-12-08"
+  "hash": "6f6b1821074ce1f2",
+  "date": "2026-12-26"
  },
  "/mp3-to-flac/": {
-  "hash": "bdcccbd91f7281a2",
-  "date": "2026-12-08"
+  "hash": "a29c8a4f48e456a0",
+  "date": "2026-12-26"
  },
  "/mp3-to-m4a/": {
-  "hash": "de84306fd1f20837",
-  "date": "2026-12-08"
+  "hash": "52d3b6825a39a40a",
+  "date": "2026-12-26"
  },
  "/mp3-to-ogg/": {
-  "hash": "943fce226b1c8f04",
-  "date": "2026-12-08"
+  "hash": "6037fefead5917f5",
+  "date": "2026-12-26"
  },
  "/mp3-to-opus/": {
-  "hash": "c4694736bbb8694c",
-  "date": "2026-12-08"
+  "hash": "1fda3bac67f6461a",
+  "date": "2026-12-26"
  },
  "/mp3-to-wav/": {
-  "hash": "3022fcbab49f90fc",
-  "date": "2026-12-08"
+  "hash": "6d216572ab8c5ed9",
+  "date": "2026-12-26"
  },
  "/mp4-to-aac/": {
-  "hash": "bfba3861ff30be43",
-  "date": "2026-12-08"
+  "hash": "7d0b76425696530f",
+  "date": "2026-12-26"
  },
  "/mp4-to-aiff/": {
-  "hash": "cb1fadec2395f7b9",
-  "date": "2026-12-08"
+  "hash": "fec2f7e7dacaacfc",
+  "date": "2026-12-26"
  },
  "/mp4-to-flac/": {
-  "hash": "2552dbf44ba9d865",
-  "date": "2026-12-08"
+  "hash": "db448f42ec94fd33",
+  "date": "2026-12-26"
  },
  "/mp4-to-m4a/": {
-  "hash": "8fc8024de7410bff",
-  "date": "2026-12-08"
+  "hash": "71e44a38a0abc0d0",
+  "date": "2026-12-26"
  },
  "/mp4-to-mp3/": {
-  "hash": "53d619fa403dbdc7",
-  "date": "2026-12-17"
+  "hash": "a4e5c034b95483e9",
+  "date": "2026-12-26"
  },
  "/mp4-to-ogg/": {
-  "hash": "e2a563ebbd64a811",
-  "date": "2026-12-08"
+  "hash": "919d1d5bc8308146",
+  "date": "2026-12-26"
  },
  "/mp4-to-opus/": {
-  "hash": "bbd732a148f1b57e",
-  "date": "2026-12-08"
+  "hash": "61e6b71658eb81d2",
+  "date": "2026-12-26"
  },
  "/mp4-to-wav/": {
-  "hash": "0e3eeb6c0883c62c",
-  "date": "2026-12-08"
+  "hash": "e50d2ce68ef0a916",
+  "date": "2026-12-26"
  },
  "/nef-to-avif/": {
-  "hash": "b21a3570d47fcfc2",
-  "date": "2026-12-08"
+  "hash": "d05ad9818361b4bc",
+  "date": "2026-12-26"
  },
  "/nef-to-bmp/": {
-  "hash": "188d94baeb7031ab",
-  "date": "2026-12-08"
+  "hash": "5027896a6f080c8a",
+  "date": "2026-12-26"
  },
  "/nef-to-gif/": {
-  "hash": "3017811e3c84417a",
-  "date": "2026-12-08"
+  "hash": "8cf706a8eb09359a",
+  "date": "2026-12-26"
  },
  "/nef-to-ico/": {
-  "hash": "df0c2bec8e5ac3d9",
-  "date": "2026-12-08"
+  "hash": "a27d424f12d08402",
+  "date": "2026-12-26"
  },
  "/nef-to-jfif/": {
-  "hash": "7b71c1dec9a45d38",
-  "date": "2026-12-08"
+  "hash": "245d34325fe43e4a",
+  "date": "2026-12-26"
  },
  "/nef-to-jpg/": {
-  "hash": "804da67a3a5d99e6",
-  "date": "2026-12-08"
+  "hash": "dbf049443ed31b3f",
+  "date": "2026-12-26"
  },
  "/nef-to-pdf/": {
-  "hash": "0604347d48aad052",
-  "date": "2026-12-08"
+  "hash": "8c787c09ba63a42f",
+  "date": "2026-12-26"
  },
  "/nef-to-png/": {
-  "hash": "49a28555f9e5df6a",
-  "date": "2026-12-08"
+  "hash": "235d69435bd3d1c8",
+  "date": "2026-12-26"
  },
  "/nef-to-svg/": {
-  "hash": "e99608a41191ea7f",
-  "date": "2026-12-08"
+  "hash": "f1843744ab0b341e",
+  "date": "2026-12-26"
  },
  "/nef-to-tga/": {
-  "hash": "c50961df27ff7ef0",
-  "date": "2026-12-08"
+  "hash": "31706e208f8b42f4",
+  "date": "2026-12-26"
  },
  "/nef-to-tiff/": {
-  "hash": "8c6214a523d7e2b6",
-  "date": "2026-12-08"
+  "hash": "63fe0dd043fd352a",
+  "date": "2026-12-26"
  },
  "/nef-to-webp/": {
-  "hash": "5fce743a8acf6c2a",
-  "date": "2026-12-08"
+  "hash": "d6a050679af2553f",
+  "date": "2026-12-26"
  },
  "/numbers-to-csv/": {
-  "hash": "c54942dd3dfb96f4",
-  "date": "2026-12-08"
+  "hash": "d5680ecd01a55563",
+  "date": "2026-12-26"
  },
  "/numbers-to-html/": {
-  "hash": "9fb90d281dbdc639",
-  "date": "2026-12-08"
+  "hash": "2ffcfc997a74e70b",
+  "date": "2026-12-26"
  },
  "/numbers-to-ods/": {
-  "hash": "5d4bc8e4a68276ed",
-  "date": "2026-12-08"
+  "hash": "af5e0c9f1839ba70",
+  "date": "2026-12-26"
  },
  "/numbers-to-pdf/": {
-  "hash": "745c083a0d03b928",
-  "date": "2026-12-08"
+  "hash": "507804a041cdd4e4",
+  "date": "2026-12-26"
  },
  "/numbers-to-tsv/": {
-  "hash": "b772cfc1dce08d80",
-  "date": "2026-12-08"
+  "hash": "47e10103f1ebee2d",
+  "date": "2026-12-26"
  },
  "/numbers-to-xls/": {
-  "hash": "a8230eed1b62524e",
-  "date": "2026-12-08"
+  "hash": "024a336419491146",
+  "date": "2026-12-26"
  },
  "/numbers-to-xlsm/": {
-  "hash": "c391af424dac03c8",
-  "date": "2026-12-08"
+  "hash": "9aee2b2607943326",
+  "date": "2026-12-26"
  },
  "/numbers-to-xlsx/": {
-  "hash": "187db9a50f8d2a0e",
-  "date": "2026-12-08"
+  "hash": "d5010e8194e1f028",
+  "date": "2026-12-26"
  },
  "/ods-to-csv/": {
-  "hash": "3365249f6edee131",
-  "date": "2026-12-08"
+  "hash": "80ec84c183e6bd9b",
+  "date": "2026-12-26"
  },
  "/ods-to-html/": {
-  "hash": "67d15e4e9401dd26",
-  "date": "2026-12-08"
+  "hash": "4bc1925bec57df53",
+  "date": "2026-12-26"
  },
  "/ods-to-pdf/": {
-  "hash": "4117ee427438ccc1",
-  "date": "2026-12-08"
+  "hash": "193a8623b598efb4",
+  "date": "2026-12-26"
  },
  "/ods-to-tsv/": {
-  "hash": "49aa44b3697c6f88",
-  "date": "2026-12-08"
+  "hash": "cd3d2629d65b3574",
+  "date": "2026-12-26"
  },
  "/ods-to-xls/": {
-  "hash": "2b0176d965b83599",
-  "date": "2026-12-08"
+  "hash": "46782343581342c8",
+  "date": "2026-12-26"
  },
  "/ods-to-xlsm/": {
-  "hash": "de0bc6f12156d6da",
-  "date": "2026-12-08"
+  "hash": "72cfa07ab59514cf",
+  "date": "2026-12-26"
  },
  "/ods-to-xlsx/": {
-  "hash": "0708740ccdd5a82b",
-  "date": "2026-12-08"
+  "hash": "4195f23c1f0c88a7",
+  "date": "2026-12-26"
  },
  "/ogg-to-aac/": {
-  "hash": "090d6183245af1fb",
-  "date": "2026-12-08"
+  "hash": "3cb79bf1f6962243",
+  "date": "2026-12-26"
  },
  "/ogg-to-aiff/": {
-  "hash": "57b354d3fe1bd508",
-  "date": "2026-12-08"
+  "hash": "fdf89bc2602a5539",
+  "date": "2026-12-26"
  },
  "/ogg-to-flac/": {
-  "hash": "bc6d8bf01413014b",
-  "date": "2026-12-08"
+  "hash": "8bcead2792f342ec",
+  "date": "2026-12-26"
  },
  "/ogg-to-m4a/": {
-  "hash": "40f48331ea6e36ab",
-  "date": "2026-12-08"
+  "hash": "5ef070519a2d3115",
+  "date": "2026-12-26"
  },
  "/ogg-to-mp3/": {
-  "hash": "8b0d17bd82046cec",
-  "date": "2026-12-08"
+  "hash": "e601c74574242e34",
+  "date": "2026-12-26"
  },
  "/ogg-to-opus/": {
-  "hash": "ec9b0c504e005814",
-  "date": "2026-12-08"
+  "hash": "360b613d12fdda53",
+  "date": "2026-12-26"
  },
  "/ogg-to-wav/": {
-  "hash": "eeae3f64a59f7676",
-  "date": "2026-12-08"
+  "hash": "b962f055b58b556f",
+  "date": "2026-12-26"
  },
  "/opus-to-aac/": {
-  "hash": "84ed27e39fafc8be",
-  "date": "2026-12-08"
+  "hash": "567de6d121bfc654",
+  "date": "2026-12-26"
  },
  "/opus-to-aiff/": {
-  "hash": "e00735b6d88f3399",
-  "date": "2026-12-08"
+  "hash": "be0397d482085a73",
+  "date": "2026-12-26"
  },
  "/opus-to-flac/": {
-  "hash": "f234537b2693d317",
-  "date": "2026-12-08"
+  "hash": "3f42a93d91b1cfa1",
+  "date": "2026-12-26"
  },
  "/opus-to-m4a/": {
-  "hash": "671a977d9b5e178c",
-  "date": "2026-12-08"
+  "hash": "29cd70a952c88b15",
+  "date": "2026-12-26"
  },
  "/opus-to-mp3/": {
-  "hash": "eaeff1f92c123bdf",
-  "date": "2026-12-08"
+  "hash": "a43c1d29ee818017",
+  "date": "2026-12-26"
  },
  "/opus-to-ogg/": {
-  "hash": "6cce1e89bd1764da",
-  "date": "2026-12-08"
+  "hash": "0d9c593d59fd7a4c",
+  "date": "2026-12-26"
  },
  "/opus-to-wav/": {
-  "hash": "a2ce7412b61fe36d",
-  "date": "2026-12-08"
+  "hash": "aec73b5f147c4095",
+  "date": "2026-12-26"
  },
  "/orf-to-avif/": {
-  "hash": "9285e16f97ecac58",
-  "date": "2026-12-08"
+  "hash": "2a76a86297ffbe54",
+  "date": "2026-12-26"
  },
  "/orf-to-bmp/": {
-  "hash": "9f9b93f27793e2d0",
-  "date": "2026-12-08"
+  "hash": "e592820c3ebb8699",
+  "date": "2026-12-26"
  },
  "/orf-to-gif/": {
-  "hash": "ca3ddd3c605d3a4a",
-  "date": "2026-12-08"
+  "hash": "961a1bac4a847c8f",
+  "date": "2026-12-26"
  },
  "/orf-to-ico/": {
-  "hash": "7b0a18c0f1e1d084",
-  "date": "2026-12-08"
+  "hash": "6991beb874f1cf3b",
+  "date": "2026-12-26"
  },
  "/orf-to-jfif/": {
-  "hash": "07fdcba49e4ba27e",
-  "date": "2026-12-08"
+  "hash": "9964b13bd17e7c5a",
+  "date": "2026-12-26"
  },
  "/orf-to-jpg/": {
-  "hash": "686adce76f7af46d",
-  "date": "2026-12-08"
+  "hash": "96d47e2073f111d5",
+  "date": "2026-12-26"
  },
  "/orf-to-pdf/": {
-  "hash": "10160cc277ba60d7",
-  "date": "2026-12-08"
+  "hash": "c1640156aae1009a",
+  "date": "2026-12-26"
  },
  "/orf-to-png/": {
-  "hash": "c8c5a9262b3883ed",
-  "date": "2026-12-08"
+  "hash": "92c25374c0bb3824",
+  "date": "2026-12-26"
  },
  "/orf-to-svg/": {
-  "hash": "e01b6e6455176540",
-  "date": "2026-12-08"
+  "hash": "a7c61e15956ab4d8",
+  "date": "2026-12-26"
  },
  "/orf-to-tga/": {
-  "hash": "77a5b8d41809d560",
-  "date": "2026-12-08"
+  "hash": "6624aba30daa25a0",
+  "date": "2026-12-26"
  },
  "/orf-to-tiff/": {
-  "hash": "cda6cd17b82ea4f6",
-  "date": "2026-12-08"
+  "hash": "f96f153004ec4ea3",
+  "date": "2026-12-26"
  },
  "/orf-to-webp/": {
-  "hash": "4cfa04ab5dbe52d5",
-  "date": "2026-12-08"
+  "hash": "07201a483f212dc1",
+  "date": "2026-12-26"
  },
  "/otf-to-ttf/": {
-  "hash": "5c93c8f8eb54bd24",
-  "date": "2026-12-08"
+  "hash": "fe88f878351782e9",
+  "date": "2026-12-26"
  },
  "/otf-to-woff/": {
-  "hash": "59cd4f36a846e7af",
-  "date": "2026-12-08"
+  "hash": "08cb26709a1a6213",
+  "date": "2026-12-26"
  },
  "/otf-to-woff2/": {
-  "hash": "64d6b4036bd9f52d",
-  "date": "2026-12-08"
+  "hash": "72105b82f3b1c464",
+  "date": "2026-12-26"
  },
  "/pdf-converter/": {
   "hash": "fbc49ce2d0b22e48",
   "date": "2026-12-17"
  },
  "/pdf-to-jpg/": {
-  "hash": "01ee3811c9191f7c",
-  "date": "2026-12-17"
+  "hash": "7e25efdaa6cc726c",
+  "date": "2026-12-26"
  },
  "/pdf-to-png/": {
-  "hash": "79572ef827bf3d2a",
-  "date": "2026-12-17"
+  "hash": "902b8139cebefd7a",
+  "date": "2026-12-26"
  },
  "/png-to-avif/": {
-  "hash": "f6cd5702a541f001",
-  "date": "2026-12-08"
+  "hash": "38991a607d7b5b1b",
+  "date": "2026-12-26"
  },
  "/png-to-bmp/": {
-  "hash": "a449b8e670824cb5",
-  "date": "2026-12-08"
+  "hash": "231ee54e369c63a3",
+  "date": "2026-12-26"
  },
  "/png-to-gif/": {
-  "hash": "a9a12b245886f9b1",
-  "date": "2026-12-08"
+  "hash": "c0ef3b72f637faa3",
+  "date": "2026-12-26"
  },
  "/png-to-ico/": {
-  "hash": "61db46038db06762",
-  "date": "2026-12-17"
+  "hash": "93ff8a768b9ef8c9",
+  "date": "2026-12-26"
  },
  "/png-to-jfif/": {
-  "hash": "452e28bd4e1c5983",
-  "date": "2026-12-08"
+  "hash": "664214d49e93db78",
+  "date": "2026-12-26"
  },
  "/png-to-jpg/": {
-  "hash": "1c6837b5b8f2d873",
-  "date": "2026-12-17"
+  "hash": "325feb1bd0d4de94",
+  "date": "2026-12-26"
  },
  "/png-to-pdf/": {
-  "hash": "639ad9a3ef7f212f",
-  "date": "2026-12-17"
+  "hash": "9e579237151afec6",
+  "date": "2026-12-26"
  },
  "/png-to-svg/": {
-  "hash": "9fc832061703dd92",
-  "date": "2026-12-08"
+  "hash": "1436155a8efa191b",
+  "date": "2026-12-26"
  },
  "/png-to-tga/": {
-  "hash": "700e1fdb78fb491b",
-  "date": "2026-12-08"
+  "hash": "8fb033ca22216e21",
+  "date": "2026-12-26"
  },
  "/png-to-tiff/": {
-  "hash": "3de8c3cd1682d430",
-  "date": "2026-12-08"
+  "hash": "524987b1b9753026",
+  "date": "2026-12-26"
  },
  "/png-to-webp/": {
-  "hash": "95e12df10e3ed6f7",
-  "date": "2026-12-08"
+  "hash": "e88bc3a7f2a34c19",
+  "date": "2026-12-26"
  },
  "/privacy/": {
   "hash": "247110ef3ba75c45",
   "date": "2026-12-08"
  },
  "/psd-to-avif/": {
-  "hash": "854b93c431cf8e13",
-  "date": "2026-12-08"
+  "hash": "9e92a5ac2b8323d6",
+  "date": "2026-12-26"
  },
  "/psd-to-bmp/": {
-  "hash": "682985e1a8b07d74",
-  "date": "2026-12-08"
+  "hash": "869f81216dcff1d1",
+  "date": "2026-12-26"
  },
  "/psd-to-gif/": {
-  "hash": "c3ae1660a26a9d97",
-  "date": "2026-12-08"
+  "hash": "73fed688b9676b6f",
+  "date": "2026-12-26"
  },
  "/psd-to-ico/": {
-  "hash": "94be58d34dca9511",
-  "date": "2026-12-08"
+  "hash": "9198215b0317c7cd",
+  "date": "2026-12-26"
  },
  "/psd-to-jfif/": {
-  "hash": "0323a8f018146e7c",
-  "date": "2026-12-08"
+  "hash": "0bfb84b260e0e112",
+  "date": "2026-12-26"
  },
  "/psd-to-jpg/": {
-  "hash": "a22a61b94e3fb9df",
-  "date": "2026-12-08"
+  "hash": "c945ed41b0a114a0",
+  "date": "2026-12-26"
  },
  "/psd-to-pdf/": {
-  "hash": "b06ed97cca112b48",
-  "date": "2026-12-08"
+  "hash": "621fc38aeafba859",
+  "date": "2026-12-26"
  },
  "/psd-to-png/": {
-  "hash": "79b9216f0faa6962",
-  "date": "2026-12-08"
+  "hash": "8d1980ba491e3563",
+  "date": "2026-12-26"
  },
  "/psd-to-svg/": {
-  "hash": "d915a648efe90009",
-  "date": "2026-12-08"
+  "hash": "56bb16c4d89bd088",
+  "date": "2026-12-26"
  },
  "/psd-to-tga/": {
-  "hash": "5c199757fb5a4ac4",
-  "date": "2026-12-08"
+  "hash": "2362682b7c5bb4d6",
+  "date": "2026-12-26"
  },
  "/psd-to-tiff/": {
-  "hash": "1d605bd101715edd",
-  "date": "2026-12-08"
+  "hash": "8b977159829e5700",
+  "date": "2026-12-26"
  },
  "/psd-to-webp/": {
-  "hash": "d91be059223619b7",
-  "date": "2026-12-08"
+  "hash": "ea80e1dbfd066832",
+  "date": "2026-12-26"
  },
  "/resize-image/": {
   "hash": "d0a7be1f94898337",
   "date": "2026-12-08"
  },
  "/rw2-to-avif/": {
-  "hash": "e1377ce9d2eb8c35",
-  "date": "2026-12-08"
+  "hash": "dc60b039962202ec",
+  "date": "2026-12-26"
  },
  "/rw2-to-bmp/": {
-  "hash": "7f4216653b1f9c2c",
-  "date": "2026-12-08"
+  "hash": "bd9f345cbe4062a2",
+  "date": "2026-12-26"
  },
  "/rw2-to-gif/": {
-  "hash": "81565e25893dc730",
-  "date": "2026-12-08"
+  "hash": "ba725a68e6b156ef",
+  "date": "2026-12-26"
  },
  "/rw2-to-ico/": {
-  "hash": "ac6fc4898699103a",
-  "date": "2026-12-08"
+  "hash": "ab0c485e7495c739",
+  "date": "2026-12-26"
  },
  "/rw2-to-jfif/": {
-  "hash": "6616d280f25caf2e",
-  "date": "2026-12-08"
+  "hash": "0307d0ca52b1b97c",
+  "date": "2026-12-26"
  },
  "/rw2-to-jpg/": {
-  "hash": "3fbb98eda903e8d5",
-  "date": "2026-12-08"
+  "hash": "28e89ea82aa91946",
+  "date": "2026-12-26"
  },
  "/rw2-to-pdf/": {
-  "hash": "d93166e1187b05be",
-  "date": "2026-12-08"
+  "hash": "db9b274413262791",
+  "date": "2026-12-26"
  },
  "/rw2-to-png/": {
-  "hash": "b780ac7cd746bb71",
-  "date": "2026-12-08"
+  "hash": "4721ccc6b1502e1f",
+  "date": "2026-12-26"
  },
  "/rw2-to-svg/": {
-  "hash": "ceff53c91f59cbea",
-  "date": "2026-12-08"
+  "hash": "4f2a4d83ffe3032f",
+  "date": "2026-12-26"
  },
  "/rw2-to-tga/": {
-  "hash": "168fb535e7afe228",
-  "date": "2026-12-08"
+  "hash": "4d606effcb034dc0",
+  "date": "2026-12-26"
  },
  "/rw2-to-tiff/": {
-  "hash": "f254e256826f039b",
-  "date": "2026-12-08"
+  "hash": "59f3d61c1d93c62d",
+  "date": "2026-12-26"
  },
  "/rw2-to-webp/": {
-  "hash": "dd38566949d462cb",
-  "date": "2026-12-08"
+  "hash": "c28973135aebef79",
+  "date": "2026-12-26"
  },
  "/sitemap/": {
-  "hash": "ba33906fa29d63b1",
-  "date": "2026-12-17"
+  "hash": "b09bd8f78d5f52eb",
+  "date": "2026-12-26"
  },
  "/spreadsheet-converter/": {
   "hash": "12b722a8a8815f1b",
   "date": "2026-11-29"
  },
  "/svg-to-avif/": {
-  "hash": "7a3bef048a18f0a1",
-  "date": "2026-12-08"
+  "hash": "04a0e80edd6432c4",
+  "date": "2026-12-26"
  },
  "/svg-to-bmp/": {
-  "hash": "953ec62badf09b45",
-  "date": "2026-12-08"
+  "hash": "c1fcf021b1b26795",
+  "date": "2026-12-26"
  },
  "/svg-to-gif/": {
-  "hash": "073a255034a73410",
-  "date": "2026-12-08"
+  "hash": "71c864d4cb997159",
+  "date": "2026-12-26"
  },
  "/svg-to-ico/": {
-  "hash": "bcb59c4d6b17ec62",
-  "date": "2026-12-17"
+  "hash": "323f6830d890464a",
+  "date": "2026-12-26"
  },
  "/svg-to-jfif/": {
-  "hash": "f90e5e36d0f17686",
-  "date": "2026-12-08"
+  "hash": "6515a06c354f112a",
+  "date": "2026-12-26"
  },
  "/svg-to-jpg/": {
-  "hash": "a6a2599597cedf97",
-  "date": "2026-12-08"
+  "hash": "8aa89f893acd9637",
+  "date": "2026-12-26"
  },
  "/svg-to-pdf/": {
-  "hash": "f59afc36a1cbd4d1",
-  "date": "2026-12-08"
+  "hash": "73ccf66b1eba94da",
+  "date": "2026-12-26"
  },
  "/svg-to-png/": {
-  "hash": "80087122b8d13699",
-  "date": "2026-12-08"
+  "hash": "3b3376f11d443c6f",
+  "date": "2026-12-26"
  },
  "/svg-to-tga/": {
-  "hash": "21aff8e31d27ecf5",
-  "date": "2026-12-08"
+  "hash": "e0dda474825a8d7c",
+  "date": "2026-12-26"
  },
  "/svg-to-tiff/": {
-  "hash": "599d315afc438bd6",
-  "date": "2026-12-08"
+  "hash": "b771be9b83675358",
+  "date": "2026-12-26"
  },
  "/svg-to-webp/": {
-  "hash": "070d7948b466b598",
-  "date": "2026-12-08"
+  "hash": "dbbe89dc7f474c68",
+  "date": "2026-12-26"
  },
  "/terms/": {
   "hash": "85a7719aeec23e4d",
   "date": "2026-12-08"
  },
  "/tga-to-avif/": {
-  "hash": "a658e68b0b182be4",
-  "date": "2026-12-08"
+  "hash": "4dcfde201a716251",
+  "date": "2026-12-26"
  },
  "/tga-to-bmp/": {
-  "hash": "582f4f7afbe47ebb",
-  "date": "2026-12-08"
+  "hash": "4b574d6468ebd865",
+  "date": "2026-12-26"
  },
  "/tga-to-gif/": {
-  "hash": "ed04818b527286b2",
-  "date": "2026-12-08"
+  "hash": "d0899c0da84e6a60",
+  "date": "2026-12-26"
  },
  "/tga-to-ico/": {
-  "hash": "a1b3e961271a6991",
-  "date": "2026-12-08"
+  "hash": "ea3e890bd008de4c",
+  "date": "2026-12-26"
  },
  "/tga-to-jfif/": {
-  "hash": "b824893758f71431",
-  "date": "2026-12-08"
+  "hash": "c1a6afe4dbd77fb3",
+  "date": "2026-12-26"
  },
  "/tga-to-jpg/": {
-  "hash": "a0a04f1f7a3c3dae",
-  "date": "2026-12-08"
+  "hash": "ea9bb5cb360a25fa",
+  "date": "2026-12-26"
  },
  "/tga-to-pdf/": {
-  "hash": "2c7708318156ecbe",
-  "date": "2026-12-08"
+  "hash": "c2b0eced182b2960",
+  "date": "2026-12-26"
  },
  "/tga-to-png/": {
-  "hash": "c2682830bb03735e",
-  "date": "2026-12-08"
+  "hash": "80670c76c8cef514",
+  "date": "2026-12-26"
  },
  "/tga-to-svg/": {
-  "hash": "37753736c5dfc2b7",
-  "date": "2026-12-08"
+  "hash": "ca3cd257bd4e5b40",
+  "date": "2026-12-26"
  },
  "/tga-to-tiff/": {
-  "hash": "0ad0f348a83cc991",
-  "date": "2026-12-08"
+  "hash": "ba88964ee361c98a",
+  "date": "2026-12-26"
  },
  "/tga-to-webp/": {
-  "hash": "8dd4d10e220bacd9",
-  "date": "2026-12-08"
+  "hash": "85912c5e8b0492f7",
+  "date": "2026-12-26"
  },
  "/tiff-to-avif/": {
-  "hash": "f9efc798b4a0aa20",
-  "date": "2026-12-08"
+  "hash": "0979d232d2f7dea9",
+  "date": "2026-12-26"
  },
  "/tiff-to-bmp/": {
-  "hash": "db13b00ff433d773",
-  "date": "2026-12-08"
+  "hash": "fe469f7ca8753b2b",
+  "date": "2026-12-26"
  },
  "/tiff-to-gif/": {
-  "hash": "986b2b9bf1922d46",
-  "date": "2026-12-08"
+  "hash": "03892570142b5c65",
+  "date": "2026-12-26"
  },
  "/tiff-to-ico/": {
-  "hash": "d6ce195000505cb7",
-  "date": "2026-12-08"
+  "hash": "9026a76dd23a17a3",
+  "date": "2026-12-26"
  },
  "/tiff-to-jfif/": {
-  "hash": "89564ea078736243",
-  "date": "2026-12-08"
+  "hash": "31aa41ceb4c61ce8",
+  "date": "2026-12-26"
  },
  "/tiff-to-jpg/": {
-  "hash": "48680d9f7cb94696",
-  "date": "2026-12-08"
+  "hash": "feb1953e2541bd74",
+  "date": "2026-12-26"
  },
  "/tiff-to-pdf/": {
-  "hash": "ea6b27643add4c8a",
-  "date": "2026-12-08"
+  "hash": "b9f2e3e15dfa10c4",
+  "date": "2026-12-26"
  },
  "/tiff-to-png/": {
-  "hash": "d7f0b73a4b1cf5c7",
-  "date": "2026-12-08"
+  "hash": "cd52c0235c45b0fc",
+  "date": "2026-12-26"
  },
  "/tiff-to-svg/": {
-  "hash": "534428d2e570058e",
-  "date": "2026-12-08"
+  "hash": "202bd1c2fb6e2930",
+  "date": "2026-12-26"
  },
  "/tiff-to-tga/": {
-  "hash": "7acb4b234df546df",
-  "date": "2026-12-08"
+  "hash": "affbf73ff56d5b10",
+  "date": "2026-12-26"
  },
  "/tiff-to-webp/": {
-  "hash": "d10ae34fa6c14419",
-  "date": "2026-12-08"
+  "hash": "0904d04dbe1911f0",
+  "date": "2026-12-26"
  },
  "/tools/": {
   "hash": "ddc782cbc4772019",
   "date": "2026-12-17"
  },
  "/tsv-to-csv/": {
-  "hash": "6c21647d7162094b",
-  "date": "2026-12-08"
+  "hash": "a11f02dbd5390fc3",
+  "date": "2026-12-26"
  },
  "/tsv-to-html/": {
-  "hash": "083fff72e6703cd1",
-  "date": "2026-12-08"
+  "hash": "37d521be4e1930cd",
+  "date": "2026-12-26"
  },
  "/tsv-to-ods/": {
-  "hash": "7ef326e234dadbf2",
-  "date": "2026-12-08"
+  "hash": "1ce109d29a9f4242",
+  "date": "2026-12-26"
  },
  "/tsv-to-pdf/": {
-  "hash": "51e117973ae16bba",
-  "date": "2026-12-08"
+  "hash": "2b1ea115339872b1",
+  "date": "2026-12-26"
  },
  "/tsv-to-xls/": {
-  "hash": "db6ed06cab2d5d62",
-  "date": "2026-12-08"
+  "hash": "a99256b14f3a6dfd",
+  "date": "2026-12-26"
  },
  "/tsv-to-xlsm/": {
-  "hash": "2c725a2ca9a720d5",
-  "date": "2026-12-08"
+  "hash": "2129e0a94a845913",
+  "date": "2026-12-26"
  },
  "/tsv-to-xlsx/": {
-  "hash": "3799c22266450374",
-  "date": "2026-12-08"
+  "hash": "85a30ff5a2da1705",
+  "date": "2026-12-26"
  },
  "/ttf-to-otf/": {
-  "hash": "d4857585dff6f338",
-  "date": "2026-12-08"
+  "hash": "dcd3ecf9c1160fb8",
+  "date": "2026-12-26"
  },
  "/ttf-to-woff/": {
-  "hash": "fc15c81bbc349518",
-  "date": "2026-12-08"
+  "hash": "c3ae243231861db1",
+  "date": "2026-12-26"
  },
  "/ttf-to-woff2/": {
-  "hash": "682315ac6eb7c54f",
-  "date": "2026-12-08"
+  "hash": "0d56dc4713c1079d",
+  "date": "2026-12-26"
  },
  "/wav-to-aac/": {
-  "hash": "eb4d989b13c70583",
-  "date": "2026-12-08"
+  "hash": "bc7f637759699ec9",
+  "date": "2026-12-26"
  },
  "/wav-to-aiff/": {
-  "hash": "39eec93ef61162de",
-  "date": "2026-12-08"
+  "hash": "7d8235392f32e2e3",
+  "date": "2026-12-26"
  },
  "/wav-to-flac/": {
-  "hash": "05650bf68ea04032",
-  "date": "2026-12-08"
+  "hash": "139be42ef7c61e72",
+  "date": "2026-12-26"
  },
  "/wav-to-m4a/": {
-  "hash": "f1c63603e76dde5e",
-  "date": "2026-12-08"
+  "hash": "3483a83937546093",
+  "date": "2026-12-26"
  },
  "/wav-to-mp3/": {
-  "hash": "4814f0a3afc8b6da",
-  "date": "2026-12-08"
+  "hash": "98f023296e0a24b9",
+  "date": "2026-12-26"
  },
  "/wav-to-ogg/": {
-  "hash": "c0c3dfc9c5748292",
-  "date": "2026-12-08"
+  "hash": "c05ad113ec6c8c5d",
+  "date": "2026-12-26"
  },
  "/wav-to-opus/": {
-  "hash": "88cb07d9a912e9a7",
-  "date": "2026-12-08"
+  "hash": "2ec6551a7af9a5ed",
+  "date": "2026-12-26"
  },
  "/webm-to-aac/": {
-  "hash": "c84e4e460a76b72a",
-  "date": "2026-12-08"
+  "hash": "cf8b8b17de7bed10",
+  "date": "2026-12-26"
  },
  "/webm-to-aiff/": {
-  "hash": "f53f1b9195eddb52",
-  "date": "2026-12-08"
+  "hash": "2ddab552b6e302fd",
+  "date": "2026-12-26"
  },
  "/webm-to-flac/": {
-  "hash": "fc56687e0faaad64",
-  "date": "2026-12-08"
+  "hash": "459621cd07f20be1",
+  "date": "2026-12-26"
  },
  "/webm-to-m4a/": {
-  "hash": "b58ddcdce4978184",
-  "date": "2026-12-08"
+  "hash": "70f5ef4719d51e4d",
+  "date": "2026-12-26"
  },
  "/webm-to-mp3/": {
-  "hash": "7adbefc305883cb5",
-  "date": "2026-12-08"
+  "hash": "c7148d9f0d818889",
+  "date": "2026-12-26"
  },
  "/webm-to-ogg/": {
-  "hash": "2f074770fa6999b8",
-  "date": "2026-12-08"
+  "hash": "652d4ad68ba94601",
+  "date": "2026-12-26"
  },
  "/webm-to-opus/": {
-  "hash": "a1574cfd99f63476",
-  "date": "2026-12-08"
+  "hash": "bd51a8f9da2b7fd4",
+  "date": "2026-12-26"
  },
  "/webm-to-wav/": {
-  "hash": "28185dd5db8e94d8",
-  "date": "2026-12-08"
+  "hash": "dd682df8093234fd",
+  "date": "2026-12-26"
  },
  "/webp-to-avif/": {
-  "hash": "23db9f5ba0a54bab",
-  "date": "2026-12-08"
+  "hash": "870f112bfb2d290c",
+  "date": "2026-12-26"
  },
  "/webp-to-bmp/": {
-  "hash": "d91108827e464397",
-  "date": "2026-12-08"
+  "hash": "21bd0933168e0d22",
+  "date": "2026-12-26"
  },
  "/webp-to-gif/": {
-  "hash": "24426759c9642b91",
-  "date": "2026-12-08"
+  "hash": "28ba1d872a842904",
+  "date": "2026-12-26"
  },
  "/webp-to-ico/": {
-  "hash": "bef177eb94259ca9",
-  "date": "2026-12-08"
+  "hash": "441fafc2c2ccf232",
+  "date": "2026-12-26"
  },
  "/webp-to-jfif/": {
-  "hash": "d343bea4f4c08054",
-  "date": "2026-12-08"
+  "hash": "c51d3945ce6d2605",
+  "date": "2026-12-26"
  },
  "/webp-to-jpg/": {
-  "hash": "05f824f17270a7a7",
-  "date": "2026-12-08"
+  "hash": "c730dfda551168ce",
+  "date": "2026-12-26"
  },
  "/webp-to-pdf/": {
-  "hash": "53c20b0368179420",
-  "date": "2026-12-08"
+  "hash": "7c206a8ef7f62a70",
+  "date": "2026-12-26"
  },
  "/webp-to-png/": {
-  "hash": "b821af6c86d1135c",
-  "date": "2026-12-08"
+  "hash": "022b7b8ece664ff4",
+  "date": "2026-12-26"
  },
  "/webp-to-svg/": {
-  "hash": "efb8ca26b3d514a3",
-  "date": "2026-12-08"
+  "hash": "91daa87a203b8f54",
+  "date": "2026-12-26"
  },
  "/webp-to-tga/": {
-  "hash": "bede1f461eeb275e",
-  "date": "2026-12-08"
+  "hash": "b7ba4cda943dc0d9",
+  "date": "2026-12-26"
  },
  "/webp-to-tiff/": {
-  "hash": "29d603b20f0e1294",
-  "date": "2026-12-08"
+  "hash": "5279357a1f3022c9",
+  "date": "2026-12-26"
  },
  "/wma-to-aac/": {
-  "hash": "8dc1b6d3f2910f59",
-  "date": "2026-12-08"
+  "hash": "4c980617a9ea958f",
+  "date": "2026-12-26"
  },
  "/wma-to-aiff/": {
-  "hash": "df4f38ab6f514022",
-  "date": "2026-12-08"
+  "hash": "fceaba753fb6373f",
+  "date": "2026-12-26"
  },
  "/wma-to-flac/": {
-  "hash": "f1583e7e1c6ea3f8",
-  "date": "2026-12-08"
+  "hash": "a81cb8876b976c69",
+  "date": "2026-12-26"
  },
  "/wma-to-m4a/": {
-  "hash": "6e3febadb9ff992c",
-  "date": "2026-12-08"
+  "hash": "917560f2debdfdb6",
+  "date": "2026-12-26"
  },
  "/wma-to-mp3/": {
-  "hash": "c9ffd7630f08a0ba",
-  "date": "2026-12-08"
+  "hash": "f71f5f2b0441efdf",
+  "date": "2026-12-26"
  },
  "/wma-to-ogg/": {
-  "hash": "786bec78e741a477",
-  "date": "2026-12-08"
+  "hash": "09ec0199dcd8e2fe",
+  "date": "2026-12-26"
  },
  "/wma-to-opus/": {
-  "hash": "234b5b02057a6465",
-  "date": "2026-12-08"
+  "hash": "fbfbaf1da7242168",
+  "date": "2026-12-26"
  },
  "/wma-to-wav/": {
-  "hash": "bfde7509ef6fb9c5",
-  "date": "2026-12-08"
+  "hash": "f706ff4e65b55886",
+  "date": "2026-12-26"
  },
  "/woff-to-otf/": {
-  "hash": "35dce813dfe268c3",
-  "date": "2026-12-08"
+  "hash": "641b3244d9f43951",
+  "date": "2026-12-26"
  },
  "/woff-to-ttf/": {
-  "hash": "036ea80a58e01891",
-  "date": "2026-12-08"
+  "hash": "fcdd8fb2a0710e44",
+  "date": "2026-12-26"
  },
  "/woff-to-woff2/": {
-  "hash": "1ff950b4929c432b",
-  "date": "2026-12-08"
+  "hash": "2ad2b55c00c54520",
+  "date": "2026-12-26"
  },
  "/woff2-to-otf/": {
-  "hash": "c4c2d4b405714a60",
-  "date": "2026-12-17"
+  "hash": "24b2a61ef8919df3",
+  "date": "2026-12-26"
  },
  "/woff2-to-ttf/": {
-  "hash": "e89bfbc358c38284",
-  "date": "2026-12-08"
+  "hash": "dab466af735dc635",
+  "date": "2026-12-26"
  },
  "/woff2-to-woff/": {
-  "hash": "1b0dd6c97405bdf1",
-  "date": "2026-12-08"
+  "hash": "9ed1a2a1adfad8a8",
+  "date": "2026-12-26"
  },
  "/xls-to-csv/": {
-  "hash": "6467e6957341995e",
-  "date": "2026-12-08"
+  "hash": "80b189d2f179d9a2",
+  "date": "2026-12-26"
  },
  "/xls-to-html/": {
-  "hash": "3b6f5ec28e288c3c",
-  "date": "2026-12-08"
+  "hash": "49599775ba99c881",
+  "date": "2026-12-26"
  },
  "/xls-to-ods/": {
-  "hash": "529f51ecdd4daebf",
-  "date": "2026-12-08"
+  "hash": "401263553ee47655",
+  "date": "2026-12-26"
  },
  "/xls-to-pdf/": {
-  "hash": "11311e1df5ec0abb",
-  "date": "2026-12-08"
+  "hash": "80a1b4c217418910",
+  "date": "2026-12-26"
  },
  "/xls-to-tsv/": {
-  "hash": "cac9ff36bdcfc5f5",
-  "date": "2026-12-08"
+  "hash": "b15077bfa1810c77",
+  "date": "2026-12-26"
  },
  "/xls-to-xlsm/": {
-  "hash": "f4dc6cee723c6e82",
-  "date": "2026-12-08"
+  "hash": "a97eb7d6828d5d00",
+  "date": "2026-12-26"
  },
  "/xls-to-xlsx/": {
-  "hash": "4a8928e8dadef521",
-  "date": "2026-12-08"
+  "hash": "26e7879e1e2fbe9a",
+  "date": "2026-12-26"
  },
  "/xlsm-to-csv/": {
-  "hash": "0ef4519e897331d7",
-  "date": "2026-12-08"
+  "hash": "eb5e142a4076d6c9",
+  "date": "2026-12-26"
  },
  "/xlsm-to-html/": {
-  "hash": "1e54477db9e02af3",
-  "date": "2026-12-08"
+  "hash": "c450067cecc186a6",
+  "date": "2026-12-26"
  },
  "/xlsm-to-ods/": {
-  "hash": "51c5086bdfb62434",
-  "date": "2026-12-08"
+  "hash": "b1da406409e0335b",
+  "date": "2026-12-26"
  },
  "/xlsm-to-pdf/": {
-  "hash": "0097086d452d989f",
-  "date": "2026-12-08"
+  "hash": "21f469d17dd2f09f",
+  "date": "2026-12-26"
  },
  "/xlsm-to-tsv/": {
-  "hash": "cd7fa924d2765abf",
-  "date": "2026-12-08"
+  "hash": "9c9c16a238cb7b3e",
+  "date": "2026-12-26"
  },
  "/xlsm-to-xls/": {
-  "hash": "70ce3e2371326d9b",
-  "date": "2026-12-08"
+  "hash": "7784dad183c82851",
+  "date": "2026-12-26"
  },
  "/xlsm-to-xlsx/": {
-  "hash": "b1b3410b3e7d7416",
-  "date": "2026-12-08"
+  "hash": "28818592b4ef3002",
+  "date": "2026-12-26"
  },
  "/xlsx-to-csv/": {
-  "hash": "5b181d349a730d9c",
-  "date": "2026-12-08"
+  "hash": "eee2bbeff4469bf2",
+  "date": "2026-12-26"
  },
  "/xlsx-to-html/": {
-  "hash": "04c32dd679b223f3",
-  "date": "2026-12-08"
+  "hash": "a991d8c14bce1eb9",
+  "date": "2026-12-26"
  },
  "/xlsx-to-ods/": {
-  "hash": "0e3fb7294ab528ff",
-  "date": "2026-12-08"
+  "hash": "f2b8b65085541fce",
+  "date": "2026-12-26"
  },
  "/xlsx-to-pdf/": {
-  "hash": "1d82959861385ee1",
-  "date": "2026-12-08"
+  "hash": "232e557491f98469",
+  "date": "2026-12-26"
  },
  "/xlsx-to-tsv/": {
-  "hash": "06927f0043295c30",
-  "date": "2026-12-08"
+  "hash": "fd6e22b1d9264059",
+  "date": "2026-12-26"
  },
  "/xlsx-to-xls/": {
-  "hash": "f38a7ae127dc5718",
-  "date": "2026-12-08"
+  "hash": "a2a6e90f2a4a3d51",
+  "date": "2026-12-26"
  },
  "/xlsx-to-xlsm/": {
-  "hash": "2742770758f13307",
-  "date": "2026-12-08"
+  "hash": "b51c87fc44e755de",
+  "date": "2026-12-26"
  }
 }

@@ -551,6 +551,10 @@ tbody th { font-weight: 600; color: var(--muted); white-space: nowrap; }
 }
 .callout strong { color: var(--ink); }
 .callout p { margin: 4px 0 0; color: var(--ink-2); font-size: .95rem; }
+.prose .tip {
+  margin: 18px 0 0; padding: 14px 16px; border-left: 3px solid var(--accent);
+  background: var(--bg-alt); border-radius: 0 var(--radius) var(--radius) 0; font-size: .97rem;
+}
 .related { background: var(--bg-alt); }
 .related h2 { font-size: 1.3rem; }
 

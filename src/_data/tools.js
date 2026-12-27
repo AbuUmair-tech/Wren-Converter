@@ -5,6 +5,11 @@ const guides = require('./formatGuides.json');
 let measured = {};
 try { measured = require('./testResults.json').results || {}; } catch (e) { /* not measured yet */ }
 const curated = require('./toolsCurated.json');
+const pairContent = require('../_lib/pairContent.js');
+let writeups = {};
+try { writeups = require('./pairWriteups.json'); } catch (e) { /* optional until written */ }
+let pairFaqs = {};
+try { pairFaqs = require('./pairFaqs.json'); } catch (e) { /* optional until written */ }
 
 const LABEL = { WEBP: 'WebP' };
 const label = (f) => LABEL[f] || f;
@@ -221,7 +226,7 @@ function faqs(t) {
   if (t.from) {
     const F = label(t.from), T = label(t.to);
     return [
-      { q: `How do I convert ${F} to ${T}?`, a: `Add your ${F} files to the converter at the top of this page, check that ${T} is selected and press Convert. Each file is converted in your browser, usually in a few seconds, and you can then download it, or all files together as a ZIP. Nothing is uploaded.` },
+      ...(t.category !== 'pdf' ? [] : [{ q: `How do I convert ${F} to ${T}?`, a: `Add your ${F} files to the converter at the top of this page, check that ${T} is selected and press Convert. Each file is converted in your browser, usually in a few seconds, and you can then download it, or all files together as a ZIP. Nothing is uploaded.` }]),
       { q: `Will I lose quality converting ${F} to ${T}?`, a: quality(t) },
       ...(t.category === 'pdf' ? [{ q: `Can I convert a PDF with many pages to ${T}?`, a: `Yes. Every page is saved as its own ${T}, and you download them together in a ZIP, numbered in order. Long PDFs take a little longer, because your own device draws each page.` }] : []),
       { q: `Is it safe to convert my ${F} files here?`, a: `Yes. The conversion runs inside your browser on your own device and your files are never sent to a server, so nobody else can see them. You can check by switching off your internet after the converter has loaded: it still works.` },
@@ -252,7 +257,52 @@ function faqs(t) {
 // Hand-written extra sections and questions for pages people already find in search
 const extras = require('./toolExtras.json');
 tools.forEach((t) => Object.assign(t, extras[t.slug] || {}));
-tools.forEach((t) => (t.faqs = (t.extraFaqs || []).concat(faqs(t))));
+// Step 2 of the how-to names the settings that really exist for this pair
+function optionStep(t) {
+  const F = LABEL[t.from] || t.from, T = LABEL[t.to] || t.to;
+  const lossyImg = ['JPG', 'JFIF', 'WEBP', 'AVIF'].includes(t.to);
+  if (t.category === 'image') {
+    const parts = [];
+    if (t.from === 'SVG' && t.to !== 'PDF') parts.push(`type the <strong>Width</strong> in pixels you need (leave it on Auto to use the size set in the SVG)`);
+    if (lossyImg) parts.push(`move the <strong>Quality</strong> slider if you want a smaller file (85% is the default)`);
+    if (NO_ALPHA.includes(t.to) && t.to !== 'PDF' && ALPHA.includes(t.from)) parts.push(`pick a <strong>Background</strong> colour for any transparent areas (white unless you change it)`);
+    if (t.to === 'PDF') parts.push(`choose a <strong>Page size</strong>: "Same as image", A4 or US Letter, and tick <strong>One PDF for all images</strong> to combine several ${F} files`);
+    if (t.from !== 'SVG' && t.to !== 'PDF' && t.to !== 'ICO') parts.push(`enter a <strong>Resize width</strong> only if you want it smaller than the original`);
+    return `Check that <strong>${T}</strong> is selected${parts.length ? ', then ' + parts.join('; ') : ''}.`;
+  }
+  if (t.category === 'audio') {
+    if (['MP3', 'M4A', 'AAC', 'OGG', 'OPUS'].includes(t.to)) return `Check that <strong>${T}</strong> is selected and pick a <strong>Quality</strong>: ${t.to === 'OPUS' ? '128 kbps is recommended, 96 kbps is plenty for speech' : '192 kbps is recommended, 320 kbps for music you care about, 96 kbps for speech'}.`;
+    return `Check that <strong>${T}</strong> is selected. ${T} is lossless, so there is no quality setting to choose.`;
+  }
+  if (t.category === 'spreadsheet') {
+    const parts = [];
+    if (!['CSV', 'TSV'].includes(t.from)) parts.push(`choose <strong>All sheets</strong> or <strong>First sheet only</strong>`);
+    if (t.to === 'CSV') parts.push(`pick the <strong>Separator</strong> (comma, or semicolon for Excel in many European languages) and keep <strong>Excel-friendly</strong> ticked so accents and non-English text show correctly`);
+    if (t.to === 'PDF') parts.push(`choose A4 or US Letter as the <strong>Page size</strong>`);
+    return `Check that <strong>${T}</strong> is selected${parts.length ? ', then ' + parts.join(' and ') : '. There are no settings to choose for this pair'}.`;
+  }
+  if (t.category === 'font') return `Check that <strong>${T}</strong> is selected. Font conversion is lossless, so there is nothing to set.`;
+  return '';
+}
+
+tools.forEach((t) => {
+  const list = (t.extraFaqs || []).concat(faqs(t));
+  // Pair-specific sections and questions, written from the facts about both formats
+  const w = writeups[t.slug];
+  if (w) { t.intro = w.intro; t.uses = w.uses; t.tip = w.tip; }
+  if (t.from && t.category !== 'pdf') t.step2 = optionStep(t);
+  const pc = t.from ? pairContent(t) : null;
+  if (pc) {
+    t.changes = pc.changes; t.sizes = pc.sizes; t.choose = pc.choose;
+    const safe = list.find((f) => /^Is it safe/.test(f.q));
+    if (safe && pc.privacy) safe.a = `Yes. ${pc.privacy} Here, the file is converted inside your browser and never sent to a server, so nobody else sees it.`;
+    const at = list.findIndex((f) => /^Will I lose quality/.test(f.q));
+    const seen = new Set(list.map((f) => f.q.toLowerCase()));
+    const extra = pairFaqs[t.slug] || pc.faqs;
+    list.splice(at + 1, 0, ...extra.filter((f) => !seen.has(f.q.toLowerCase())));
+  }
+  t.faqs = list;
+});
 
 // Why people convert this exact pair: the trouble with the source format plus what the
 // target format is good at. Both halves are hand-written per format in formatGuides.json.

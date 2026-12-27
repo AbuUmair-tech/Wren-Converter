@@ -37,16 +37,35 @@ eleventyComputed:
       {%- if tool.category == "pdf" %}
       <li>Check that <strong>{{ tool.to | fmt }}</strong> is selected and pick a resolution: 150 DPI for screens, 300 DPI for printing.</li>
       <li>Press <strong>Convert</strong>. A one-page PDF gives one {{ tool.to | fmt }}; longer PDFs give a ZIP with one image per page.</li>
+      {%- elif tool.step2 %}
+      <li>{{ tool.step2 | safe }}</li>
+      <li>Press <strong>Convert</strong>, then download each file or all of them as a ZIP.</li>
       {%- else %}
       <li>Check that <strong>{{ tool.to | fmt }}</strong> is selected, and move the quality slider if you want smaller files.</li>
       <li>Press <strong>Convert</strong>, then download each file or all of them as a ZIP.</li>
       {%- endif %}
     </ol>
+    {%- if tool.tip %}<p class="tip"><strong>Tip:</strong> {{ tool.tip }}</p>{% endif %}
 
-    {%- if tool.why %}
+    {%- if tool.why or tool.intro %}
     <h2>Why convert {{ tool.from | fmt }} to {{ tool.to | fmt }}?</h2>
-    <p>{{ tool.why }}</p>
+    {%- if tool.intro %}<p>{{ tool.intro }}</p>{% endif %}
+    {%- if tool.uses and tool.uses.length %}
+    <ul>
+      {%- for u in tool.uses %}<li>{{ u }}</li>{% endfor %}
+    </ul>
     {%- endif %}
+    {%- if tool.why %}<p>{{ tool.why }}</p>{% endif %}
+    {%- endif %}
+
+    {%- if tool.changes and tool.changes.length %}
+    <h2>What changes when you convert {{ tool.from | fmt }} to {{ tool.to | fmt }}</h2>
+    <ul class="notes">
+      {%- for c in tool.changes %}<li>{{ c }}</li>{% endfor %}
+    </ul>
+    {%- if tool.sizes %}<p><strong>File size:</strong> {{ tool.sizes }}</p>{% endif %}
+    {%- endif %}
+
 
     {%- for sec in tool.guide %}
     <h2>{{ sec.h }}</h2>
@@ -140,7 +159,7 @@ eleventyComputed:
     {%- endif %}
 
     {%- if tool.from %}
-    {%- for code in [tool.from, tool.to] %}{% set g = formatGuides[code] %}{% if g %}
+    {%- for code in [tool.from] %}{% set g = formatGuides[code] %}{% if g %}
     <h2>What is {{ code | article }} {{ code | fmt }} file?</h2>
     <p>{{ g.what }}</p>
     <p><strong>Opens in:</strong> {{ g.opens }}</p>
